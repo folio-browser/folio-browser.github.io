@@ -254,10 +254,15 @@ setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeco
   const isLinux = /linux/i.test(plat) && !/android/i.test(ua);
   const isMac = /mac/i.test(plat) && !/iphone|ipad/i.test(ua);
   const isPhone = /android|iphone|ipad/i.test(ua);
-  // Zen way: files live on GitHub Releases. Once the first release is up, switch to the direct files:
-  // REL + "/latest/download/Folio-Setup.exe" and REL + "/latest/download/Folio-linux-x86_64.tar.xz".
-  const win = { href: "https://github.com/folio-browser/desktop/releases", label: "Download for Windows" };
-  const lin = { href: "https://github.com/folio-browser/desktop/releases", label: "Download for Linux" };
+  // Zen way: files live on GitHub Releases (NOT marked pre-release: /latest skips those and the button would 404).
+  // Direct file of the newest release: GitHub redirects /latest/download/<name> straight to the file, so the visitor's
+  // download starts on this page and never sees GitHub (Sammy, 2026-11-27). Release assets MUST keep these exact names.
+  const REL = "https://github.com/folio-browser/desktop/releases";
+  // Windows isn't released yet (beta 1 is Linux-only, 2026-11-28): no dead link. Set WIN_READY once Folio-Setup.exe is up.
+  const WIN_READY = false;
+  const win = WIN_READY ? { href: REL + "/latest/download/Folio-Setup.exe", label: "Download for Windows" }
+    : { href: "#download", label: "Windows version coming soon" };
+  const lin = { href: REL + "/latest/download/Folio-linux-x86_64.tar.xz", label: "Download for Linux" };
   const [main, other] = isLinux ? [lin, win] : [win, lin];
   $("#dlMain").href = main.href; $("#dlMain").textContent = main.label;
   // Like Zen: one button for the system you're on; the other one is a quiet line, not a second button.
