@@ -516,3 +516,10 @@ const CMP = {
 })();
 
 applyWall(WALLS.lake.img, WALLS.lake.name);
+
+// Support: copy the ShamCash address
+document.getElementById("copySham")?.addEventListener("click", async (e) => {
+  const b = e.currentTarget, a = document.getElementById("shamAddr").textContent.trim();
+  try { await navigator.clipboard.writeText(a); } catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById("shamAddr")); getSelection().removeAllRanges(); getSelection().addRange(r); }
+  b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy address"), 1600);
+});
