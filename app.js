@@ -264,7 +264,7 @@ setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeco
   for (const p of $$(".dl-os [data-os]")) p.hidden = p.dataset.os !== (isLinux ? "linux" : "win");
   const o = document.createElement("a"); o.href = other.href; o.textContent = isLinux ? "Folio for Windows" : "Folio for Linux";
   $("#dlOther").replaceChildren("On another computer? ", o);
-  $("#heroBtn").textContent = main.label; $("#navBtn").href = main.href;
+  $("#navBtn").href = "#download"; // the nav button scrolls to "Stop looking"; the real file is the button there
   if (isMac) $("#dlSay").textContent = "Folio runs on Windows and Linux. There is no Mac version yet.";
   if (isPhone) $("#dlSay").textContent = "Folio is a desktop browser. Open this page on your computer to get it.";
 })();

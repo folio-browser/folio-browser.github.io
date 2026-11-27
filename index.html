@@ -17,6 +17,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- The nav floats over the whole page, centred, all the way down (2026-11-27, Sammy: "make it stay on longer, center it,
+     a bit wider"). It lives outside the column: the column's containment would pin a fixed element to it. -->
+<header class="nav">
+  <a class="wordmark" href="#top" aria-label="Folio"><img src="assets/folio-mark.svg" alt=""><span aria-hidden="true">olio</span></a>
+  <nav class="tabs" id="navTabs" aria-label="Sections"><span class="nav-glider" aria-hidden="true"></span><a href="#films">Features</a><a href="#compare">Compare</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></nav>
+  <a class="btn btn-nav" id="navBtn" href="#download">Download</a>
+    </header>
 <div class="page">
 
   <!-- The stage: half the screen that never moves. Real Folio screenshots, one per wallpaper, and Folio built in HTML. -->
@@ -61,17 +68,12 @@
 
   <!-- The reading column -->
   <main class="column">
-    <header class="nav">
-      <a class="wordmark" href="#top" aria-label="Folio"><img src="assets/folio-mark.svg" alt=""><span aria-hidden="true">olio</span></a>
-      <nav class="tabs" id="navTabs" aria-label="Sections"><span class="nav-glider" aria-hidden="true"></span><a href="#films">Features</a><a href="#compare">Compare</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></nav>
-      <a class="btn btn-nav" id="navBtn" href="#download">Download</a>
-    </header>
 
     <section class="hero" id="top" data-stage="shot">
       <h1 id="heroTitle">The last browser you'll try.</h1>
       <p class="lead">The best of every browser. Private by default. Colored by your wallpaper.</p>
       <div class="hero-row">
-        <a class="btn" href="#download" id="heroBtn">Download Folio</a>
+        <a class="btn" href="#wallpapers" id="heroBtn">Try it with your wallpaper</a>
         <a class="link" href="#manifesto">See why</a>
       </div>
     </section>
@@ -180,7 +182,14 @@
     <div class="arc-say">
       <h2 id="arcHead">Arc closes December 22.</h2>
       <p>Your spaces, folders and pinned tabs move to Folio in one click.</p>
-      <a class="btn" href="#download">Move to Folio</a>
+      <details class="arc-how">
+        <summary class="btn">How to move from Arc</summary>
+        <ol>
+          <li>Open Folio's settings: the gear at the bottom of the sidebar.</li>
+          <li>Go to <b>Account and sync</b>, then <b>Import from Arc</b>.</li>
+          <li>Folio finds Arc's sidebar file by itself. Press <b>Import from Arc</b>: your spaces, folders, pinned tabs and Favorites come over.</li>
+        </ol>
+      </details>
     </div>
     <img src="img/real/vertical-left-wide.webp" alt="Folio with a vertical sidebar: Essentials, a space and its tabs" class="arc-shot" loading="lazy">
   </div>
@@ -304,7 +313,7 @@
     <div class="foot-brand">
       <p class="foot-mark" aria-hidden="true"><img src="assets/folio-mark.svg" alt=""><span>olio</span></p>
       <p class="foot-say">The best of every browser. Private by default, colored by your wallpaper.</p>
-      <a class="btn" href="#download">Download Folio</a>
+      <a class="btn btn-ghost" href="https://github.com/folio-browser/desktop">Source code on GitHub</a>
     </div>
     <div class="foot-cols">
       <p><span class="kind">Folio</span><a href="#films">Features</a><a href="#wallpapers">Wallpapers</a><a href="#compare">Compare</a><a href="#arc">Coming from Arc</a></p>
