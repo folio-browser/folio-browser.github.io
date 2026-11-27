@@ -640,3 +640,17 @@ h2.letters .word:not(:last-child) { margin-right: .26em; }
 .own-win .np-time { font-size: 5.3cqw; }
 .own-win .np-date { font-size: 1.2cqw; }
 @media (max-width: 860px) { .own-win { width: min(calc(100% - 24px), calc((40svh - 80px) * 1.6)); } }
+
+/* 2026-11-27 (Sammy): "most of the site reads in red, it's getting the accent colors; ensure the texts are all white".
+   Text never takes the wallpaper's accent and is never see-through (a faded label picked up the color behind it, red over
+   a sunset). Dark look only; the light look keeps its dark ink. The accent stays for buttons, rings and the slider. */
+@media not (prefers-color-scheme: light) {
+  :root { --soft: #ebe9f0; }
+  body, h1, h2, h3, .num-big, .arc-num, .arc h2, .arc-say h2, .sheet h2, .mf-end, .ob figcaption, kbd, .kc.mouse, .q-btn:hover,
+  .dl-other a, .num-say, .arc-say p, .sheet-note, .picks button, .own, .picks button[aria-pressed="true"], .own.on { color: #fff; }
+  .num-say, .arc-say p, .sheet-note { opacity: 1; }
+  /* the picker: every name stays solid white; the picture shows which one is chosen (the others dim) */
+  .picks button, .own { opacity: 1; }
+  .picks button:not([aria-pressed="true"]) img, .own:not(.on) .own-swatch { opacity: .6; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+  .picks button:hover img, .own:hover .own-swatch { opacity: 1; }
+}
