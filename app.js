@@ -259,8 +259,8 @@ setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeco
   // download starts on this page and never sees GitHub (Sammy, 2026-11-27). Release assets MUST keep these exact names.
   const REL = "https://github.com/folio-browser/desktop/releases";
   // Windows isn't released yet (beta 1 is Linux-only, 2026-11-28): no dead link. Set WIN_READY once Folio-Setup.exe is up.
-  const WIN_READY = false;
-  const win = WIN_READY ? { href: REL + "/latest/download/Folio-Setup.exe", label: "Download for Windows" }
+  const WIN_READY = true;
+  const win = WIN_READY ? { href: REL + "/download/v161.0/Folio-Setup.exe", label: "Download for Windows" }
     : { href: "#download", label: "Windows version coming soon" };
   const lin = { href: REL + "/download/v161.0/Folio-linux-x86_64.tar.xz", label: "Download for Linux" };
   const [main, other] = isLinux ? [lin, win] : [win, lin];
