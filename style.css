@@ -772,3 +772,7 @@ html { scroll-padding-top: 88px; }
 .support-addr code{font-size:.9rem;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.35);color:#fff;word-break:break-all}
 .support-qr{width:180px;height:180px;padding:10px;border-radius:14px;background:#fff;flex:none}
 @media (max-width:640px){.support-card{flex-direction:column;text-align:center}.support-addr{justify-content:center}}
+/* Support is its own screen like the other sections (it was skipped by the mandatory snap). */
+.support { scroll-snap-align: center; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 40px 0; }
+.support-card { width: 100%; }
+@media (max-width: 860px) { .support { min-height: auto; padding: 64px 0; } }
