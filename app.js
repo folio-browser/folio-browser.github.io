@@ -245,8 +245,8 @@ setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeco
   const isPhone = /android|iphone|ipad/i.test(ua);
   // Zen way: files live on GitHub Releases. Once the first release is up, switch to the direct files:
   // REL + "/latest/download/Folio-Setup.exe" and REL + "/latest/download/Folio-linux-x86_64.tar.xz".
-  const win = { href: "https://github.com/SammyNashed/Folio/releases", label: "Download for Windows" };
-  const lin = { href: "https://github.com/SammyNashed/Folio/releases", label: "Download for Linux" };
+  const win = { href: "https://github.com/folio-browser/desktop/releases", label: "Download for Windows" };
+  const lin = { href: "https://github.com/folio-browser/desktop/releases", label: "Download for Linux" };
   const [main, other] = isLinux ? [lin, win] : [win, lin];
   $("#dlMain").href = main.href; $("#dlMain").textContent = main.label;
   // Like Zen: one button for the system you're on; the other one is a quiet line, not a second button.
