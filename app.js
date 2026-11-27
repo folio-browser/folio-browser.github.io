@@ -89,8 +89,8 @@ async function applyWall(src, caption) {
   } else {
     // Folio's own dark palette: the sidebar color as paper, its accent (already 4.5:1 on it) for the action.
     const paper = p.side, paper2 = p.side.map(v => v + (255 - v) * 0.06), field = p.side.map(v => v * 0.72);
-    set("--paper", hex(paper)); set("--paper-2", hex(paper2)); set("--ink", "#f2f0f6"); set("--soft", "#b9b5c2");
-    set("--accent", hex(p.accent)); set("--accent-ink", contrast(p.accent, [18, 17, 21]) >= contrast(p.accent, [255, 255, 255]) ? "#121115" : "#ffffff");
+    set("--paper", hex(paper)); set("--paper-2", hex(paper2)); set("--ink", "#ffffff"); set("--soft", "#ebe9f0"); // all text white (2026-11-27)
+    set("--accent", hex(p.accent)); set("--accent-ink", "#ffffff"); // white on every button (2026-11-27)
     set("--field", hex(field)); set("--field-ink", "#f2f0f6"); set("--glow", hex(p.accent));
     $("meta[name=theme-color]")?.setAttribute("content", hex(paper));
   }

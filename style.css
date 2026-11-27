@@ -654,3 +654,11 @@ h2.letters .word:not(:last-child) { margin-right: .26em; }
   .picks button:not([aria-pressed="true"]) img, .own:not(.on) .own-swatch { opacity: .6; transition: opacity .3s var(--ease), transform .3s var(--ease); }
   .picks button:hover img, .own:hover .own-swatch { opacity: 1; }
 }
+/* buttons: white text, so the accent behind it is deepened to keep it crisp (2026-11-27) */
+@media not (prefers-color-scheme: light) {
+  .btn, .btn-nav, .btn-big, .arc .btn { background: color-mix(in srgb, var(--accent) 62%, #0d0c12); color: #fff; }
+  .btn:hover, .btn-nav:hover { background: color-mix(in srgb, var(--accent) 74%, #0d0c12); }
+  .nav nav a, .wordmark { color: #fff; }
+}
+/* "Folio has all of them." fits its column (it ran past the left edge in a narrow window) */
+.mf-end { width: auto; max-width: min(92%, 18ch); white-space: normal; text-wrap: balance; font-size: clamp(2rem, 1.1rem + 2.4vw, 3.6rem); }
