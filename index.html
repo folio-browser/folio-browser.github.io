@@ -31,11 +31,16 @@
     <div class="mock" id="mock" data-ui>
       <img class="real-shot" id="realShot" src="img/real/vertical-left-wide.webp" alt="Folio in the vertical layout, sidebar on the left, wide">
     </div>
-    <!-- Your own picture: Folio's new tab page on it (glass F tinted by the picture, clock and date), as Folio draws it -->
-    <div class="np" id="np" aria-hidden="true">
-      <div class="np-mark"><div class="np-wall"></div></div>
-      <div class="np-time" id="npTime">--:--</div>
-      <div class="np-date" id="npDate"></div>
+    <!-- Your own picture: Folio's real window (sidebar, tiles, tabs, border), lifted off the five real screenshots
+         (real/window-matte.png, see CLAUDE.md), laid over the visitor's picture; the F and clock are drawn live, tinted by it -->
+    <div class="own-win" id="ownWin" aria-hidden="true">
+      <div class="ow-tint"></div>
+      <img class="ow-matte" src="img/window-matte.webp" alt="" loading="lazy">
+      <div class="np" id="np">
+        <div class="np-mark"><div class="np-wall"></div></div>
+        <div class="np-time" id="npTime">--:--</div>
+        <div class="np-date" id="npDate"></div>
+      </div>
     </div>
 
     <div class="stage-films" id="stageFilms" data-ui>

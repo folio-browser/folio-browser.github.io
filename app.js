@@ -109,7 +109,7 @@ function showShot(key) {
 function pick(key) {
   current = key;
   $(".own").classList.remove("on");
-  $("#stage").classList.remove("own");
+  $("#stage").classList.remove("ownpic");
   for (const b of $$("#picks button")) b.setAttribute("aria-pressed", String(b.dataset.key === key));
   showShot(key);
   $("#stage").classList.toggle("ui", activeStage === "ui");
@@ -129,7 +129,7 @@ $("#ownFile").addEventListener("change", async (e) => {
   $(".own").classList.add("on");
   $("#ownSwatch").style.backgroundImage = `url("${url}")`;
   showShot("none");
-  $("#stage").classList.add("own");
+  $("#stage").classList.add("ownpic");
   await applyWall(url, "Your picture as Folio's new tab: read on this page, never uploaded");
 });
 
