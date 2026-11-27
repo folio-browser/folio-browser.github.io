@@ -678,11 +678,57 @@ h2.letters .word:not(:last-child) { margin-right: .26em; }
 .nav nav.tabs.has-current .nav-glider { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .nav-glider { transition: opacity .2s; } }
 @container (max-width: 560px) { .nav nav.tabs a { padding: 0 9px; } }
-/* Not enough room on one line (a narrow window or a zoomed page): the tabs take their own row under the logo and
-   Download, instead of disappearing (2026-11-27: at Sammy's zoom the old "hide under 470px" rule removed them). */
-@container (max-width: 470px) { .nav nav.tabs { display: flex; } }
+
+/* ---------- footer, Zen-style (2026-11-27): brand + one line + Download, link columns, a quiet base line ---------- */
+.foot { display: flex !important; flex-direction: column; gap: 44px; padding: 72px 0 32px; font-size: var(--step-body); color: #fff; min-height: auto; }
+.foot-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.foot-brand .foot-mark { font-size: clamp(4rem, 2rem + 6vw, 7.5rem); margin: 0; }
+.foot-say { max-width: 34ch; font-size: var(--step-lead); line-height: 1.35; }
+.foot .foot-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px 32px; }
+.foot .foot-cols p { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.foot .foot-cols .kind { font-size: var(--step-small); font-weight: 600; letter-spacing: .02em; color: rgba(255, 255, 255, .6); margin-bottom: 2px; }
+.foot .foot-cols a { color: #fff; text-decoration: none; width: fit-content; }
+.foot .foot-cols a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot-base { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, .12); font-size: var(--step-small); color: rgba(255, 255, 255, .72); }
+.foot-credits summary { cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 4px; }
+.foot-credits summary::-webkit-details-marker { display: none; }
+.foot-credits[open] { flex-basis: 100%; }
+.foot-credits p { margin-top: 10px; max-width: 75ch; line-height: 1.6; }
+.foot-credits a { color: inherit; }
+
+/* Nav = one sticky glass bar (2026-11-27, Sammy: the logo and Download disappeared when the tabs wrapped): logo, tabs,
+   Download always on one row and always on screen. Tight column: the tabs get compact, the wordmark keeps only the F. */
+.nav { position: sticky; top: 10px; z-index: 30; height: 60px; margin-top: 10px; padding: 0 10px 0 16px; gap: 14px; border-radius: 16px;
+  background: rgba(18, 16, 24, .55); border: 1px solid rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+.nav nav.tabs { margin-left: auto; margin-right: 0; }
+.nav .btn-nav { flex: none; }
+html { scroll-padding-top: 84px; }
 @container (max-width: 640px) {
-  .nav { flex-wrap: wrap; height: auto; padding: 14px 0 6px; row-gap: 12px; }
-  .nav nav.tabs { order: 3; flex-basis: 100%; margin-left: 0; justify-content: space-between; }
-  .nav nav.tabs a { flex: 1; justify-content: center; padding: 0 6px; }
+  .nav { gap: 10px; padding: 0 8px 0 12px; }
+  .nav nav.tabs a { padding: 0 8px; font-size: .86rem; }
+  .nav .btn-nav { padding: 0 14px; }
+}
+@container (max-width: 540px) { .nav .wordmark span { display: none; } .nav nav.tabs { margin-left: auto; } }
+@container (max-width: 430px) { .nav nav.tabs a[href="#faq"] { display: none; } }
+@media (max-width: 860px) { .nav { top: 6px; } .nav nav.tabs { display: none; } }
+/* Manifesto after the merge (2026-11-27, "the layouting issue is back"): the line is one line, sized to the column; the
+   lockup (icon + line) rises toward the title so the empty ring doesn't leave a hole between them. */
+.mf-end { white-space: nowrap; max-width: none; font-size: min(var(--step-head), 8.4cqw); }
+.orbit { transition: transform 1s cubic-bezier(.3, 1.2, .4, 1) .3s; }
+.manifesto.done .orbit { transform: translateY(calc(var(--r) * -0.42)); }
+@media (prefers-reduced-motion: reduce) { .orbit { transition: none; } }
+
+/* Stage sized to what it shows (2026-11-27, Sammy: "taking too much space"): the Folio window (16:10) with a frame of
+   wallpaper and the caption bar, never taller than the screen; sticky and centred while the column scrolls. */
+.page { container-type: inline-size; container-name: page; }
+@media (min-width: 861px) {
+  .stage {
+    --stage-w: calc((100cqw - 3 * var(--gap)) * 0.55);
+    --stage-h: min(calc(100svh - 2 * var(--gap)), calc(var(--stage-w) * 0.625 + 150px));
+    height: var(--stage-h); align-self: start;
+    top: max(var(--gap), calc((100svh - var(--stage-h)) / 2));
+  }
+  .own-win { width: min(calc(100% - 56px), calc((var(--stage-h) - 140px) * 1.6)); }
 }
