@@ -118,20 +118,31 @@ function pick(key) {
 let userPicked = false;
 for (const b of $$("#picks button")) b.addEventListener("click", () => { userPicked = true; pick(b.dataset.key); stopCycle(); });
 
-// Your own picture: read in this page only (never uploaded), then shown in the HTML Folio.
+// Your own picture: read in this page only (never uploaded), then shown in the HTML Folio. It belongs to the wallpaper
+// section: the films and Make it yours were shot on the lake, so there the stage wears the lake and your picture comes
+// back when you return (2026-11-27, Sammy: "its background is being shown on others").
+let ownUrl = "";
+function showOwn() {
+  if (!ownUrl) return;
+  current = "own";
+  for (const b of $$("#picks button")) b.setAttribute("aria-pressed", "false");
+  $(".own").classList.add("on");
+  showShot("none");
+  $("#stage").classList.add("ownpic");
+  return applyWall(ownUrl, "Your picture as Folio's new tab: read on this page, never uploaded");
+}
 $("#ownFile").addEventListener("change", async (e) => {
   const f = e.target.files?.[0];
   if (!f) return;
-  const url = URL.createObjectURL(f);
-  current = "own";
+  if (ownUrl) URL.revokeObjectURL(ownUrl);
+  ownUrl = URL.createObjectURL(f);
+  userPicked = true;
   stopCycle();
-  for (const b of $$("#picks button")) b.setAttribute("aria-pressed", "false");
-  $(".own").classList.add("on");
-  $("#ownSwatch").style.backgroundImage = `url("${url}")`;
-  showShot("none");
-  $("#stage").classList.add("ownpic");
-  await applyWall(url, "Your picture as Folio's new tab: read on this page, never uploaded");
+  $("#ownSwatch").style.backgroundImage = `url("${ownUrl}")`;
+  await showOwn();
 });
+// Back to what the visitor had before a film or Make it yours took the stage.
+const restore = (k) => { if (k === "own") showOwn(); else if (k && userPicked) pick(k); };
 
 // ---- the stage follows the reading column: real screenshots, or Folio built in HTML for the controls ----
 // Films: the block in the middle of the screen plays its recording in the stage (phones: inline, while visible).
@@ -143,7 +154,7 @@ let beforeFilm = null, beforeUi = null;
 function showFilm(key) {
   if (filmOn === key) return;
   if (key && !filmOn) { beforeFilm = current; if (current !== "lake") { const keep = cycle; pick("lake"); cycle = keep; } }
-  if (!key && filmOn && beforeFilm && beforeFilm !== "lake" && beforeFilm !== "own" && userPicked) pick(beforeFilm);
+  if (!key && filmOn && beforeFilm && beforeFilm !== "lake") restore(beforeFilm);
   filmOn = key;
   $("#stage").classList.toggle("filming", !!key);
   for (const v of $$("#stageFilms video")) {
@@ -171,8 +182,8 @@ const io = new IntersectionObserver((entries) => {
     activeStage = en.target.dataset.stage;
     const ui = activeStage === "ui";
     // The Make it yours shots were taken on the blue lake: the page wears it there, like during the films.
-    if (ui && current !== "lake" && current !== "own") { beforeUi = current; const keep = cycle; pick("lake"); cycle = keep; }
-    if (!ui && beforeUi) { const b = beforeUi; beforeUi = null; if (userPicked && b !== "own") pick(b); }
+    if (ui && current !== "lake") { beforeUi = current; const keep = cycle; pick("lake"); cycle = keep; }
+    if (!ui && beforeUi) { const b = beforeUi; beforeUi = null; restore(b); }
     $("#stage").classList.toggle("ui", ui);
   }
 }, { rootMargin: "-45% 0px -45% 0px" });
@@ -462,6 +473,32 @@ const CMP = {
       if (e.isIntersecting) { show(cur); if (!reduce) auto = setInterval(next, 3000); }
     }
   }, { threshold: 0.4 }).observe($("#keys"));
+})();
+
+// ---- the nav tabs: the section you're reading is the selected tab; the highlight slides to it ----
+(function () {
+  const bar = $("#navTabs"); if (!bar) return;
+  const glider = $(".nav-glider", bar), links = $$("a", bar);
+  // which tab each part of the page belongs to
+  const owner = { films: "#films", wallpapers: "#films", features: "#films", numbers: "#films", manifesto: "#films", arc: "#films",
+    compare: "#compare", privacy: "#privacy", keys: "#privacy", faq: "#faq" };
+  const place = (a) => {
+    for (const l of links) l.setAttribute("aria-current", String(l === a));
+    bar.classList.toggle("has-current", !!a);
+    if (!a) return;
+    glider.style.width = a.offsetWidth + "px";
+    glider.style.transform = `translateX(${a.offsetLeft}px)`;
+  };
+  let cur = null;
+  const seen = new Map();
+  const spy = new IntersectionObserver((es) => {
+    for (const e of es) seen.set(e.target.id, e.isIntersecting);
+    const id = [...seen].find(([, on]) => on)?.[0];
+    const a = id ? links.find(l => l.getAttribute("href") === owner[id]) : null;
+    if (a !== cur) { cur = a; place(a); }
+  }, { rootMargin: "-45% 0px -45% 0px" });
+  for (const id of Object.keys(owner)) { const s = document.getElementById(id); if (s) spy.observe(s); }
+  addEventListener("resize", () => cur && place(cur));
 })();
 
 applyWall(WALLS.lake.img, WALLS.lake.name);

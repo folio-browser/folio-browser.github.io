@@ -662,3 +662,27 @@ h2.letters .word:not(:last-child) { margin-right: .26em; }
 }
 /* "Folio has all of them." fits its column (it ran past the left edge in a narrow window) */
 .mf-end { width: auto; max-width: min(92%, 18ch); white-space: normal; text-wrap: balance; font-size: clamp(2rem, 1.1rem + 2.4vw, 3.6rem); }
+
+/* ---------- nav as browser tabs (2026-11-27, Sammy: "make them in a browser tabs style") ----------
+   A tab strip: each link a tab; the section you're reading is the selected tab, and the highlight slides to it. */
+.nav nav.tabs { position: relative; display: flex; gap: 2px; padding: 4px; margin-left: auto; border-radius: 12px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .08); }
+.nav nav.tabs a { position: relative; z-index: 1; display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px; border-radius: 8px;
+  color: #fff; text-decoration: none; font-size: var(--step-small); font-weight: 500; opacity: .78; transition: opacity .2s var(--ease), background-color .2s var(--ease); }
+.nav nav.tabs a:hover { opacity: 1; text-decoration: none; background: rgba(255, 255, 255, .06); }
+.nav nav.tabs a[aria-current="true"] { opacity: 1; }
+.nav nav.tabs a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.nav-glider { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 8px;
+  background: rgba(255, 255, 255, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 2px 8px rgba(0, 0, 0, .25);
+  transition: transform .45s cubic-bezier(.3, 1.3, .4, 1), width .45s cubic-bezier(.3, 1.3, .4, 1), opacity .3s var(--ease); opacity: 0; }
+.nav nav.tabs.has-current .nav-glider { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .nav-glider { transition: opacity .2s; } }
+@container (max-width: 560px) { .nav nav.tabs a { padding: 0 9px; } }
+/* Not enough room on one line (a narrow window or a zoomed page): the tabs take their own row under the logo and
+   Download, instead of disappearing (2026-11-27: at Sammy's zoom the old "hide under 470px" rule removed them). */
+@container (max-width: 470px) { .nav nav.tabs { display: flex; } }
+@container (max-width: 640px) {
+  .nav { flex-wrap: wrap; height: auto; padding: 14px 0 6px; row-gap: 12px; }
+  .nav nav.tabs { order: 3; flex-basis: 100%; margin-left: 0; justify-content: space-between; }
+  .nav nav.tabs a { flex: 1; justify-content: center; padding: 0 6px; }
+}
