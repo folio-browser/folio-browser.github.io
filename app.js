@@ -262,7 +262,7 @@ setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeco
   const WIN_READY = false;
   const win = WIN_READY ? { href: REL + "/latest/download/Folio-Setup.exe", label: "Download for Windows" }
     : { href: "#download", label: "Windows version coming soon" };
-  const lin = { href: REL + "/latest/download/Folio-linux-x86_64.tar.xz", label: "Download for Linux" };
+  const lin = { href: REL + "/download/v161.0/Folio-linux-x86_64.tar.xz", label: "Download for Linux" };
   const [main, other] = isLinux ? [lin, win] : [win, lin];
   $("#dlMain").href = main.href; $("#dlMain").textContent = main.label;
   // Like Zen: one button for the system you're on; the other one is a quiet line, not a second button.
