@@ -258,7 +258,7 @@ setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeco
   // Direct file of the newest release: GitHub redirects /latest/download/<name> straight to the file, so the visitor's
   // download starts on this page and never sees GitHub (Sammy, 2026-11-27). Release assets MUST keep these exact names.
   const REL = "https://github.com/folio-browser/desktop/releases";
-  // Windows isn't released yet (beta 1 is Linux-only, 2026-11-28): no dead link. Set WIN_READY once Folio-Setup.exe is up.
+  // Windows is live since 2026-11-28 (publish-windows.sh set WIN_READY and the exact-tag link). false = "coming soon", no dead link.
   const WIN_READY = true;
   const win = WIN_READY ? { href: REL + "/download/v161.0/Folio-Setup.exe", label: "Download for Windows" }
     : { href: "#download", label: "Windows version coming soon" };
