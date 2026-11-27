@@ -412,18 +412,32 @@ const CMP = {
   if ($(".numbers")) nio.observe($(".numbers"));
 })();
 
-// ---- Arc: days left, on the visitor's own clock; counts down to it whenever the section comes into view ----
+// ---- Arc: days left, on the visitor's own clock (their own midnight, their own time zone); counts down to it whenever
+// the section comes into view, and ticks over by itself at midnight on a page left open (2026-11-27). ----
 (function () {
   const num = $("#arcNum"); if (!num) return;
   const end = new Date(2026, 11, 22); // December 22, 2026, local midnight
-  const days = Math.ceil((end - new Date()) / 86400000);
-  if (days <= 0) {
-    $(".arc-count").hidden = true;
-    $("#arcHead").textContent = "Arc has closed.";
-    return;
-  }
-  num.textContent = days;
-  $("#arcUnit").textContent = days === 1 ? "day left on Arc." : "days left on Arc.";
+  const daysLeft = () => Math.ceil((end - new Date()) / 86400000);
+  let days = 0;
+  const show = () => {
+    days = daysLeft();
+    if (days <= 0) {
+      $(".arc-count").hidden = true;
+      $("#arcHead").textContent = "Arc has closed.";
+      return false;
+    }
+    num.textContent = days;
+    $("#arcUnit").textContent = days === 1 ? "day left on Arc." : "days left on Arc.";
+    return true;
+  };
+  const atMidnight = () => {
+    const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    setTimeout(() => { if (show()) atMidnight(); }, next - now + 500);
+  };
+  if (!show()) return;
+  atMidnight();
+  // a laptop that slept through midnight: check again when the page is looked at
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && daysLeft() !== days) show(); });
   const run = () => {
     if (reduce) return;
     const from = Math.min(99, days + 40), t0 = performance.now(), dur = 1300;
