@@ -1,0 +1,467 @@
+// Folio site: the wallpaper you pick recolors the whole page, with the same palette code Folio runs
+// (FolioTheme.palette and lightVersion, browser/components/folio-settings/content/folio-theme.js).
+document.documentElement.classList.remove("no-js");
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const phone = matchMedia("(max-width: 860px)");
+
+const WALLS = {
+  lake: { name: "Misty morning by Bohinj lake", img: "img/paint-lake.webp" },
+  sunset: { name: "My god is here and here I wait, DeeAshley", img: "img/paint-sunset.webp" },
+  stars: { name: "Purple starry sky night view", img: "img/paint-stars.webp" },
+  dnieper: { name: "Moonlit Night on the Dnieper, Kuindzhi", img: "img/paint-dnieper.webp" },
+  sand: { name: "Ripples form patterns, orange sands", img: "img/paint-sand.webp" },
+};
+
+// ---- Folio's palette (ported 1:1 where it matters: hue buckets, lifted accent, dark sidebar, 4.5:1 contrast) ----
+const lum = (rgb) => { const [r, g, b] = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+const hex = (a) => "#" + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+function palette(img) {
+  const N = 48, c = document.createElement("canvas");
+  c.width = c.height = N;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, N, N);
+  const px = ctx.getImageData(0, 0, N, N).data;
+  const buckets = Array.from({ length: 12 }, () => ({ w: 0, r: 0, g: 0, b: 0 }));
+  let ar = 0, ag = 0, ab = 0, n = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    const r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255;
+    ar += r; ag += g; ab += b; n++;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, l = (max + min) / 2;
+    const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    if (s < 0.12 || l < 0.12 || l > 0.92) continue;
+    let h = d === 0 ? 0 : max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h = (h * 60 + 360) % 360;
+    const bk = buckets[Math.floor(h / 30)], w = s * (1 - Math.abs(2 * l - 1) * 0.5);
+    bk.w += w; bk.r += r * w; bk.g += g * w; bk.b += b * w;
+  }
+  const best = buckets.reduce((a, b) => (b.w > a.w ? b : a));
+  const toRgb = (r, g, b) => [r, g, b].map(v => Math.round(Math.min(1, Math.max(0, v)) * 255));
+  const mono = best.w / n < 0.01;
+  let accent = mono ? [212, 212, 216] : toRgb(best.r / best.w, best.g / best.w, best.b / best.w);
+  if (!mono) {
+    const [r, g, b] = accent.map(v => v / 255);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+    const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    let h = d === 0 ? 0 : max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h = (h * 60 + 360) % 360;
+    const L = 0.64, S = Math.max(0.55, Math.min(0.95, s));
+    const C = (1 - Math.abs(2 * L - 1)) * S, X = C * (1 - Math.abs(((h / 60) % 2) - 1)), m = L - C / 2;
+    const [r1, g1, b1] = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
+    accent = toRgb(r1 + m, g1 + m, b1 + m);
+  }
+  const avg = [ar / n, ag / n, ab / n].map(v => v * 255);
+  const side = avg.map((v, i) => Math.round(v * 0.28 + [16, 15, 20][i] * 0.72));
+  for (let i = 0; i < 20 && contrast(accent, side) < 4.5; i++) accent = accent.map(v => Math.round(v + (255 - v) * 0.1));
+  return { accent, side, avg };
+}
+// The light page: paper from the wallpaper (Folio's lightVersion recipe), and an accent deep enough for 4.5:1 on it.
+function pagePalette(p) {
+  const paper = p.avg.map(v => 242 * 0.78 + v * 0.22);
+  const paper2 = paper.map(v => v - 16);
+  let a = p.accent;
+  for (let i = 0; i < 30 && (contrast(a, paper) < 4.8); i++) a = a.map(v => v * 0.9);
+  const soft = paper.map(v => v * 0.32);
+  return { paper, paper2, accent: a, soft };
+}
+const cache = new Map();
+function loadImg(src) {
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+// Dark is the default (it is how Folio looks, and see-through Folio asks sites for dark); light follows the system.
+const lightMq = matchMedia("(prefers-color-scheme: light)");
+let lastSrc = null, lastCaption = null;
+async function applyWall(src, caption) {
+  lastSrc = src; if (caption) lastCaption = caption;
+  let p = cache.get(src);
+  if (!p) { p = palette(await loadImg(src)); cache.set(src, p); }
+  if (src !== lastSrc) return;
+  const set = (k, v) => root.style.setProperty(k, v);
+  if (lightMq.matches) {
+    const q = pagePalette(p);
+    set("--paper", hex(q.paper)); set("--paper-2", hex(q.paper2)); set("--ink", "#121115"); set("--soft", hex(q.soft));
+    set("--accent", hex(q.accent)); set("--accent-ink", "#ffffff");
+    set("--field", hex(p.side)); set("--field-ink", "#f2f0f6"); set("--glow", hex(p.accent));
+    $("meta[name=theme-color]")?.setAttribute("content", hex(q.paper));
+  } else {
+    // Folio's own dark palette: the sidebar color as paper, its accent (already 4.5:1 on it) for the action.
+    const paper = p.side, paper2 = p.side.map(v => v + (255 - v) * 0.06), field = p.side.map(v => v * 0.72);
+    set("--paper", hex(paper)); set("--paper-2", hex(paper2)); set("--ink", "#f2f0f6"); set("--soft", "#b9b5c2");
+    set("--accent", hex(p.accent)); set("--accent-ink", contrast(p.accent, [18, 17, 21]) >= contrast(p.accent, [255, 255, 255]) ? "#121115" : "#ffffff");
+    set("--field", hex(field)); set("--field-ink", "#f2f0f6"); set("--glow", hex(p.accent));
+    $("meta[name=theme-color]")?.setAttribute("content", hex(paper));
+  }
+  set("--mock-side", p.side.join(","));
+  set("--mock-accent", hex(p.accent));
+  set("--mock-wall", `url("${src}")`);
+  if (caption) $("#stageCaption").textContent = caption;
+}
+lightMq.addEventListener("change", () => lastSrc && applyWall(lastSrc, lastCaption));
+
+// ---- picking a wallpaper ----
+let current = "lake", activeStage = "shot";
+function showShot(key) {
+  for (const img of $$("#shots img")) img.classList.toggle("on", img.dataset.key === key);
+}
+function pick(key) {
+  current = key;
+  $(".own").classList.remove("on");
+  $("#stage").classList.remove("own");
+  for (const b of $$("#picks button")) b.setAttribute("aria-pressed", String(b.dataset.key === key));
+  showShot(key);
+  $("#stage").classList.toggle("ui", activeStage === "ui");
+  applyWall(WALLS[key].img, WALLS[key].name);
+}
+let userPicked = false;
+for (const b of $$("#picks button")) b.addEventListener("click", () => { userPicked = true; pick(b.dataset.key); stopCycle(); });
+
+// Your own picture: read in this page only (never uploaded), then shown in the HTML Folio.
+$("#ownFile").addEventListener("change", async (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  current = "own";
+  stopCycle();
+  for (const b of $$("#picks button")) b.setAttribute("aria-pressed", "false");
+  $(".own").classList.add("on");
+  $("#ownSwatch").style.backgroundImage = `url("${url}")`;
+  showShot("none");
+  $("#stage").classList.add("own");
+  await applyWall(url, "Your picture as Folio's new tab: read on this page, never uploaded");
+});
+
+// ---- the stage follows the reading column: real screenshots, or Folio built in HTML for the controls ----
+// Films: the block in the middle of the screen plays its recording in the stage (phones: inline, while visible).
+const films = $$(".film");
+let filmOn = null;
+// The films were recorded on the blue lake wallpaper: while one plays, the stage and the page wear that wallpaper and the
+// slow wallpaper cycle waits (2026-11-26, Sammy: "the wallpapers behind keep changing but the recordings don't").
+let beforeFilm = null, beforeUi = null;
+function showFilm(key) {
+  if (filmOn === key) return;
+  if (key && !filmOn) { beforeFilm = current; if (current !== "lake") { const keep = cycle; pick("lake"); cycle = keep; } }
+  if (!key && filmOn && beforeFilm && beforeFilm !== "lake" && beforeFilm !== "own" && userPicked) pick(beforeFilm);
+  filmOn = key;
+  $("#stage").classList.toggle("filming", !!key);
+  for (const v of $$("#stageFilms video")) {
+    const on = v.dataset.film === key;
+    v.classList.toggle("on", on);
+    if (on) { v.currentTime = 0; if (!reduce) v.play().catch(() => {}); } else v.pause();
+  }
+}
+const fio = new IntersectionObserver((es) => {
+  for (const e of es) {
+    if (phone.matches) {
+      const v = $(".film-inline", e.target);
+      if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause();
+      continue;
+    }
+    if (e.isIntersecting) showFilm(e.target.dataset.film);
+    else if (filmOn === e.target.dataset.film) showFilm(null);
+  }
+}, { rootMargin: "-40% 0px -40% 0px" });
+for (const f of films) fio.observe(f);
+
+const io = new IntersectionObserver((entries) => {
+  for (const en of entries) {
+    if (!en.isIntersecting) continue;
+    activeStage = en.target.dataset.stage;
+    const ui = activeStage === "ui";
+    // The Make it yours shots were taken on the blue lake: the page wears it there, like during the films.
+    if (ui && current !== "lake" && current !== "own") { beforeUi = current; const keep = cycle; pick("lake"); cycle = keep; }
+    if (!ui && beforeUi) { const b = beforeUi; beforeUi = null; if (userPicked && b !== "own") pick(b); }
+    $("#stage").classList.toggle("ui", ui);
+  }
+}, { rootMargin: "-45% 0px -45% 0px" });
+for (const s of $$("[data-stage]")) io.observe(s);
+
+// Until the visitor picks one, the stage cycles slowly through the five (the signature crossfade).
+const ORDER = Object.keys(WALLS);
+let cycle = null;
+function startCycle() {
+  if (reduce) return;
+  cycle = setInterval(() => {
+    if (document.hidden || filmOn || activeStage === "ui") return; // the films and the real shots were taken on the lake
+    const k = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length];
+    pick(k);
+  }, 6500);
+}
+function stopCycle() { clearInterval(cycle); cycle = null; }
+startCycle();
+
+// ---- Make it yours: three real Folio settings, each combination a real screenshot (img/real/<layout>-<side>-<width>) ----
+const LAYOUT_NOTE = { // Folio's own descriptions, from Settings, Look and Feel
+  vertical: "A sidebar with the address bar inside it. No top bar.",
+  horizontal: "A top bar across the window, with the sidebar beside the page.",
+  compact: "The sidebar is hidden. Only the top bar and the page.",
+};
+const look = { layout: "vertical", side: "left", width: "wide" };
+function showLook() {
+  const img = $("#realShot");
+  const next = `img/real/${look.layout}-${look.side}-${look.width}.webp`;
+  if (!img.src.endsWith(next)) { img.style.opacity = ".4"; img.onload = () => { img.style.opacity = "1"; }; img.src = next; }
+  img.alt = `Folio in the ${look.layout} layout` + (look.layout === "compact" ? "" : `, sidebar on the ${look.side}, ${look.width === "icons" ? "icons only" : "full tabs"}`);
+  $("#ctlLayoutNote").textContent = LAYOUT_NOTE[look.layout];
+  // Compact has no sidebar: its side and width do nothing, so they say so.
+  for (const id of ["#ctlSide", "#ctlWidth"]) $(id).classList.toggle("off", look.layout === "compact");
+}
+// preload, so a click swaps at once
+for (const l of ["vertical", "horizontal", "compact"]) for (const s of ["left", "right"]) for (const w of ["wide", "icons"]) { const i = new Image(); i.src = `img/real/${l}-${s}-${w}.webp`; }
+function seg(id, fn) {
+  const g = $(id);
+  g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    for (const x of $$("button", g)) x.setAttribute("aria-checked", String(x === b));
+    fn(b.dataset.v);
+  });
+  g.addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    const bs = $$("button", g), i = bs.findIndex(x => x.getAttribute("aria-checked") === "true");
+    const n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length]; n.click(); n.focus();
+  });
+}
+seg("#ctlLayout", (v) => { look.layout = v; showLook(); });
+seg("#ctlSide", (v) => { look.side = v; showLook(); });
+seg("#ctlWidth", (v) => { look.width = v; showLook(); });
+showLook();
+
+// Folio's new tab clock (for "Your own picture"): updates on the minute.
+function tick() {
+  const d = new Date();
+  $("#npTime").textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  $("#npDate").textContent = d.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+}
+tick();
+setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
+
+// ---- download: the visitor's system first ----
+(function () {
+  const ua = navigator.userAgent, plat = navigator.userAgentData?.platform || navigator.platform || "";
+  const isLinux = /linux/i.test(plat) && !/android/i.test(ua);
+  const isMac = /mac/i.test(plat) && !/iphone|ipad/i.test(ua);
+  const isPhone = /android|iphone|ipad/i.test(ua);
+  // Zen way: files live on GitHub Releases. Once the first release is up, switch to the direct files:
+  // REL + "/latest/download/Folio-Setup.exe" and REL + "/latest/download/Folio-linux-x86_64.tar.xz".
+  const win = { href: "https://github.com/SammyNashed/Folio/releases", label: "Download for Windows" };
+  const lin = { href: "https://github.com/SammyNashed/Folio/releases", label: "Download for Linux" };
+  const [main, other] = isLinux ? [lin, win] : [win, lin];
+  $("#dlMain").href = main.href; $("#dlMain").textContent = main.label;
+  // Like Zen: one button for the system you're on; the other one is a quiet line, not a second button.
+  for (const p of $$(".dl-os [data-os]")) p.hidden = p.dataset.os !== (isLinux ? "linux" : "win");
+  const o = document.createElement("a"); o.href = other.href; o.textContent = isLinux ? "Folio for Windows" : "Folio for Linux";
+  $("#dlOther").replaceChildren("On another computer? ", o);
+  $("#heroBtn").textContent = main.label; $("#navBtn").href = main.href;
+  if (isMac) $("#dlSay").textContent = "Folio runs on Windows and Linux. There is no Mac version yet.";
+  if (isPhone) $("#dlSay").textContent = "Folio is a desktop browser. Open this page on your computer to get it.";
+})();
+
+// ---- entrances: every heading rises letter by letter (like the hero), then its text, then the rest.
+// Reversible (2026-11-27, Sammy): leaving a section plays it backwards, coming back plays it again.
+if (!reduce) {
+  for (const h of $$("main h2, .after h2, .compare h2, .arc h2")) {
+    if (h.querySelector(".lt")) continue;
+    const text = h.textContent; let i = 0;
+    h.setAttribute("aria-label", text);
+    h.replaceChildren(...text.split(" ").flatMap((w, k, all) => {
+      const word = document.createElement("span"); word.className = "word"; word.setAttribute("aria-hidden", "true");
+      for (const ch of w) { const s = document.createElement("span"); s.className = "lt"; s.style.setProperty("--i", i++); s.textContent = ch; word.append(s); }
+      return [word]; // gaps are margins (style.css), so flex headings keep them
+    }));
+    h.classList.add("letters");
+  }
+  const groups = $$(".films-head > .say, .film, .showcase, .features, .cmp-head, .arc-count, .arc-say, .privacy, .pv-log, .numbers, .kb-say, .faq, .download");
+  for (const g of groups) [...g.children].forEach((c, i) => { if (!c.classList.contains("letters")) { c.classList.add("rise"); c.style.setProperty("--d", `${Math.min(i, 6) * 80 + 180}ms`); } });
+  const rio = new IntersectionObserver((es) => {
+    for (const e of es) {
+      const on = e.isIntersecting;
+      if (e.target.classList.contains("letters")) e.target.classList.toggle("in", on);
+      else for (const c of e.target.children) c.classList.toggle("in", on);
+    }
+  }, { rootMargin: "-8% 0px -8% 0px" });
+  for (const g of groups) rio.observe(g);
+  for (const h of $$("h2.letters")) rio.observe(h);
+}
+
+// Phones: the stage is not pinned, so Folio-in-HTML moves into the features section as its own sticky field.
+function placeMock() {
+  const mock = $("#mock"), feats = $("#features");
+  if (phone.matches && mock.parentElement !== feats) feats.insertBefore(mock, feats.children[1]);
+  else if (!phone.matches && mock.parentElement === feats) $("#stage").insertBefore(mock, $(".stage-bar"));
+}
+phone.addEventListener("change", placeMock);
+placeMock();
+
+// ---- questions: one open at a time, smooth (the CSS animates the row height) ----
+$$(".q").forEach((q, i) => {
+  const b = $(".q-btn", q), a = $(".q-a", q);
+  a.id = "qa-" + i; b.setAttribute("aria-controls", a.id);
+  b.addEventListener("click", () => {
+    const open = !q.classList.contains("open");
+    for (const o of $$(".q.open")) { o.classList.remove("open"); $(".q-btn", o).setAttribute("aria-expanded", "false"); }
+    q.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open));
+  });
+});
+
+// ---- compare: drag the divider (pointer, a click anywhere, or the arrow keys) ----
+const CMP = {
+  chrome: { name: "Chrome", img: "img/cmp-chrome.webp" },
+  firefox: { name: "Firefox", img: "img/cmp-firefox.webp" },
+  vivaldi: { name: "Vivaldi", img: "img/cmp-vivaldi.webp" },
+  zen: { name: "Zen", img: "img/cmp-zen.webp" },
+};
+(function () {
+  const box = $("#cmp"), handle = $("#cmpHandle");
+  if (!box) return;
+  let x = 50, drag = false;
+  const set = (v) => { x = Math.max(0, Math.min(100, v)); box.style.setProperty("--x", x + "%"); handle.setAttribute("aria-valuenow", String(Math.round(x))); };
+  const at = (e) => { const r = box.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
+  box.addEventListener("pointerdown", (e) => { drag = true; box.setPointerCapture(e.pointerId); set(at(e)); });
+  box.addEventListener("pointermove", (e) => { if (drag) set(at(e)); });
+  for (const ev of ["pointerup", "pointercancel"]) box.addEventListener(ev, () => { drag = false; });
+  handle.addEventListener("keydown", (e) => {
+    const step = e.shiftKey ? 10 : 2;
+    const to = { ArrowLeft: x - step, ArrowRight: x + step, Home: 0, End: 100 }[e.key];
+    if (to !== undefined) { set(to); e.preventDefault(); }
+  });
+  const tabs = $$(".cmp-tabs button");
+  for (const t of tabs) t.addEventListener("click", () => {
+    for (const o of tabs) o.setAttribute("aria-selected", String(o === t));
+    const c = CMP[t.dataset.vs];
+    $("#cmpB").src = c.img; $("#cmpB").alt = "The page in " + c.name;
+    $("#cmpLogo").src = `img/logos/${t.dataset.vs}.png`; $("#cmpLogo").alt = c.name;
+    set(50);
+  });
+})();
+
+// ---- the headline rises letter by letter, like "Welcome to Folio" in Folio's own tour ----
+(function () {
+  const h = $("#heroTitle");
+  if (!h || reduce) return;
+  const text = h.textContent; let i = 0;
+  h.setAttribute("aria-label", text);
+  h.replaceChildren(...text.split(" ").flatMap((w, k, all) => {
+    const word = document.createElement("span"); word.className = "word"; word.setAttribute("aria-hidden", "true");
+    for (const ch of w) { const s = document.createElement("span"); s.className = "ltr"; s.style.setProperty("--i", i++); s.textContent = ch; word.append(s); }
+    return k < all.length - 1 ? [word, " "] : [word];
+  }));
+})();
+// The hero plays on load, falls away when you scroll past it, and plays again when you come back (2026-11-27).
+(function () {
+  const hero = $(".hero"); if (!hero) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add("in")));
+  new IntersectionObserver((es) => { for (const e of es) hero.classList.toggle("in", e.isIntersecting); }, { rootMargin: "-8% 0px -8% 0px" }).observe(hero);
+})();
+
+// ---- the logos merge into Folio: once, a moment after the section is in view (time to read the five words) ----
+(function () {
+  const orbit = $("#orbit"), sec = $("#manifesto");
+  if (!orbit) return;
+  const go = () => { orbit.classList.add("go"); sec.classList.add("done"); };
+  if (reduce) { go(); return; }
+  let timer = 0;
+  const oio = new IntersectionObserver((es) => {
+    for (const e of es) {
+      // reversible: leaving sends the logos back out to the ring, coming back merges them again
+      if (e.isIntersecting) timer = setTimeout(go, 1400);
+      else { clearTimeout(timer); orbit.classList.remove("go"); sec.classList.remove("done"); }
+    }
+  }, { threshold: 0.6 });
+  oio.observe(sec);
+})();
+
+// ---- the Folio window on the stage leans toward the pointer, a few degrees, like an object in the hand ----
+(function () {
+  const stage = $("#stage");
+  if (!stage || reduce || matchMedia("(hover: none)").matches) return;
+  let raf = 0;
+  stage.addEventListener("pointermove", (e) => {
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => stage.style.setProperty("--tilt", `perspective(1600px) rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)`));
+  });
+  stage.addEventListener("pointerleave", () => stage.style.setProperty("--tilt", "perspective(1600px)"));
+})();
+
+// ---- numbers count up once, when the band comes into view ----
+(function () {
+  const nums = $$(".num-big");
+  const fmt = (n) => n.toLocaleString("en-US");
+  const run = (el) => {
+    const to = Number(el.dataset.to); if (reduce || to === 0) { el.textContent = fmt(to); return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  // counts up every time the band comes back into view
+  const nio = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) nums.forEach(run); else nums.forEach((el) => { el.textContent = "0"; }); }, { threshold: 0.4 });
+  if ($(".numbers")) nio.observe($(".numbers"));
+})();
+
+// ---- Arc: days left, on the visitor's own clock; counts down to it whenever the section comes into view ----
+(function () {
+  const num = $("#arcNum"); if (!num) return;
+  const end = new Date(2026, 11, 22); // December 22, 2026, local midnight
+  const days = Math.ceil((end - new Date()) / 86400000);
+  if (days <= 0) {
+    $(".arc-count").hidden = true;
+    $("#arcHead").textContent = "Arc has closed.";
+    return;
+  }
+  num.textContent = days;
+  $("#arcUnit").textContent = days === 1 ? "day left on Arc." : "days left on Arc.";
+  const run = () => {
+    if (reduce) return;
+    const from = Math.min(99, days + 40), t0 = performance.now(), dur = 1300;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); num.textContent = Math.round(from - (from - days) * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) run(); }, { threshold: 0.5 }).observe($(".arc"));
+})();
+
+// ---- Folio by hand: big keycaps press each shortcut; the list picks one, otherwise it plays them in turn ----
+(function () {
+  const keys = $("#kbKeys"), act = $("#kbAct"), list = $$("#kbList button");
+  if (!keys || !list.length) return;
+  let cur = 0, auto = null, pressT = [], pausedUntil = 0;
+  const show = (i) => {
+    cur = i;
+    for (const b of list) b.setAttribute("aria-current", String(b === list[i]));
+    pressT.forEach(clearTimeout); pressT = [];
+    const parts = list[i].dataset.keys.split(" ");
+    const nodes = []; let n = 0;
+    parts.forEach((p, k) => {
+      if (k) { const plus = document.createElement("span"); plus.className = "kc-plus"; plus.textContent = "+"; plus.style.setProperty("--i", n++); nodes.push(plus); }
+      const cap = document.createElement("span");
+      const mouse = p.startsWith("+");
+      cap.className = "kc" + (mouse ? " mouse" : ""); cap.style.setProperty("--i", n++);
+      cap.textContent = mouse ? (p.slice(1) === "scroll" ? "Scroll" : "Click") : p;
+      nodes.push(cap);
+    });
+    keys.replaceChildren(...nodes);
+    act.textContent = list[i].dataset.act;
+    act.style.animation = "none"; void act.offsetWidth; act.style.animation = "";
+    if (reduce) return;
+    // press the keys one after another, hold, release together (how hands play a shortcut)
+    const caps = $$(".kc", keys);
+    caps.forEach((c, k) => pressT.push(setTimeout(() => c.classList.add("down"), 600 + k * 150)));
+    pressT.push(setTimeout(() => caps.forEach((c) => c.classList.remove("down")), 600 + caps.length * 150 + 650));
+  };
+  const next = () => { if (Date.now() < pausedUntil) return; show((cur + 1) % list.length); };
+  list.forEach((b, i) => {
+    const pick = () => { pausedUntil = Date.now() + 8000; show(i); };
+    b.addEventListener("click", pick); b.addEventListener("mouseenter", pick); b.addEventListener("focus", pick);
+  });
+  show(0);
+  new IntersectionObserver((es) => {
+    for (const e of es) {
+      clearInterval(auto);
+      if (e.isIntersecting) { show(cur); if (!reduce) auto = setInterval(next, 3000); }
+    }
+  }, { threshold: 0.4 }).observe($("#keys"));
+})();
+
+applyWall(WALLS.lake.img, WALLS.lake.name);

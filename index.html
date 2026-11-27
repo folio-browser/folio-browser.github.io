@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio: the web, collected</title>
+<meta name="description" content="Folio is a private browser built on Firefox. Pick a wallpaper and the whole browser takes its colors.">
+<meta name="theme-color" content="#16161c">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="assets/folio-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- The stage: half the screen that never moves. Real Folio screenshots, one per wallpaper, and Folio built in HTML. -->
+  <aside class="stage" id="stage" aria-label="Folio, themed by the chosen wallpaper">
+    <div class="stage-wall" aria-hidden="true"></div>
+    <div class="stage-shots" id="shots" data-ui>
+      <img src="img/folio-lake.webp" data-key="lake" class="on" alt="Folio with a misty blue lake as its wallpaper: the sidebar, the F and the clock all turn blue">
+      <img src="img/folio-sunset.webp" data-key="sunset" alt="Folio with a pink sunset over the sea as its wallpaper, its F turned pink" loading="lazy">
+      <img src="img/folio-stars.webp" data-key="stars" alt="Folio with a purple night sky as its wallpaper, its F turned violet" loading="lazy">
+      <img src="img/folio-dnieper.webp" data-key="dnieper" alt="Folio with Kuindzhi's Moonlit Night on the Dnieper as its wallpaper, almost black with a green moon" loading="lazy">
+      <img src="img/folio-sand.webp" data-key="sand" alt="Folio with rippled desert sand as its wallpaper, its F turned sand-colored" loading="lazy">
+    </div>
+
+    <!-- Make it yours: real screenshots of Folio, one per layout / side / width (img/real, captured from Folio 161) -->
+    <div class="mock" id="mock" data-ui>
+      <img class="real-shot" id="realShot" src="img/real/vertical-left-wide.webp" alt="Folio in the vertical layout, sidebar on the left, wide">
+    </div>
+    <!-- Your own picture: Folio's new tab page on it (glass F tinted by the picture, clock and date), as Folio draws it -->
+    <div class="np" id="np" aria-hidden="true">
+      <div class="np-mark"><div class="np-wall"></div></div>
+      <div class="np-time" id="npTime">--:--</div>
+      <div class="np-date" id="npDate"></div>
+    </div>
+
+    <div class="stage-films" id="stageFilms" data-ui>
+      <video data-film="spaces" src="img/feat-spaces.mp4" poster="img/feat-spaces.webp" muted loop playsinline preload="none"></video>
+      <video data-film="essentials" src="img/feat-essentials.mp4" poster="img/feat-essentials.webp" muted loop playsinline preload="none"></video>
+      <video data-film="glance" src="img/feat-glance.mp4" poster="img/feat-glance.webp" muted loop playsinline preload="none"></video>
+      <video data-film="split" src="img/feat-split.mp4" poster="img/feat-split.webp" muted loop playsinline preload="none"></video>
+    </div>
+
+    <div class="stage-bar">
+      <span id="stageCaption">Misty morning by Bohinj lake</span>
+      <span>Built on Firefox 161</span>
+    </div>
+  </aside>
+
+  <!-- The reading column -->
+  <main class="column">
+    <header class="nav">
+      <a class="wordmark" href="#top" aria-label="Folio"><img src="assets/folio-mark.svg" alt=""><span aria-hidden="true">olio</span></a>
+      <nav><a href="#films">Features</a><a href="#compare">Compare</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></nav>
+      <a class="btn btn-nav" id="navBtn" href="#download">Download</a>
+    </header>
+
+    <section class="hero" id="top" data-stage="shot">
+      <h1 id="heroTitle">The last browser you'll try.</h1>
+      <p class="lead">The best of every browser. Private by default. Colored by your wallpaper.</p>
+      <div class="hero-row">
+        <a class="btn" href="#download" id="heroBtn">Download Folio</a>
+        <a class="link" href="#manifesto">See why</a>
+      </div>
+    </section>
+
+    <section class="manifesto" id="manifesto" data-stage="shot">
+      <h2>Every browser has one great idea.</h2>
+      <div class="orbit" id="orbit" aria-label="Zen's Glance, Vivaldi's control, Brave's ad blocking, Opera GX's RAM limiter and Firefox's privacy, all in Folio">
+        <figure class="ob" style="--a: -90deg"><img src="img/logos/zen-128.png" alt=""><figcaption>Glance</figcaption></figure>
+        <figure class="ob" style="--a: -18deg"><img src="img/logos/vivaldi-128.png" alt=""><figcaption>Control</figcaption></figure>
+        <figure class="ob" style="--a: 54deg"><img src="img/logos/brave.png" alt=""><figcaption>No ads</figcaption></figure>
+        <figure class="ob" style="--a: 126deg"><img src="img/logos/operagx.png" alt=""><figcaption>RAM limiter</figcaption></figure>
+        <figure class="ob" style="--a: 198deg"><img src="img/logos/firefox-128.png" alt=""><figcaption>Privacy</figcaption></figure>
+        <span class="ob-ring" aria-hidden="true"></span>
+        <img class="ob-folio" src="img/logos/folio.png" alt="">
+        <p class="mf-end">Folio has all of them.</p>
+      </div>
+    </section>
+
+    <section class="films" id="films">
+      <div class="films-head">
+        <h2>Less clicking.</h2>
+        <p class="say">Four moves you’ll make every day.</p>
+      </div>
+      <div class="film" data-film="spaces">
+        <h3>Spaces keep work, study and home apart.</h3>
+        <p>One click, and the whole window changes with you.</p>
+        <video class="film-inline" src="img/feat-spaces.mp4" poster="img/feat-spaces.webp" muted loop playsinline preload="none" aria-label="Recording: switching between three spaces in Folio"></video>
+      </div>
+      <div class="film" data-film="essentials">
+        <h3>Essentials open a fresh tab, every time.</h3>
+        <p>Launchers, not pinned tabs. The tile always stays.</p>
+        <video class="film-inline" src="img/feat-essentials.mp4" poster="img/feat-essentials.webp" muted loop playsinline preload="none" aria-label="Recording: clicking an Essential twice opens two tabs"></video>
+      </div>
+      <div class="film" data-film="glance">
+        <h3>Peek at a link without leaving the page.</h3>
+        <p>Alt-click any link. It floats; your page stays.</p>
+        <video class="film-inline" src="img/feat-glance.mp4" poster="img/feat-glance.webp" muted loop playsinline preload="none" aria-label="Recording: a link opens in a floating Glance card"></video>
+      </div>
+      <div class="film" data-film="split">
+        <h3>Two pages, one window.</h3>
+        <p>Up to four pages, side by side.</p>
+        <video class="film-inline" src="img/feat-split.mp4" poster="img/feat-split.webp" muted loop playsinline preload="none" aria-label="Recording: two tabs open side by side in split view"></video>
+      </div>
+    </section>
+
+    <section class="showcase" id="wallpapers" data-stage="shot">
+      <h2>Your wallpaper, your browser.</h2>
+      <p class="say">Pick one. Folio recolors itself.</p>
+      <ul class="picks" id="picks">
+        <li><button data-key="lake" aria-pressed="true"><img src="img/thumb-lake.webp" alt="">Blue lake</button></li>
+        <li><button data-key="sunset" aria-pressed="false"><img src="img/thumb-sunset.webp" alt="">Pink sunset</button></li>
+        <li><button data-key="stars" aria-pressed="false"><img src="img/thumb-stars.webp" alt="">Purple night</button></li>
+        <li><button data-key="dnieper" aria-pressed="false"><img src="img/thumb-dnieper.webp" alt="">Green moonlight</button></li>
+        <li><button data-key="sand" aria-pressed="false"><img src="img/thumb-sand.webp" alt="">Desert sand</button></li>
+        <li><label class="own"><input type="file" accept="image/*" id="ownFile"><span class="own-swatch" id="ownSwatch"></span>Your own picture</label></li>
+      </ul>
+      <p class="note">Your picture never leaves this page: the colors are read in your browser with the same code Folio runs.</p>
+    </section>
+
+    <section class="features" id="features" data-stage="ui">
+      <h2>Make it yours</h2>
+      <p class="say">Every picture here is Folio itself.</p>
+      <div class="ctl">
+        <p class="ctl-name">Layout</p>
+        <div class="seg" role="radiogroup" aria-label="Layout" id="ctlLayout">
+          <button role="radio" aria-checked="true" data-v="vertical">Vertical</button>
+          <button role="radio" aria-checked="false" data-v="horizontal">Horizontal</button>
+          <button role="radio" aria-checked="false" data-v="compact">Compact</button>
+        </div>
+        <p class="ctl-note" id="ctlLayoutNote">A sidebar with the address bar inside it. No top bar.</p>
+      </div>
+      <div class="ctl">
+        <p class="ctl-name">Sidebar</p>
+        <div class="seg" role="radiogroup" aria-label="Sidebar side" id="ctlSide">
+          <button role="radio" aria-checked="true" data-v="left">Left</button>
+          <button role="radio" aria-checked="false" data-v="right">Right</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <p class="ctl-name">Tabs</p>
+        <div class="seg" role="radiogroup" aria-label="Sidebar width" id="ctlWidth">
+          <button role="radio" aria-checked="true" data-v="wide">Full</button>
+          <button role="radio" aria-checked="false" data-v="icons">Icons only</button>
+        </div>
+      </div>
+      <p class="ctl-foot">Everything else? Drag it where you want it.</p>
+    </section>
+  </main>
+</div>
+
+<!-- Proof at a glance: real counts only (bangs = folio bangs index, shortcuts = Settings list, split = Folio's limit) -->
+<section class="numbers" id="numbers" aria-label="Folio in numbers">
+  <div class="num"><p class="num-big" data-to="10911">10,911</p><p class="num-say">bangs. Type !w, land on Wikipedia.</p></div>
+  <div class="num"><p class="num-big" data-to="98">98</p><p class="num-say">shortcuts. All yours to change.</p></div>
+  <div class="num"><p class="num-big" data-to="4">4</p><p class="num-say">pages side by side.</p></div>
+  <div class="num"><p class="num-big" data-to="0">0</p><p class="num-say">telemetry. Ever.</p></div>
+</section>
+
+<!-- Arc breaks the split: full width -->
+<section class="arc" id="arc">
+  <div class="arc-in">
+    <div class="arc-count">
+      <p class="arc-num" id="arcNum" aria-live="polite">25</p>
+      <p class="arc-unit" id="arcUnit">days left on Arc.</p>
+    </div>
+    <div class="arc-say">
+      <h2 id="arcHead">Arc closes December 22.</h2>
+      <p>Your spaces, folders and pinned tabs move to Folio in one click.</p>
+      <a class="btn" href="#download">Move to Folio</a>
+    </div>
+    <img src="img/real/vertical-left-wide.webp" alt="Folio with a vertical sidebar: Essentials, a space and its tabs" class="arc-shot" loading="lazy">
+  </div>
+</section>
+
+
+<!-- Compare: Brave-style split slider, full width -->
+<section class="compare" id="compare">
+  <div class="cmp-head">
+    <h2>See the difference</h2>
+    <p class="say">Same page. Fresh installs. Drag to compare.</p>
+    <div class="cmp-tabs" role="tablist" aria-label="Compare Folio with">
+      <button role="tab" aria-selected="true" data-vs="chrome">Folio vs Chrome</button>
+      <button role="tab" aria-selected="false" data-vs="firefox">Folio vs Firefox</button>
+      <button role="tab" aria-selected="false" data-vs="vivaldi">Folio vs Vivaldi</button>
+      <button role="tab" aria-selected="false" data-vs="zen">Folio vs Zen</button>
+    </div>
+  </div>
+  <div class="cmp" id="cmp" data-ui style="--x: 50%">
+    <img class="cmp-b" id="cmpB" src="img/cmp-chrome.webp" alt="The page in Chrome" draggable="false">
+    <div class="cmp-a"><img id="cmpA" src="img/cmp-folio.webp" alt="The same page in Folio" draggable="false"></div>
+    <span class="cmp-label cmp-label-a"><img src="img/logos/folio.png" alt="Folio"></span>
+    <span class="cmp-label cmp-label-b"><img id="cmpLogo" src="img/logos/chrome.png" alt="Chrome"></span>
+    <div class="cmp-handle" id="cmpHandle" role="slider" tabindex="0" aria-label="Move the divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+    </div>
+  </div>
+  <p class="cmp-note" id="cmpNote">Each browser freshly installed with its default settings, same window size, same page, November 26, 2026. Folio blocks the ad slots out of the box and dresses the page in your wallpaper’s colors.</p>
+</section>
+
+<div class="after">
+  <section class="privacy" id="privacy">
+    <div class="pv-say">
+      <h2>What leaves your computer</h2>
+      <p class="say">Not a promise. A log of every connection.</p>
+      <p class="note">Measured November 26, 2026, on a new profile with nothing open, by recording every address Folio looked up.</p>
+    </div>
+    <div class="pv-log" role="table" aria-label="Every connection a fresh Folio makes">
+      <div class="pv-group pv-never" role="rowgroup">
+        <p class="pv-head" role="row"><span role="columnheader">Never contacted</span><span role="columnheader">Firefox would, for</span></p>
+        <p role="row"><s role="cell">incoming.telemetry.mozilla.org</s><span role="cell">Telemetry</span></p>
+        <p role="row"><s role="cell">normandy.cdn.mozilla.net</s><span role="cell">Studies and experiments</span></p>
+        <p role="row"><s role="cell">contile.services.mozilla.com</s><span role="cell">Sponsored tiles</span></p>
+        <p role="row"><s role="cell">detectportal.firefox.com</s><span role="cell">Connectivity checks</span></p>
+        <p role="row"><s role="cell">push.services.mozilla.com</s><span role="cell">Push service</span></p>
+        <p role="row"><s role="cell">safebrowsing.googleapis.com</s><span role="cell">Google Safe Browsing</span></p>
+        <p role="row"><s role="cell">ciscobinary.openh264.org</s><span role="cell">Codec download</span></p>
+      </div>
+      <div class="pv-group pv-safe" role="rowgroup">
+        <p class="pv-head" role="row"><span role="columnheader">Contacted to keep you safe</span><span role="columnheader">For</span></p>
+        <p role="row"><span role="cell">firefox.settings.services.mozilla.com <em>+ 2 of its servers</em></span><span role="cell">Revoked certificates, add-on blocklist</span></p>
+        <p role="row"><span role="cell">addons.mozilla.org</span><span role="cell">Updates for add-ons you installed</span></p>
+        <p role="row"><span role="cell">ublockorigin.github.io <em>+ 5 list mirrors</em></span><span role="cell">Ad and malware filter lists</span></p>
+      </div>
+      <div class="pv-group pv-use" role="rowgroup">
+        <p class="pv-head" role="row"><span role="columnheader">Only when you use it</span><span role="columnheader">When</span></p>
+        <p role="row"><span role="cell">The sites you open</span><span role="cell">When you open them</span></p>
+        <p role="row"><span role="cell">Your search engine</span><span role="cell">Suggestions, as you type</span></p>
+        <p role="row"><span role="cell">accounts.firefox.com</span><span role="cell">Sync, only if you sign in</span></p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="keys" id="keys">
+    <div class="kb-say">
+      <h2>Folio by hand.</h2>
+      <p class="say">Every shortcut can be changed in Settings.</p>
+      <ul class="kb-list" id="kbList">
+        <li><button data-keys="Ctrl S" data-act="Show or hide the sidebar">Show or hide the sidebar</button></li>
+        <li><button data-keys="Shift +scroll" data-act="Next or previous space">Switch spaces</button></li>
+        <li><button data-keys="Alt +click" data-act="Open a link in Glance">Peek at a link</button></li>
+        <li><button data-keys="Ctrl Alt V" data-act="Split the view">Split the view</button></li>
+        <li><button data-keys="Ctrl Shift C" data-act="Copy this page’s address">Copy the address</button></li>
+        <li><button data-keys="Ctrl Shift K" data-act="Close every unpinned tab">Close every unpinned tab</button></li>
+      </ul>
+    </div>
+    <div class="kb" id="kb" data-ui aria-hidden="true">
+      <div class="kb-keys" id="kbKeys"></div>
+      <p class="kb-act" id="kbAct"></p>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Questions, answered</h2>
+    <div class="qa" id="qa">
+      <div class="q"><button class="q-btn" aria-expanded="false">Is Folio free?</button><div class="q-a"><div><p>Yes. No account, no subscription, no ads, no paid tier.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Does Folio collect my data?</button><div class="q-a"><div><p>No. Folio sends no telemetry, no usage studies and no crash reports, and nothing goes to Mozilla except Firefox Sync if you sign in to it, updates for add-ons you installed, and security lists. The full list is in “What leaves your computer” above.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">What is Folio built on?</button><div class="q-a"><div><p>Firefox. Every Folio release is rebuilt on top of a Firefox release, with Folio’s sidebar, spaces, theming and privacy settings added.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Do my Firefox add-ons work?</button><div class="q-a"><div><p>Yes. Folio installs add-ons straight from addons.mozilla.org, the same as Firefox.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Does Folio block ads?</button><div class="q-a"><div><p>Yes, out of the box: uBlock Origin comes installed, so pages load without ads and trackers from the first minute.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Can I bring my bookmarks and passwords?</button><div class="q-a"><div><p>Yes. The first-run tour imports bookmarks, history and passwords from the browsers already on your computer. Arc spaces, folders and pinned tabs come over from Settings, in Account and sync.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Which search engine does it use?</button><div class="q-a"><div><p>Brave Search by default, and you can pick any other in Settings. Bangs work in the address bar too: type !w and a word to search Wikipedia directly.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Does it sync between my devices?</button><div class="q-a"><div><p>Folio can use Firefox Sync, encrypted end to end, if you sign in. It is off until you do.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Can I change the keyboard shortcuts?</button><div class="q-a"><div><p>Every one of them, in Settings, Keyboard Shortcuts. Removing one can be undone, and each shortcut has its own reset.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Which systems does it run on?</button><div class="q-a"><div><p>Windows 10 and 11, and Linux on 64-bit PCs. There is no Mac version yet.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Why does Windows warn me when I install it?</button><div class="q-a"><div><p>The installer is not signed with a paid certificate yet, so Windows shows a blue SmartScreen box the first time. Choose More info, then Run anyway.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Does Folio update itself?</button><div class="q-a"><div><p>Not yet. Automatic, signed updates are being built. Until then, install the new version over the old one: your tabs, settings and data stay.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Is Folio a good Arc replacement?</button><div class="q-a"><div><p>Arc closes on December 22, 2026. Folio has the things Arc users miss most: tabs in a sidebar, spaces, a floating peek at links, and a one-step import of your Arc setup.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Who makes Folio?</button><div class="q-a"><div><p>One independent developer, not a company. There are no investors and nothing to sell you.</p></div></div></div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="dl-text">
+      <h2 id="dlHead">Stop looking.</h2>
+      <p class="say" id="dlSay">Free. Private. Yours in a minute.</p>
+      <div class="dl-row">
+        <a class="btn btn-big" id="dlMain" href="https://github.com/SammyNashed/Folio/releases">Download for Windows</a>
+      </div>
+      <div class="dl-os">
+        <p data-os="win"><b>Windows 10 and 11.</b> An 83 MB installer. The first time, Windows may show a blue box: choose More info, then Run anyway.</p>
+        <p data-os="linux"><b>Linux, 64-bit.</b> A 99 MB archive. Unpack it anywhere and run folio.</p>
+        <p class="dl-other" id="dlOther"></p>
+      </div>
+    </div>
+    <img src="img/folio-sunset.webp" alt="Folio with a pink sunset as its wallpaper" class="dl-shot" loading="lazy">
+  </section>
+
+  <footer class="foot">
+    <div class="foot-cols">
+      <p><span class="kind">Folio</span><a href="#films">Features</a><br><a href="#wallpapers">Wallpapers</a><br><a href="#compare">Compare</a></p>
+      <p><span class="kind">Trust</span><a href="#privacy">What leaves your computer</a><br><a href="#faq">Questions</a></p>
+      <p><span class="kind">Get it</span><a href="#download">Download</a><br><a href="#arc">Coming from Arc</a></p>
+    </div>
+    <p class="foot-mark" aria-hidden="true"><img src="assets/folio-mark.svg" alt=""><span>olio</span></p>
+    <p class="credits">Wallpapers: <a href="https://commons.wikimedia.org/wiki/File:Misty_morning_by_Bohinj_lake.jpg">Misty morning by Bohinj lake</a> by ufoncz, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons; <a href="https://www.flickr.com/photos/43559902@N07/6871467303">My god is here and here I wait</a> by DeeAshley, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Flickr; <a href="https://www.rawpixel.com/image/5927035/photo-image-background-public-domain-stars">Purple starry sky night view</a> and <a href="https://www.rawpixel.com/image/3297718/free-photo-image-dune-desert-cc0">Ripples form patterns, orange sands</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, via rawpixel; <a href="https://commons.wikimedia.org/wiki/File:Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg">Moonlit Night on the Dnieper</a> by Arkhip Kuindzhi, public domain, via Wikimedia Commons. © 2026 Folio.</p>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
