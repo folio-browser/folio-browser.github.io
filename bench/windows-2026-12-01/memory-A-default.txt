@@ -1,0 +1,34 @@
+Folio vs Helium, private working set (MB), 3 samples 10 s apart, 2026-12-01T21:05:15
+
+== Folio: total per sample = 607 / 612 / 631 MB
+
+Type      PID  MB CPU
+----      ---  -- ---
+tab     13604 308  21
+browser 12588 178   0
+gpu      7676  67  10
+tab     11936  31   0
+tab      8980  17   0
+rdd     17492  11   0
+tab      7672   8   0
+utility 11188   4   0
+utility 17460   4   5
+utility  3288   3   0
+
+== Helium: total per sample = 705 / 692 / 686 MB
+
+Type               PID  MB CPU
+----               ---  -- ---
+renderer          7648 292  10
+browser           8848 163   0
+gpu-process      18340 110   0
+renderer          6160  85   0
+utility          21276  13   0
+utility           3396   9   0
+renderer          8340   6   0
+utility          11996   3   0
+utility           3756   3   0
+crashpad-handler  8948   1   0
+crashpad-handler  5072   1   0
+
+Saved next to this script: folio-vs-helium-memory-result.txt. Send a photo of this window or the file.

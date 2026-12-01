@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio benchmarks: method, raw data, scripts</title>
+<meta name="description" content="How Folio's memory and CPU were measured against Helium, every raw sample, the hardware, the versions, and the scripts to repeat it.">
+<meta name="color-scheme" content="dark light">
+<style>
+  :root { --paper: #16171f; --paper-2: #23242c; --ink: #f2f0f6; --soft: #b9b5c2; --accent: #8fb4e8; --line: rgba(242,240,246,.12); }
+  @media (prefers-color-scheme: light) { :root { --paper: #f6f5f9; --paper-2: #ebeaf0; --ink: #1b1a22; --soft: #55525e; --accent: #2f5fb0; --line: rgba(27,26,34,.14); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 56px 24px 120px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .back { display: inline-block; margin-bottom: 36px; font-size: .95rem; }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 16px; }
+  h2 { font-size: 1.5rem; letter-spacing: -0.015em; margin: 56px 0 12px; }
+  p { margin: 0 0 16px; max-width: 62ch; }
+  .lede { font-size: 1.3rem; color: var(--soft); }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 26px; font-size: 1rem; background: var(--paper-2); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 600; color: var(--soft); font-size: .9rem; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .win { font-weight: 600; color: var(--accent); }
+  .small { font-size: .95rem; color: var(--soft); }
+  ul { padding-left: 1.2rem; max-width: 62ch; } li { margin-bottom: 8px; }
+  code { font: .95em ui-monospace, "JetBrains Mono", monospace; background: var(--paper-2); padding: 2px 6px; border-radius: 6px; }
+  pre { background: var(--paper-2); padding: 16px; border-radius: 14px; overflow-x: auto; font-size: .95rem; line-height: 1.5; }
+  .caveat { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">&larr; Back to Folio</a>
+  <h1>How Folio was measured</h1>
+  <p class="lede">Memory and CPU while a video plays, Folio against Helium, measured on one laptop on December 1, 2026. Everything below is the raw data, the exact setup, and the scripts, so you can repeat it and check us.</p>
+
+  <h2>The result</h2>
+  <table>
+    <thead><tr><th>System and video</th><th class="n">Folio</th><th class="n">Helium</th><th class="n">Folio uses</th></tr></thead>
+    <tbody>
+      <tr><td>Linux, 360p</td><td class="n">948 MB</td><td class="n">1,356 MB</td><td class="n win">30% less</td></tr>
+      <tr><td>Windows 11, 360p</td><td class="n">617 MB</td><td class="n">694 MB</td><td class="n win">11% less</td></tr>
+      <tr><td>Windows 11, 1080p</td><td class="n">595 MB</td><td class="n">732 MB</td><td class="n win">19% less</td></tr>
+      <tr><td>Windows 11, 4K (2160p)</td><td class="n">779 MB</td><td class="n">1,016 MB</td><td class="n win">23% less</td></tr>
+      <tr><td>Linux, CPU while playing 360p</td><td class="n">7% of one core</td><td class="n">31% of one core</td><td class="n win">about 4&times; less</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Memory is the total for every process of the browser. Compare rows within one system only: Linux and Windows count memory in different ways.</p>
+
+  <h2>The setup</h2>
+  <ul>
+    <li><b>Computer:</b> Intel Core i7-13650HX, 16 GB of RAM, NVIDIA GeForce RTX 4060 Laptop GPU.</li>
+    <li><b>Linux:</b> Arch Linux, kernel 7.2, Wayland session, real GPU (not a virtual machine).</li>
+    <li><b>Windows:</b> Windows 11 Pro, hardware video decoding available on the NVIDIA GPU.</li>
+    <li><b>Folio:</b> Firefox 161.0 base, default settings (built-in ad blocker on). Linux: the current release, build 20261201224259. Windows: the <em>previous</em> release, build 20261128082458. The current Windows build has not been measured yet.</li>
+    <li><b>Helium:</b> Linux, helium-browser-bin 0.16.5.1, with its uBlock Origin extension on (the counterpart of Folio's built-in blocker). Windows, Helium 0.22.5.1 (Chromium 158.0.8127.88), as installed.</li>
+    <li><b>Test:</b> each browser freshly restarted with exactly one tab, the same YouTube video playing, both windows visible, nothing else open in either browser. Three or four samples ten seconds apart, after about a minute of playback.</li>
+    <li><b>How memory is counted:</b> on Linux, proportional set size (PSS, shared memory split fairly between processes); on Windows, private working set, the number in Task Manager's Memory column.</li>
+  </ul>
+
+  <h2>Every sample</h2>
+  <table>
+    <thead><tr><th>Run</th><th>Folio (MB)</th><th>Helium (MB)</th></tr></thead>
+    <tbody>
+      <tr><td>Linux, 360p</td><td>948 / 949 / 948 / 953</td><td>1315 / 1341 / 1377 / 1372</td></tr>
+      <tr><td>Windows, 360p</td><td>607 / 612 / 631</td><td>705 / 692 / 686</td></tr>
+      <tr><td>Windows, 1080p</td><td>587 / 589 / 608</td><td>728 / 740 / 727</td></tr>
+      <tr><td>Windows, 2160p</td><td>799 / 758 / 780</td><td>964 / 1048 / 1035</td></tr>
+    </tbody>
+  </table>
+  <p class="small">The Windows rows show the mean of three samples in the first table. The 4K run was taken about a minute after switching the quality, so it may not have fully settled. Helium's total was still growing during the Linux test.</p>
+  <p>Raw output: <a href="bench/linux-2026-12-01.txt">Linux</a>, and Windows
+    <a href="bench/windows-2026-12-01/memory-A-default.txt">360p</a>,
+    <a href="bench/windows-2026-12-01/memory-B2-1080p.txt">1080p</a>,
+    <a href="bench/windows-2026-12-01/memory-B2-2160p.txt">2160p</a>,
+    <a href="bench/windows-2026-12-01/memory-B1-clean-seethrough-off-360p.txt">360p with See-through off</a>.</p>
+
+  <h2>What these numbers do not say</h2>
+  <div class="caveat">
+    <p>One laptop, one video, a short test. Your computer, your pages and your habits will give different numbers.</p>
+    <p>Folio grows during long sessions. In everyday use, hours and many tabs later, its total can pass 1 GB; Chromium browsers grow too. We have not yet measured long sessions against Helium, so we make no claim about them.</p>
+    <p>The Windows numbers come from the previous Folio release. We will measure the current one and update this page.</p>
+    <p>On a virtual machine without GPU acceleration, Firefox-based browsers carry extra memory for software drawing, and results can flip. These benchmarks are on a real desktop with a GPU, which is how people use a browser.</p>
+  </div>
+
+  <h2>Repeat it yourself</h2>
+  <ol>
+    <li>Restart both browsers. Open the same single page in each, for example one YouTube video at the same quality. Keep both windows visible. Wait a minute.</li>
+    <li>Linux: <code>python3 measure-linux.py</code> (or <code>python3 measure-linux.py zen=zen brave=brave</code> for other browsers). It only reads <code>/proc</code>.</li>
+    <li>Windows: <code>powershell -ExecutionPolicy Bypass -File .\measure-windows.ps1</code> while both play. It only reads process information.</li>
+  </ol>
+  <p>Scripts: <a href="bench/measure-linux.py">measure-linux.py</a>, <a href="bench/measure-windows.ps1">measure-windows.ps1</a>. If you get different results, we want to know: open an issue at <a href="https://github.com/folio-browser/desktop/issues">github.com/folio-browser/desktop</a> with your numbers.</p>
+</main>
+</body>
+</html>

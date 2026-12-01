@@ -1,0 +1,14 @@
+Folio vs Helium on a real Linux desktop (Wayland, GPU), measured 2026-12-01 ~21:00 local time.
+Setup: both browsers freshly restarted, ONE tab each (the same YouTube video, 360p, playing), Helium with uBlock Origin on
+(its own extension, the counterpart of Folio's built-in blocker). Nothing else open in either browser.
+Method: proportional set size (PSS, from /proc/PID/smaps_rollup) summed over every process of each browser; 4 samples 10 s apart;
+CPU = CPU seconds over the same 30 s window. Script: measure-linux.py (this folder).
+
+Folio  total PSS per sample [MB]: 948 / 949 / 948 / 953   median 948   8 processes
+        parent 444, YouTube tab 332, other content processes 61 / 33 / 28 / 27 / 18, fork server 6
+        CPU 2.2 s over 30 s  (7% of one core)
+Helium total PSS per sample [MB]: 1315 / 1341 / 1377 / 1372   median 1356   19 processes (still growing during the test)
+        renderer (YouTube) 506, browser 304, GPU process 180, uBlock Origin renderer 94, utility 44, other renderers 32 / 28, 25
+        CPU 9.4 s over 30 s  (31% of one core)
+
+Folio build 20261201224259 (Firefox 161.0 base). Helium: see benchmarks.html for versions and hardware.

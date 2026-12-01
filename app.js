@@ -288,7 +288,7 @@ if (!reduce) {
     }));
     h.classList.add("letters");
   }
-  const groups = $$(".films-head > .say, .film, .showcase, .features, .cmp-head, .arc-count, .arc-say, .privacy, .pv-log, .numbers, .kb-say, .faq, .download");
+  const groups = $$(".films-head > .say, .film, .showcase, .features, .cmp-head, .arc-count, .arc-say, .bench, .privacy, .pv-log, .numbers, .kb-say, .faq, .download");
   for (const g of groups) [...g.children].forEach((c, i) => { if (!c.classList.contains("letters")) { c.classList.add("rise"); c.style.setProperty("--d", `${Math.min(i, 6) * 80 + 180}ms`); } });
   const rio = new IntersectionObserver((es) => {
     for (const e of es) {
@@ -500,7 +500,7 @@ const CMP = {
   const glider = $(".nav-glider", bar), links = $$("a", bar);
   // which tab each part of the page belongs to
   const owner = { films: "#films", wallpapers: "#films", features: "#films", numbers: "#films", manifesto: "#films", arc: "#films",
-    compare: "#compare", privacy: "#privacy", keys: "#privacy", faq: "#faq" };
+    compare: "#compare", bench: "#bench", privacy: "#privacy", keys: "#privacy", faq: "#faq" };
   const place = (a) => {
     for (const l of links) l.setAttribute("aria-current", String(l === a));
     bar.classList.toggle("has-current", !!a);
