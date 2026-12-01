@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=ff27534dd0">
+<link rel="stylesheet" href="style.css?v=70cc99fdf9">
 </head>
 <body>
 <!-- The nav floats over the whole page, centred, all the way down (2026-11-27, Sammy: "make it stay on longer, center it,
@@ -220,50 +220,50 @@
   <p class="cmp-note" id="cmpNote">Each browser freshly installed with its default settings, same window size, same page, November 26, 2026. Folio blocks ads out of the box and dresses the page in your wallpaper’s colors.</p>
 </section>
 
-<!-- Benchmarks: measured numbers only. Raw data + scripts in bench/, method in benchmarks.html. Same scale on every bar (0 to 1,356 MB). -->
-<section class="bench" id="bench" aria-label="Memory compared with Helium">
-  <div class="bn-say">
-    <h2>Lighter. Measured.</h2>
-    <p class="say">Same video, same laptop, one tab each. Memory in MB: shorter is better.</p>
-    <p class="note">Measured December 1, 2026 against Helium, a lean Chromium browser, on one laptop with an RTX 4060: Linux on the real desktop, Windows 11 on the previous release of Folio. Your computer will differ. <a href="benchmarks.html">Method, raw data and scripts</a>.</p>
-  </div>
-  <div class="bn-chart" role="table" aria-label="Memory used while a video plays, Folio and Helium">
-      <div class="bn-row" role="row">
-        <p class="bn-name" role="cell">Linux · 360p video<span>and about 4× less CPU: 7% of one core, Helium 31%</span></p>
-        <div class="bn-bars" role="cell">
-          <p class="bn-bar bn-folio" style="--w:69.9"><b>Folio</b><i>948</i></p>
-          <p class="bn-bar bn-other" style="--w:100.0"><b>Helium</b><i>1,356</i></p>
-        </div>
-        <p class="bn-diff" role="cell">−30%</p>
-      </div>
-      <div class="bn-row" role="row">
-        <p class="bn-name" role="cell">Windows 11 · 360p video</p>
-        <div class="bn-bars" role="cell">
-          <p class="bn-bar bn-folio" style="--w:45.5"><b>Folio</b><i>617</i></p>
-          <p class="bn-bar bn-other" style="--w:51.2"><b>Helium</b><i>694</i></p>
-        </div>
-        <p class="bn-diff" role="cell">−11%</p>
-      </div>
-      <div class="bn-row" role="row">
-        <p class="bn-name" role="cell">Windows 11 · 1080p video</p>
-        <div class="bn-bars" role="cell">
-          <p class="bn-bar bn-folio" style="--w:43.9"><b>Folio</b><i>595</i></p>
-          <p class="bn-bar bn-other" style="--w:54.0"><b>Helium</b><i>732</i></p>
-        </div>
-        <p class="bn-diff" role="cell">−19%</p>
-      </div>
-      <div class="bn-row" role="row">
-        <p class="bn-name" role="cell">Windows 11 · 4K video</p>
-        <div class="bn-bars" role="cell">
-          <p class="bn-bar bn-folio" style="--w:57.4"><b>Folio</b><i>779</i></p>
-          <p class="bn-bar bn-other" style="--w:74.9"><b>Helium</b><i>1,016</i></p>
-        </div>
-        <p class="bn-diff" role="cell">−23%</p>
-      </div>
-  </div>
-</section>
-
 <div class="after">
+  <!-- Benchmarks: measured numbers only. Raw data + scripts in bench/, method in benchmarks.html. Same scale on every bar (0 to 1,356 MB). -->
+  <section class="bench" id="bench" aria-label="Memory compared with Helium">
+    <div class="bn-say">
+      <h2>Lighter. Measured.</h2>
+      <p class="say">Same video, same laptop, one tab each. Memory in MB: shorter is better.</p>
+      <p class="note">Measured December 1, 2026 against Helium, a lean Chromium browser, on one laptop with an RTX 4060: Linux on the real desktop, Windows 11 on the previous release of Folio. Your computer will differ. <a href="benchmarks.html">Method, raw data and scripts</a>.</p>
+    </div>
+    <div class="bn-chart" role="table" aria-label="Memory used while a video plays, Folio and Helium">
+        <div class="bn-row" role="row">
+          <p class="bn-name" role="cell">Linux · 360p video<span>and about 4× less CPU: 7% of one core, Helium 31%</span></p>
+          <div class="bn-bars" role="cell">
+            <p class="bn-bar bn-folio" style="--w:69.9"><b>Folio</b><i>948</i></p>
+            <p class="bn-bar bn-other" style="--w:100.0"><b>Helium</b><i>1,356</i></p>
+          </div>
+          <p class="bn-diff" role="cell">−30%</p>
+        </div>
+        <div class="bn-row" role="row">
+          <p class="bn-name" role="cell">Windows 11 · 360p video</p>
+          <div class="bn-bars" role="cell">
+            <p class="bn-bar bn-folio" style="--w:45.5"><b>Folio</b><i>617</i></p>
+            <p class="bn-bar bn-other" style="--w:51.2"><b>Helium</b><i>694</i></p>
+          </div>
+          <p class="bn-diff" role="cell">−11%</p>
+        </div>
+        <div class="bn-row" role="row">
+          <p class="bn-name" role="cell">Windows 11 · 1080p video</p>
+          <div class="bn-bars" role="cell">
+            <p class="bn-bar bn-folio" style="--w:43.9"><b>Folio</b><i>595</i></p>
+            <p class="bn-bar bn-other" style="--w:54.0"><b>Helium</b><i>732</i></p>
+          </div>
+          <p class="bn-diff" role="cell">−19%</p>
+        </div>
+        <div class="bn-row" role="row">
+          <p class="bn-name" role="cell">Windows 11 · 4K video</p>
+          <div class="bn-bars" role="cell">
+            <p class="bn-bar bn-folio" style="--w:57.4"><b>Folio</b><i>779</i></p>
+            <p class="bn-bar bn-other" style="--w:74.9"><b>Helium</b><i>1,016</i></p>
+          </div>
+          <p class="bn-diff" role="cell">−23%</p>
+        </div>
+    </div>
+  </section>
+
   <section class="privacy" id="privacy">
     <div class="pv-say">
       <h2>What leaves your computer</h2>
