@@ -418,7 +418,7 @@ html { scroll-snap-type: y mandatory; }
 
 /* ---------- benchmarks (2026-12-02): measured memory, Folio against Helium. One scale for every bar (0 to 1,356 MB).
    Sits inside .after like Privacy, snaps like every other section and fits ONE screen at any height (sizes follow svh). ---------- */
-.bench { scroll-snap-align: center; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: center; align-content: center; padding: 96px 0 40px; }
+.bench { scroll-snap-align: center; scroll-snap-stop: always; min-height: calc(100svh - 96px); max-height: calc(100svh - 96px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: center; align-content: center; padding: 8px 0; }
 .bn-say h2 { font-size: var(--step-head); margin-bottom: 18px; }
 .bn-say .say { max-width: 28ch; }
 .bn-say .note { grid-column: auto; max-width: 46ch; }
@@ -441,7 +441,7 @@ html { scroll-snap-type: y mandatory; }
 .bn-chart.rise.in .bn-other { transition-delay: .12s, 0s; }
 /* short windows (laptop with a toolbar or a small browser window): shrink so the section still fits one screen */
 @media (min-width: 861px) and (max-height: 699px) {
-  .bench { padding: 84px 0 12px; gap: 20px 48px; }
+  .bench { padding: 4px 0; gap: 20px 48px; }
   .bn-say h2 { font-size: clamp(1.9rem, 7svh, 2.8rem); margin-bottom: 10px; }
   .bn-say .say { font-size: var(--step-body); margin-bottom: 12px; }
   .bn-say .note { font-size: var(--step-small); line-height: 1.4; }
@@ -452,7 +452,7 @@ html { scroll-snap-type: y mandatory; }
   .bn-name span { display: none; }
 }
 @media (max-width: 860px) {
-  .bench { grid-template-columns: 1fr; min-height: auto; padding: 96px 0 56px; }
+  .bench { grid-template-columns: 1fr; min-height: auto; max-height: none; scroll-snap-stop: normal; padding: 96px 0 56px; }
   .bn-chart { padding: 2px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .bn-chart.rise .bn-bar, .bn-chart.rise.in .bn-bar { clip-path: none; transition: none; } }
