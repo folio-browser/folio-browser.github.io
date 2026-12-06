@@ -817,3 +817,17 @@ html { scroll-padding-top: 88px; }
 .support { scroll-snap-align: center; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 40px 0; }
 .support-card { width: 100%; }
 @media (max-width: 860px) { .support { min-height: auto; padding: 64px 0; } }
+
+/* 2026-12-06: single-bar rows (nine browsers) + wins / "why heavy" lists */
+.bn-one .bn-bar i { margin-left: auto; }
+.wins { max-width: 72rem; margin: 0 auto; padding: 4rem 1.5rem; }
+.wins h2 { margin-bottom: 1.5rem; }
+.win-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.win-list li { padding: 1.1rem 1.25rem; border-radius: 1rem; background: color-mix(in srgb, currentColor 6%, transparent); line-height: 1.5; }
+.win-list b { display: block; margin-bottom: .35rem; }
+.bn-one { grid-template-columns: 5.5rem minmax(0, 1fr); padding: clamp(4px, .9svh, 9px) 0; }
+.bn-one .bn-name { font-size: var(--step-small); }
+.bn-one .bn-bar { height: clamp(20px, 2.8svh, 28px); }
+.wins { scroll-snap-align: center; }
+.bn-one .bn-name { grid-column: 1; margin: 0; }
+.bn-one .bn-bars { grid-column: 2; width: 100%; }

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=85930df5a6">
+<link rel="stylesheet" href="style.css?v=75d93354bb">
 </head>
 <body>
 <!-- The nav floats over the whole page, centred, all the way down (2026-11-27, Sammy: "make it stay on longer, center it,
@@ -221,47 +221,72 @@
 </section>
 
 <div class="after">
-  <!-- Benchmarks: measured numbers only. Raw data + scripts in bench/, method in benchmarks.html. Same scale on every bar (0 to 1,356 MB). -->
-  <section class="bench" id="bench" aria-label="Memory compared with Helium">
+  <!-- Benchmarks: measured numbers only (firefox-build/bench/PERF-CHANGELOG.md). Wins AND losses, so testers aren't surprised. 2026-12-06. -->
+  <section class="bench" id="bench" aria-label="Where Folio is light, and where it is not">
     <div class="bn-say">
-      <h2>Lighter. Measured.</h2>
-      <p class="say">Same video, same laptop, one tab each. Memory in MB: shorter is better.</p>
-      <p class="note">Measured December 1, 2026 against Helium, a lean Chromium browser, on one laptop with an RTX 4060: Linux on the real desktop, Windows 11 on the previous release of Folio. Your computer will differ. <a href="benchmarks.html">Method, raw data and scripts</a>.</p>
+      <h2>Light where it counts. Honest about the rest.</h2>
+      <p class="say">We measured Folio against eight browsers on one laptop. Here’s where it wins, where it doesn’t, and why.</p>
+      <p class="note">Memory with eight busy sites open, median of 5 rounds, December 4, 2026, Linux with a real GPU. Shorter is better. Your computer will differ. <a href="benchmarks.html">Method, raw data and scripts</a>.</p>
     </div>
-    <div class="bn-chart" role="table" aria-label="Memory used while a video plays, Folio and Helium">
-        <div class="bn-row" role="row">
-          <p class="bn-name" role="cell">Linux · 360p video<span>and about 4× less CPU: 7% of one core, Helium 31%</span></p>
-          <div class="bn-bars" role="cell">
-            <p class="bn-bar bn-folio" style="--w:69.9"><b>Folio</b><i>948</i></p>
-            <p class="bn-bar bn-other" style="--w:100.0"><b>Helium</b><i>1,356</i></p>
-          </div>
-          <p class="bn-diff" role="cell">−30%</p>
+    <div class="bn-chart" role="table" aria-label="Memory in MB with eight sites open, nine browsers">
+        <div class="bn-row bn-one" role="row">
+          <p class="bn-name" role="cell">Chrome</p>
+          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:65.9"><i>863</i></p></div>
         </div>
-        <div class="bn-row" role="row">
-          <p class="bn-name" role="cell">Windows 11 · 360p video</p>
-          <div class="bn-bars" role="cell">
-            <p class="bn-bar bn-folio" style="--w:45.5"><b>Folio</b><i>617</i></p>
-            <p class="bn-bar bn-other" style="--w:51.2"><b>Helium</b><i>694</i></p>
-          </div>
-          <p class="bn-diff" role="cell">−11%</p>
+        <div class="bn-row bn-one" role="row">
+          <p class="bn-name" role="cell">Helium</p>
+          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:67.2"><i>879</i></p></div>
         </div>
-        <div class="bn-row" role="row">
-          <p class="bn-name" role="cell">Windows 11 · 1080p video</p>
-          <div class="bn-bars" role="cell">
-            <p class="bn-bar bn-folio" style="--w:43.9"><b>Folio</b><i>595</i></p>
-            <p class="bn-bar bn-other" style="--w:54.0"><b>Helium</b><i>732</i></p>
-          </div>
-          <p class="bn-diff" role="cell">−19%</p>
+        <div class="bn-row bn-one" role="row">
+          <p class="bn-name" role="cell">Brave</p>
+          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:68.5"><i>897</i></p></div>
         </div>
-        <div class="bn-row" role="row">
-          <p class="bn-name" role="cell">Windows 11 · 4K video</p>
-          <div class="bn-bars" role="cell">
-            <p class="bn-bar bn-folio" style="--w:57.4"><b>Folio</b><i>779</i></p>
-            <p class="bn-bar bn-other" style="--w:74.9"><b>Helium</b><i>1,016</i></p>
-          </div>
-          <p class="bn-diff" role="cell">−23%</p>
+        <div class="bn-row bn-one" role="row">
+          <p class="bn-name" role="cell">Opera GX</p>
+          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:78.6"><i>1,029</i></p></div>
+        </div>
+        <div class="bn-row bn-one" role="row">
+          <p class="bn-name" role="cell">Vivaldi</p>
+          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:78.7"><i>1,030</i></p></div>
+        </div>
+        <div class="bn-row bn-one" role="row">
+          <p class="bn-name" role="cell">Folio</p>
+          <div class="bn-bars" role="cell"><p class="bn-bar bn-folio" style="--w:86.8"><i>1,136</i></p></div>
+        </div>
+        <div class="bn-row bn-one" role="row">
+          <p class="bn-name" role="cell">Firefox</p>
+          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:91.7"><i>1,200</i></p></div>
+        </div>
+        <div class="bn-row bn-one" role="row">
+          <p class="bn-name" role="cell">LibreWolf</p>
+          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:92.8"><i>1,215</i></p></div>
+        </div>
+        <div class="bn-row bn-one" role="row">
+          <p class="bn-name" role="cell">Zen</p>
+          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:100.0"><i>1,309</i></p></div>
         </div>
     </div>
+  </section>
+
+  <section class="wins" id="wins" aria-label="Where Folio wins">
+    <h2>Where Folio wins</h2>
+    <ul class="win-list">
+      <li><b>The lightest Firefox-based browser.</b> 1,136 MB with eight sites open: less than Firefox (1,200), LibreWolf (1,215) and Zen (1,309).</li>
+      <li><b>Video.</b> On Linux at 360p, Folio used 948 MB and 7% of one CPU core; Helium used 1,356 MB and 31%. On Windows 11, 11 to 23% less memory than Helium.</li>
+      <li><b>Everyday CPU.</b> A video plus nine sites: 80% of one core for Folio, 114% for Helium. Less fan, more battery.</li>
+      <li><b>Long sessions.</b> Tabs you haven’t touched for 30 minutes go to sleep. After 35 minutes with ten tabs, Folio used 617 MB and Helium 727 (in 2 of 3 rounds).</li>
+      <li><b>Ads gone before they load.</b> About 90% fewer ad and tracker requests than Firefox (24 vs 244 on the same pages), built in, no extension. Not limited by Chrome’s new extension rules.</li>
+    </ul>
+  </section>
+
+  <section class="wins heavy" id="heavy" aria-label="Why Folio can look heavy at first">
+    <h2>“Why is Folio using so much?”</h2>
+    <ul class="win-list">
+      <li><b>In the first minutes.</b> Open ten tabs at once and Folio loads them all right away: 1,526 MB in the first two minutes, against Helium’s 728. Once untouched tabs fall asleep, it drops below.</li>
+      <li><b>Count every process.</b> Folio’s main process also paints the screen. Chromium does that in a separate GPU process, so compare the total, not one row in Task Manager.</li>
+      <li><b>Many busy sites.</b> With lots of heavy pages open, Chrome, Helium and Brave use less memory than Folio. That’s the price of Firefox’s engine, which every Firefox-based browser pays.</li>
+      <li><b>Some animations.</b> Endless page animations, like Wikipedia’s pulsing dot, cost Firefox’s engine about twice the CPU Chromium spends.</li>
+    </ul>
   </section>
 
   <section class="privacy" id="privacy">
