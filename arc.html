@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving from Arc to Folio: spaces, folders and pinned tabs in one click</title>
+<meta name="description" content="Arc closes on December 22, 2026. Folio is a free browser built on Firefox, for Windows and Linux, with a sidebar, spaces, peek and split view. It imports your Arc spaces, folders, pinned tabs and Favorites in one click.">
+<link rel="canonical" href="https://folio-browser.github.io/arc.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leaving Arc? Bring your whole sidebar to Folio.">
+<meta property="og:description" content="Spaces, folders, pinned tabs and Favorites, in one click. Free, built on Firefox, for Windows and Linux.">
+<meta property="og:url" content="https://folio-browser.github.io/arc.html">
+<meta property="og:image" content="https://folio-browser.github.io/img/arc/import-settings.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16171f">
+<meta name="color-scheme" content="dark light">
+<meta name="darkreader-lock">
+<link rel="icon" href="assets/folio-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  /* Folio's own dark palette for the lake wallpaper (the colors the home page opens with). */
+  :root {
+    --paper: #16171f; --paper-2: #1e1f28; --paper-3: #272833; --ink: #f2f0f6; --soft: #b9b5c2; --faint: #8b8796;
+    --accent: #8fb4e8; --accent-ink: #121115; --line: rgba(242, 240, 246, .10); --glow: rgba(143, 180, 232, .22);
+    --r: 22px; --ease: cubic-bezier(.2, .7, .2, 1); --spring: cubic-bezier(.34, 1.4, .64, 1);
+    --step-small: clamp(.95rem, .9rem + .15vw, 1.02rem);
+    --step-body: clamp(1.125rem, 1.05rem + .3vw, 1.3rem);
+    --step-lead: clamp(1.25rem, 1.1rem + .7vw, 1.6rem);
+    --step-head: clamp(2.4rem, 1.4rem + 3.2vw, 4.2rem);
+    --step-hero: clamp(2.9rem, 1.5rem + 5vw, 6rem);
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --paper: #f6f5f9; --paper-2: #ecebf2; --paper-3: #e2e1ea; --ink: #1b1a22; --soft: #55525e; --faint: #6d6a77;
+      --accent: #2f5fb0; --accent-ink: #ffffff; --line: rgba(27, 26, 34, .12); --glow: rgba(47, 95, 176, .16); }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--step-body)/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif; overflow-x: hidden; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { text-wrap: balance; font-weight: 650; letter-spacing: -0.03em; line-height: 1.02; margin: 0; }
+  p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px max(20px, calc((100% - 1180px) / 2)); background: color-mix(in srgb, var(--paper) 78%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid transparent; transition: border-color .3s var(--ease); }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .wordmark { display: inline-flex; align-items: baseline; font-size: 1.7rem; font-weight: 650; letter-spacing: -0.03em; text-decoration: none; }
+  .wordmark img { width: .82em; height: .82em; margin-right: -0.1em; align-self: center; transform: translateY(-.02em); }
+  .nav-right { display: flex; align-items: center; gap: 22px; font-size: var(--step-small); }
+  .nav-right a:not(.btn) { text-decoration: none; color: var(--soft); }
+  .nav-right a:not(.btn):hover { color: var(--ink); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 999px;
+    background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; border: 0; font: inherit; font-weight: 600; cursor: pointer;
+    transition: transform .2s var(--ease), box-shadow .3s var(--ease); box-shadow: 0 10px 30px -12px var(--accent); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -14px var(--accent); }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn.small { min-height: 42px; padding: 0 20px; font-size: var(--step-small); box-shadow: none; }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--soft); }
+
+  /* hero */
+  .hero { position: relative; min-height: calc(100svh - 72px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 48px; padding-block: 48px 72px; }
+  .hero::before { content: ""; position: absolute; inset: -20% -30% auto 30%; height: 90%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, var(--glow), transparent 70%); filter: blur(10px); }
+  .count { display: inline-flex; align-items: center; gap: 12px; padding: 8px 18px 8px 10px; border-radius: 999px; background: var(--paper-2);
+    box-shadow: inset 0 0 0 1px var(--line); font-size: var(--step-small); color: var(--soft); margin-bottom: 28px; }
+  .count b { display: inline-grid; place-items: center; min-width: 2.2em; height: 2.2em; padding: 0 .5em; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+    font-size: 1.05em; }
+  .hero h1 { font-size: var(--step-hero); max-width: 11ch; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: var(--step-lead); color: var(--soft); max-width: 30ch; margin-top: 24px; line-height: 1.4; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 36px; }
+  .cta-note { width: 100%; font-size: var(--step-small); color: var(--faint); margin-top: 4px; }
+
+  /* the move: Arc's tile -> Folio's tile, what you own travelling between them */
+  .move { position: relative; aspect-ratio: 1 / 1.05; width: 100%; max-width: 500px; justify-self: center; }
+  .tile { position: absolute; width: 30%; aspect-ratio: 1; border-radius: 27%; display: grid; place-items: center; background: var(--paper-2);
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,.6), inset 0 0 0 1px var(--line); }
+  .tile img { width: 68%; height: 68%; object-fit: contain; }
+  .tile.arc { left: 0; top: 6%; }
+  .tile.arc img { filter: saturate(.85); }
+  .tile.folio { right: 0; bottom: 4%; width: 38%; box-shadow: 0 40px 80px -30px var(--accent), inset 0 0 0 1px var(--line); }
+  .tile.folio { background: #000; overflow: hidden; }
+  .tile.folio img { width: 100%; height: 100%; object-fit: cover; }
+  .tile.folio::after { content: ""; position: absolute; inset: -14px; pointer-events: none; border-radius: 30%; border: 1.5px solid var(--accent); opacity: 0; animation: ring 3.6s var(--ease) infinite; }
+  .path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .path path { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 3 9; stroke-linecap: round; }
+  .chip { position: absolute; left: 0; top: 0; offset-path: path("M 75 105 C 230 110, 300 260, 345 365"); offset-rotate: 0deg;
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px; white-space: nowrap;
+    background: var(--paper-3); box-shadow: 0 12px 30px -12px rgba(0,0,0,.5), inset 0 0 0 1px var(--line); font-size: .95rem; font-weight: 600;
+    animation: travel 7.2s var(--ease) infinite; opacity: 0; }
+  .chip span { font-size: 1.1em; }
+  .chip:nth-of-type(2) { animation-delay: 1.8s; } .chip:nth-of-type(3) { animation-delay: 3.6s; } .chip:nth-of-type(4) { animation-delay: 5.4s; }
+  @keyframes travel { 0% { offset-distance: 0%; opacity: 0; transform: scale(.7); } 8% { opacity: 1; transform: scale(1); }
+    44% { opacity: 1; transform: scale(1); } 52% { offset-distance: 100%; opacity: 0; transform: scale(.6); } 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes ring { 0%, 40% { opacity: 0; transform: scale(.92); } 50% { opacity: .9; } 75%, 100% { opacity: 0; transform: scale(1.12); } }
+
+  /* sections */
+  section { padding-block: clamp(56px, 7vw, 104px); }
+  main { overflow-x: clip; }
+  .kicker { font-size: var(--step-small); color: var(--accent); font-weight: 600; letter-spacing: .02em; margin-bottom: 18px; }
+  h2 { font-size: var(--step-head); max-width: 16ch; }
+  .sub { color: var(--soft); max-width: 46ch; margin-top: 20px; font-size: var(--step-lead); line-height: 1.4; }
+
+  /* what comes over */
+  .comes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+  .things { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 12px; }
+  .things li { display: grid; grid-template-columns: 52px 1fr; gap: 4px 16px; align-items: center; padding: 16px 18px; border-radius: 18px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .things .ic { grid-row: span 2; width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; background: var(--glow); color: var(--accent); }
+  .things .ic svg { width: 26px; height: 26px; }
+  .things b { font-size: 1.15rem; }
+  .things small { color: var(--soft); font-size: var(--step-small); }
+  .stays { margin-top: 20px; color: var(--faint); font-size: var(--step-small); max-width: 52ch; }
+  .shot { border-radius: 18px; overflow: hidden; background: var(--paper-2); box-shadow: 0 50px 100px -40px rgba(0,0,0,.7), 0 0 0 1px var(--line); }
+  .shot .bar { display: flex; gap: 7px; padding: 12px 14px; background: var(--paper-3); }
+  .shot .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+  .shot img { width: 100%; height: auto; }
+  .shot-cap { margin-top: 14px; font-size: var(--step-small); color: var(--faint); }
+
+  /* steps */
+  .steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 30px 28px 32px; border-radius: var(--r); background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; margin-bottom: 26px;
+    background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 1.25rem; }
+  .steps h3 { font-size: 1.5rem; margin-bottom: 10px; letter-spacing: -0.02em; }
+  .steps p { color: var(--soft); }
+  .steps-note { margin-top: 22px; color: var(--soft); max-width: 60ch; }
+  .steps-note b { color: var(--ink); }
+
+  /* habits */
+  .habit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; margin-top: 88px; }
+  h2 + .habit { margin-top: 56px; }
+  .habit:nth-of-type(even) .habit-say { order: 2; }
+  .habit .from { display: inline-flex; margin-top: 0; max-width: none; font-size: var(--step-small); line-height: 1.2; align-items: center; gap: 10px; font-size: var(--step-small); color: var(--faint); margin-bottom: 16px; }
+  .from s { text-decoration: none; padding: 4px 12px; border-radius: 999px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); }
+  .from svg { width: 18px; height: 18px; color: var(--accent); }
+  .habit h3 { font-size: clamp(2rem, 1.3rem + 2.2vw, 3.2rem); }
+  .habit p { color: var(--soft); margin-top: 16px; max-width: 36ch; font-size: var(--step-lead); line-height: 1.4; }
+  kbd { font: 600 .85em "Atkinson Hyperlegible Next", sans-serif; padding: 2px 9px; border-radius: 8px; background: var(--paper-3); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), inset 0 0 0 1px var(--line); color: var(--ink); }
+  .film { border-radius: 18px; overflow: hidden; background: var(--paper-2); box-shadow: 0 50px 100px -40px rgba(0,0,0,.7), 0 0 0 1px var(--line); aspect-ratio: 16 / 10; }
+  .film video { width: 100%; height: 100%; object-fit: cover; }
+
+  .more { margin-top: 96px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+  .row { display: grid; grid-template-columns: 11rem 1fr; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .row dt { color: var(--faint); font-size: var(--step-small); }
+  .row dd { margin: 0; }
+  .row dd b { display: block; font-size: 1.15rem; }
+  .row dd span { color: var(--soft); font-size: var(--step-small); }
+  .row.no dd b { color: var(--soft); }
+
+  /* things Arc never had */
+  .extra { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+  .card { padding: 32px 28px; border-radius: var(--r); background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 14px; }
+  .card .big { font-size: clamp(2.6rem, 1.8rem + 2.4vw, 3.8rem); font-weight: 650; letter-spacing: -0.04em; color: var(--accent); line-height: 1; }
+  .card h3 { font-size: 1.35rem; letter-spacing: -0.02em; }
+  .card p { color: var(--soft); font-size: var(--step-small); }
+  .card a { color: var(--accent); text-underline-offset: 3px; }
+
+  /* questions */
+  .faq { margin-top: 40px; border-top: 1px solid var(--line); max-width: 860px; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 4px; font-size: 1.25rem; font-weight: 600; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2.5px solid var(--soft); border-bottom: 2.5px solid var(--soft);
+    transform: translateY(-4px) rotate(45deg); transition: transform .35s var(--spring); }
+  .faq details[open] summary::after { transform: translateY(3px) rotate(-135deg); }
+  .faq .a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+  .faq details[open] .a { grid-template-rows: 1fr; }
+  .faq .a > div { overflow: hidden; }
+  .faq .a p { padding: 0 4px 26px; color: var(--soft); max-width: 62ch; }
+
+  /* last call */
+  .last { text-align: center; padding-block: clamp(96px, 14vw, 180px); }
+  .last .num { font-size: clamp(6rem, 3rem + 14vw, 15rem); font-weight: 700; letter-spacing: -0.06em; line-height: .85; color: var(--accent); }
+  .last h2 { margin: 18px auto 0; max-width: 18ch; }
+  .last .cta { justify-content: center; }
+  .last .cta-note { text-align: center; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 36px 56px; color: var(--faint); font-size: var(--step-small); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 14px 26px; }
+  footer a { text-decoration: none; color: var(--soft); } footer a:hover { color: var(--ink); }
+
+  /* entrances: rise and settle when they come into view (and leave again on the way out) */
+  .rise { opacity: 0; transform: translateY(28px); filter: blur(3px); transition: opacity .8s var(--ease), transform .9s var(--spring), filter .8s var(--ease); }
+  .rise.in { opacity: 1; transform: none; filter: none; }
+  .steps li.rise:nth-child(2), .extra .rise:nth-child(2), .things li.rise:nth-child(2) { transition-delay: .08s; }
+  .steps li.rise:nth-child(3), .extra .rise:nth-child(3), .things li.rise:nth-child(3) { transition-delay: .16s; }
+  .things li.rise:nth-child(4) { transition-delay: .24s; }
+  .hero .rise:nth-child(2) { transition-delay: .06s; } .hero .rise:nth-child(3) { transition-delay: .14s; } .hero .rise:nth-child(4) { transition-delay: .22s; }
+
+  @media (max-width: 900px) {
+    .hero, .comes, .habit { grid-template-columns: 1fr; }
+    .hero { min-height: auto; padding-top: 24px; gap: 8px; }
+    .move { display: none; }
+    .habit { gap: 28px; margin-top: 64px; }
+    .habit:nth-of-type(even) .habit-say { order: 0; }
+    .steps, .extra, .more { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    .nav-right a:not(.btn) { display: none; }
+    .cta .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rise { opacity: 1; transform: none; filter: none; transition: none; }
+    .chip, .tile.folio::after { animation: none; }
+    .chip { opacity: 1; offset-distance: calc(var(--at) * 1%); }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="wordmark" href="./" aria-label="Folio home"><img src="assets/folio-mark.svg" alt=""><span aria-hidden="true">olio</span></a>
+  <div class="nav-right">
+    <a href="#how">How to move</a>
+    <a href="#habits">Arc habits</a>
+    <a href="benchmarks.html">Benchmarks</a>
+    <a class="btn small" data-dl href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-Setup.exe">Download</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="count rise" id="count"><b id="days">11</b> <span id="daysUnit">days until Arc closes on December 22</span></p>
+      <h1 class="rise">Leaving Arc? Bring your <em>whole sidebar.</em></h1>
+      <p class="lead rise">Spaces, folders, pinned tabs and Favorites move to Folio in one click. Free, built on Firefox, for Windows and Linux.</p>
+      <div class="cta rise">
+        <a class="btn" data-dl data-label href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-Setup.exe">Download for Windows</a>
+        <a class="btn ghost" href="#how">How to move</a>
+        <p class="cta-note" id="dlNote">Windows 10 and 11, 64-bit. 99 MB.</p>
+      </div>
+    </div>
+    <div class="move" aria-hidden="true">
+      <svg class="path" viewBox="0 0 500 525" preserveAspectRatio="none"><path d="M 75 105 C 230 110, 300 260, 345 365"/></svg>
+      <div class="tile arc"><img src="img/logos/arc.png" alt=""></div>
+      <div class="tile folio"><img src="img/logos/folio.png" alt=""></div>
+      <p class="chip" style="--at:20"><span>💼</span> Spaces</p>
+      <p class="chip" style="--at:40"><span>📁</span> Folders</p>
+      <p class="chip" style="--at:60"><span>📌</span> Pinned tabs</p>
+      <p class="chip" style="--at:80"><span>⭐</span> Favorites</p>
+    </div>
+  </div>
+
+  <section class="wrap comes" aria-labelledby="comesHead">
+    <div>
+      <p class="kicker rise">What comes over</p>
+      <h2 id="comesHead" class="rise">Your sidebar, the way you left it.</h2>
+      <ul class="things">
+        <li class="rise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></span><b>Spaces</b><small>Each one, with its name and its emoji.</small></li>
+        <li class="rise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>Folders</b><small>Including the ones inside other folders.</small></li>
+        <li class="rise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3H7l3-3z"/></svg></span><b>Pinned tabs</b><small>With the names you gave them in Arc.</small></li>
+        <li class="rise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><b>Favorites</b><small>They become Essentials, the icons at the top.</small></li>
+      </ul>
+      <p class="stays rise">Imported tabs wait until you open them, so nothing loads at once. Easels, Boosts and the tabs you hadn't pinned stay in Arc.</p>
+    </div>
+    <figure class="rise" style="margin:0">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/arc/import-settings.webp" width="712" height="392" alt="Folio's settings, Account and sync: the Import from Arc card says Imported 4 spaces, 5 folders, 11 tabs, 3 favorites from Arc." loading="lazy"></div>
+      <figcaption class="shot-cap">The real card, after importing a sample Arc sidebar.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" id="how" aria-labelledby="howHead">
+    <p class="kicker rise">How to move</p>
+    <h2 id="howHead" class="rise">Three steps. About a minute.</h2>
+    <ol class="steps">
+      <li class="rise"><h3>Install Folio</h3><p>On the same computer as Arc. Keep Arc installed for now.</p></li>
+      <li class="rise"><h3>Open Settings</h3><p>The gear at the bottom of the sidebar, then <b>Account and sync</b>.</p></li>
+      <li class="rise"><h3>Import from Arc</h3><p>Folio finds Arc's sidebar by itself. Press the button and it's all there.</p></li>
+    </ol>
+    <p class="steps-note rise"><b>Do it before December 22.</b> Folio reads Arc's sidebar file, which lives on your computer while Arc is installed.</p>
+  </section>
+
+  <section class="wrap" id="habits" aria-labelledby="habitsHead">
+    <p class="kicker rise">Your Arc habits, in Folio</p>
+    <h2 id="habitsHead" class="rise">Everything you reached for still has a place.</h2>
+
+    <div class="habit">
+      <div class="habit-say rise">
+        <p class="from"><s>Arc: Spaces</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        <h3>Spaces</h3>
+        <p>Work, home, a side project. Each space keeps its own tabs, and its own wallpaper that recolors the whole browser.</p>
+      </div>
+      <div class="film rise"><video src="img/feat-spaces.mp4" poster="img/feat-spaces.webp" muted loop playsinline preload="none" aria-label="Switching between three spaces in Folio, each with its own wallpaper and colors"></video></div>
+    </div>
+
+    <div class="habit">
+      <div class="habit-say rise">
+        <p class="from"><s>Arc: Favorites</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        <h3>Essentials</h3>
+        <p>The sites you live in, as big icons at the top of the sidebar, in every space.</p>
+      </div>
+      <div class="film rise"><video src="img/feat-essentials.mp4" poster="img/feat-essentials.webp" muted loop playsinline preload="none" aria-label="Pinning sites to Essentials at the top of Folio's sidebar"></video></div>
+    </div>
+
+    <div class="habit">
+      <div class="habit-say rise">
+        <p class="from"><s>Arc: Peek</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        <h3>Glance</h3>
+        <p><kbd>Alt</kbd> + click a link and it opens in a floating card. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> makes it a full tab.</p>
+      </div>
+      <div class="film rise"><video src="img/feat-glance.mp4" poster="img/feat-glance.webp" muted loop playsinline preload="none" aria-label="Alt-clicking a link opens it in a floating Glance card over the page"></video></div>
+    </div>
+
+    <div class="habit">
+      <div class="habit-say rise">
+        <p class="from"><s>Arc: Split View</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        <h3>Split view</h3>
+        <p>Up to four pages side by side, in a grid, a row or a column.</p>
+      </div>
+      <div class="film rise"><video src="img/feat-split.mp4" poster="img/feat-split.webp" muted loop playsinline preload="none" aria-label="Folio showing pages side by side in split view"></video></div>
+    </div>
+
+    <dl class="more">
+      <div class="row rise"><dt>Arc: Boosts and Zap</dt><dd><b>Zap</b><span>Click any part of a page to hide it.</span></dd></div>
+      <div class="row rise"><dt>Arc: Archive</dt><dd><b>Sleeping tabs</b><span>Tabs you leave alone sleep after 30 minutes. Nothing gets closed.</span></dd></div>
+      <div class="row rise"><dt>Arc: Rename tab</dt><dd><b>Rename tab</b><span>Right-click any tab. The name stays, whatever the page calls itself.</span></dd></div>
+      <div class="row rise"><dt>Arc: Profiles</dt><dd><b>Separate logins per space</b><span>Switch on Separate logins for a space: two Google accounts, one in each space.</span></dd></div>
+      <div class="row rise"><dt>Arc: Command bar</dt><dd><b>The address bar, with bangs</b><span>Type <kbd>!w</kbd> and a word to search Wikipedia. 10,911 of them.</span></dd></div>
+      <div class="row rise"><dt>Arc: Chrome extensions</dt><dd><b>Firefox add-ons</b><span>From addons.mozilla.org. Most big extensions have one.</span></dd></div>
+      <div class="row no rise"><dt>Arc: Easels</dt><dd><b>Not in Folio</b><span>There is no Easel or canvas.</span></dd></div>
+      <div class="row no rise"><dt>Arc for Mac</dt><dd><b>Not yet</b><span>Folio is for Windows and Linux.</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" aria-labelledby="extraHead">
+    <p class="kicker rise">What Arc didn't have</p>
+    <h2 id="extraHead" class="rise">A few things come built in.</h2>
+    <div class="extra">
+      <div class="card rise"><p class="big">90%</p><h3>fewer ads and trackers</h3><p>A blocker built into the browser, using uBlock Origin's lists. On our test pages: 24 ad and tracker requests, against 244 in plain Firefox. No YouTube ads.</p></div>
+      <div class="card rise"><p class="big">0</p><h3>cookie popups</h3><p>The "accept cookies" banners are hidden on most sites, and you stay signed in.</p></div>
+      <div class="card rise"><p class="big">0</p><h3>telemetry</h3><p>Folio doesn't report what you do. Every connection it makes is listed on the <a href="./#privacy">privacy section</a>, and every number on the <a href="benchmarks.html">benchmarks page</a>, losses included.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="faqHead">
+    <p class="kicker rise">Questions</p>
+    <h2 id="faqHead" class="rise">Before you switch.</h2>
+    <div class="faq rise">
+      <details><summary>Is Folio free?</summary><div class="a"><div><p>Yes. Folio is free and open source, built on Firefox 161. The source is on <a href="https://github.com/folio-browser/desktop">GitHub</a>.</p></div></div></details>
+      <details><summary>I'm on a Mac. Can I use it?</summary><div class="a"><div><p>Not yet. Folio runs on Windows 10 and 11 (64-bit) and on Linux.</p></div></div></details>
+      <details><summary>What about my bookmarks, history and passwords?</summary><div class="a"><div><p>Folio's first-run tour imports bookmarks, history and passwords from the browsers on your computer. Your Arc sidebar comes over from Settings, in Account and sync.</p></div></div></details>
+      <details><summary>I already pressed Export Data in Arc. Can Folio read that file?</summary><div class="a"><div><p>Not yet. Arc's Export Data writes a list of links (Arc Data Export.md). Folio imports Arc's own sidebar file instead, which keeps your spaces and folders. As long as Arc is installed, Import from Arc finds it by itself.</p></div></div></details>
+      <details><summary>Is it Chromium?</summary><div class="a"><div><p>No. Folio is built on Firefox, so Chrome's new extension limits don't apply and its blocker works at full strength.</p></div></div></details>
+      <details><summary>Does it update itself?</summary><div class="a"><div><p>Yes. Folio downloads its own updates, and its blocker lists refresh in the background, the fastest ones every 8 hours.</p></div></div></details>
+    </div>
+  </section>
+
+  <section class="wrap last" aria-labelledby="lastHead">
+    <p class="num" id="lastNum">11</p>
+    <h2 id="lastHead">days left on Arc. Your sidebar moves in one click.</h2>
+    <div class="cta">
+      <a class="btn" data-dl data-label href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-Setup.exe">Download for Windows</a>
+    </div>
+    <p class="cta-note" id="dlOther"></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Folio. The web, collected.</span>
+    <nav aria-label="More"><a href="./">Home</a><a href="benchmarks.html">Benchmarks</a><a href="./#privacy">Privacy</a><a href="https://github.com/folio-browser/desktop">Source code</a><a href="https://github.com/folio-browser/desktop/issues">Report a problem</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Download: the visitor's system first (same files and logic as the home page).
+  const REL = "https://github.com/folio-browser/desktop/releases/download/v161.0/";
+  const ua = navigator.userAgent, plat = navigator.userAgentData?.platform || navigator.platform || "";
+  const isLinux = /linux/i.test(plat) && !/android/i.test(ua), isMac = /mac/i.test(plat) && !/iphone|ipad/i.test(ua);
+  const win = { href: REL + "Folio-Setup.exe", label: "Download for Windows", note: "Windows 10 and 11, 64-bit. 99 MB." };
+  const lin = { href: REL + "Folio-linux-x86_64.tar.xz", label: "Download for Linux", note: "Linux, 64-bit. Unpack anywhere and run folio." };
+  const [main, other] = isLinux ? [lin, win] : [win, lin];
+  for (const a of $$("[data-dl]")) { a.href = main.href; if (a.hasAttribute("data-label")) a.textContent = main.label; }
+  $("#dlNote").textContent = isMac ? "Folio runs on Windows and Linux. There is no Mac version yet." : main.note;
+  const o = document.createElement("a"); o.href = other.href; o.textContent = isLinux ? "Folio for Windows" : "Folio for Linux";
+  $("#dlOther").replaceChildren("On another computer? ", o);
+
+  // Days left, on the visitor's own clock (their midnight, their time zone).
+  const end = new Date(2026, 11, 22);
+  const show = () => {
+    const d = Math.ceil((end - new Date()) / 86400000);
+    if (d <= 0) {
+      $("#count").replaceChildren("Arc closed on December 22, 2026");
+      $("#lastNum").hidden = true;
+      $("#lastHead").textContent = "Arc has closed. Folio is here.";
+      return;
+    }
+    $("#days").textContent = d;
+    $("#daysUnit").textContent = d === 1 ? "day until Arc closes on December 22" : "days until Arc closes on December 22";
+    $("#lastNum").textContent = d;
+    $("#lastHead").textContent = (d === 1 ? "day" : "days") + " left on Arc. Your sidebar moves in one click.";
+  };
+  show();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) show(); });
+
+  // The chips' path is drawn for a 500 x 525 box: scale it to the box the visitor actually has.
+  const move = $(".move");
+  const fit = () => {
+    const k = move.clientWidth / 500, m = (x, y) => `${(x * k).toFixed(1)} ${(y * k).toFixed(1)}`;
+    const d = `path("M ${m(75, 105)} C ${m(230, 110)}, ${m(300, 260)}, ${m(345, 365)}")`;
+    for (const c of $$(".chip")) c.style.offsetPath = d;
+  };
+  fit(); new ResizeObserver(fit).observe(move);
+
+  // Nav gets its line once the page moves.
+  const nav = $("#nav");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
+
+  // Entrances: in when seen, out again when gone (they replay on the way back).
+  if (!reduce) {
+    const io = new IntersectionObserver((es) => { for (const e of es) e.target.classList.toggle("in", e.isIntersecting); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    for (const el of $$(".rise")) io.observe(el);
+  } else for (const el of $$(".rise")) el.classList.add("in");
+
+  // Films play only while on screen (and never with reduced motion): the page stays light.
+  const vio = new IntersectionObserver((es) => {
+    for (const e of es) {
+      const v = e.target;
+      if (e.isIntersecting && !reduce) { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+    }
+  }, { threshold: 0.35 });
+  for (const v of $$("video")) vio.observe(v);
+
+  // Questions: close the others when one opens.
+  for (const d of $$(".faq details")) d.addEventListener("toggle", () => { if (d.open) for (const x of $$(".faq details")) if (x !== d) x.open = false; });
+})();
+</script>
+</body>
+</html>
