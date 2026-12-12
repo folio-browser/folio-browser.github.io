@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=75d93354bb">
+<link rel="stylesheet" href="style.css?v=07b8c82c21">
 </head>
 <body>
 <!-- The nav floats over the whole page, centred, all the way down (2026-11-27, Sammy: "make it stay on longer, center it,
@@ -45,7 +45,7 @@
          (real/window-matte.png, see CLAUDE.md), laid over the visitor's picture; the F and clock are drawn live, tinted by it -->
     <div class="own-win" id="ownWin" aria-hidden="true">
       <div class="ow-tint"></div>
-      <img class="ow-matte" src="img/window-matte.webp" alt="" loading="lazy">
+      <img class="ow-matte" src="img/window-matte.webp" srcset="img/window-matte-720.webp 720w, img/window-matte.webp 1440w" sizes="(max-width: 860px) 100vw, 50vw" alt="" loading="lazy">
       <div class="np" id="np">
         <div class="np-mark"><div class="np-wall"></div></div>
         <div class="np-time" id="npTime">--:--</div>
@@ -328,7 +328,7 @@
       <h2>Folio by hand.</h2>
       <p class="say">Every shortcut can be changed in Settings.</p>
       <ul class="kb-list" id="kbList">
-        <li><button data-keys="Ctrl S" data-act="Show or hide the sidebar">Show or hide the sidebar</button></li>
+        <li><button data-keys="Ctrl Alt S" data-act="Show or hide the sidebar">Show or hide the sidebar</button></li>
         <li><button data-keys="Shift +scroll" data-act="Next or previous space">Switch spaces</button></li>
         <li><button data-keys="Alt +click" data-act="Open a link in Glance">Peek at a link</button></li>
         <li><button data-keys="Ctrl Alt V" data-act="Split the view">Split the view</button></li>
@@ -410,6 +410,6 @@
   </footer>
 </div>
 
-<script src="app.js?v=59dec441c1"></script>
+<script src="app.js?v=2329022966"></script>
 </body>
 </html>

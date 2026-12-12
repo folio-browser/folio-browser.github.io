@@ -192,8 +192,11 @@ for (const s of $$("[data-stage]")) io.observe(s);
 // Until the visitor picks one, the stage cycles slowly through the five (the signature crossfade).
 const ORDER = Object.keys(WALLS);
 let cycle = null;
+// Phones (2026-12-12, Sammy: "performs horribly on phones"): no slow cycle. Every step recolors the whole page with
+// 1.2 s color transitions, a full repaint in the middle of a scroll. Picking a wallpaper still recolors it.
+const PHONE = matchMedia("(max-width: 860px)").matches;
 function startCycle() {
-  if (reduce) return;
+  if (reduce || PHONE) return;
   cycle = setInterval(() => {
     if (document.hidden || filmOn || activeStage === "ui") return; // the films and the real shots were taken on the lake
     const k = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length];

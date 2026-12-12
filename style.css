@@ -831,3 +831,30 @@ html { scroll-padding-top: 88px; }
 .wins { scroll-snap-align: center; }
 .bn-one .bn-name { grid-column: 1; margin: 0; }
 .bn-one .bn-bars { grid-column: 2; width: 100%; }
+
+/* ---------- phones, smooth scrolling (2026-12-12, Sammy: "performs horribly on phones ... scrolling is annoying") ----------
+   - no scroll snap: tall sections (films, FAQ, privacy) snapped to their centre and pulled the page while the thumb moved;
+   - the sticky nav's backdrop blur re-blurred the page on every scroll frame: a solid glass colour looks the same, costs nothing;
+   - smaller gaps between sections (desktop centring paddings left screen-high empty bands). */
+@media (max-width: 860px) {
+  html { scroll-snap-type: none; scroll-padding-top: 76px; }
+  .hero, .films-head, .film, .showcase, .collected, .features, .arc, .compare, .privacy, .keys, .faq, .download, .foot,
+  .manifesto, .numbers, .movein, .bench, .wins, .support, .heavy { scroll-snap-align: none; scroll-snap-stop: normal; }
+  .nav, body > .nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(18, 16, 24, .94); }
+  .privacy, .faq { padding: 56px 0; }
+  .bench { padding: 64px 0 40px; }
+  .manifesto { padding: 48px 0; }
+  .showcase { padding: 48px 0 56px; }
+  .download { margin: 24px 0 56px; }
+  .support { padding: 40px 0; }
+  .keys { min-height: auto; padding: 48px 0; }
+  .compare { min-height: auto; }
+  .arc { min-height: auto; }
+  body, .arc, .download, .pv-log, .bn-chart, .bn-bar, .numbers { transition: none; }
+}
+@media (max-width: 860px) {
+  /* three keys (Ctrl + Alt + S) stay on one row on a phone */
+  .kb-keys { gap: 8px; flex-wrap: nowrap; }
+  .kc { min-width: 60px; height: 60px; padding: 0 10px; font-size: 1.05rem; border-radius: 12px; }
+  .kc-plus { font-size: 1.2rem; }
+}

@@ -207,6 +207,10 @@
     .row { grid-template-columns: 1fr; gap: 4px; }
     .nav-right a:not(.btn) { display: none; }
     .cta .btn { flex: 1 1 100%; }
+    /* phones (2026-12-12): no blur while scrolling. Entrances fade and rise only (a blur on each of ~40 blocks as it comes
+       into view stuttered), and the sticky nav is a solid glass colour instead of re-blurring the page every frame. */
+    .rise { filter: none; transition: opacity .7s var(--ease), transform .8s var(--spring); }
+    .nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb, var(--paper) 95%, transparent); }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
