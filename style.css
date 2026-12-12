@@ -950,3 +950,10 @@ html { scroll-padding-top: 88px; }
   html body > .nav { left: 12px; right: 12px; width: auto; transform: none; }
   html, body { overflow-x: clip; }
 }
+@media (max-width: 860px) {
+  /* 2026-12-12 (2): still "hides, then pushed right" past the films on his phone. A FIXED header is re-laid out late by
+     phone browsers while the address bar slides (and any sub-pixel overflow lets the page pan). Sticky = part of the page,
+     moves with it natively; the page clips sideways overflow itself (the edge-to-edge carousels end exactly at the screen edge). */
+  html body > .nav { position: sticky; top: 8px; left: auto; right: auto; margin: 8px 12px 0; width: auto; transform: none; }
+  .page { padding-top: 12px; overflow-x: clip; }
+}
