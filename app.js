@@ -564,7 +564,7 @@ const CMP = {
 applyWall(WALLS.lake.img, WALLS.lake.name);
 
 // Support: Ko-fi first (most visitors aren't in Syria), ShamCash second. Put the Ko-fi page URL here when it exists.
-const KOFI_URL = "https://ko-fi.com/sammy29944";
+const KOFI_URL = "https://ko-fi.com/sammynashed";
 (function () {
   const tk = document.getElementById("tabKofi"), ts = document.getElementById("tabSham");
   if (!tk) return;
