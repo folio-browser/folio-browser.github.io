@@ -961,3 +961,25 @@ html { scroll-padding-top: 88px; }
   html body > .nav { position: sticky; top: 8px; left: auto; right: auto; margin: 8px 12px 0; width: auto; transform: none; }
   .page { padding-top: 12px; overflow-x: clip; }
 }
+
+/* Support tabs (2026-12-12): Ko-fi by default, ShamCash second. */
+.pay-tabs { display: inline-flex; gap: 2px; padding: 4px; margin-bottom: 14px; border-radius: 12px; background: rgba(0, 0, 0, .3); border: 1px solid rgba(255, 255, 255, .1); }
+.pay-tabs button { font: inherit; font-size: .95rem; color: #fff; opacity: .75; background: none; border: 0; border-radius: 8px; min-height: 40px; padding: 0 16px; cursor: pointer; transition: background-color .2s, opacity .2s; }
+.pay-tabs button[aria-selected="true"] { opacity: 1; background: rgba(255, 255, 255, .14); }
+.pay-tabs button:hover { opacity: 1; }
+.pay[hidden], .support-qr[hidden], .pay-soon[hidden], #kofiBtn[hidden] { display: none; }
+.support-text .pay-note { margin: 0 0 12px; opacity: .7; font-size: .95rem; }
+.support-text .pay-soon { margin: 0; }
+.linkish { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pay { animation: payIn .25s ease; }
+@keyframes payIn { from { opacity: 0; transform: translateY(4px); } }
+@media (max-width: 640px) { .pay-tabs { margin-inline: auto; } }
+/* Support card follows the page's own colours (white text vanished on light wallpapers). */
+.support-card { background: var(--paper); border-color: color-mix(in srgb, var(--ink) 14%, transparent); }
+.support-text h2, .support-text p, .pay-tabs button { color: var(--ink); }
+.support-text .pay-note { color: var(--soft); opacity: 1; }
+.pay-tabs { background: color-mix(in srgb, var(--ink) 8%, transparent); border-color: color-mix(in srgb, var(--ink) 12%, transparent); }
+.pay-tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); opacity: 1; }
+.support-addr code { background: var(--paper-2); color: var(--ink); }
+.support-card { width: min(820px, 100%); min-height: 236px; box-sizing: border-box; }
+@media (max-width: 640px) { .support-card { min-height: 0; } }

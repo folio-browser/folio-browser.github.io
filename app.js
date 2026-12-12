@@ -563,6 +563,20 @@ const CMP = {
 
 applyWall(WALLS.lake.img, WALLS.lake.name);
 
+// Support: Ko-fi first (most visitors aren't in Syria), ShamCash second. Put the Ko-fi page URL here when it exists.
+const KOFI_URL = "";
+(function () {
+  const tk = document.getElementById("tabKofi"), ts = document.getElementById("tabSham");
+  if (!tk) return;
+  const pk = document.getElementById("payKofi"), ps = document.getElementById("paySham"), qr = document.getElementById("shamQr");
+  const show = (sham) => {
+    tk.setAttribute("aria-selected", String(!sham)); ts.setAttribute("aria-selected", String(sham));
+    pk.hidden = sham; ps.hidden = !sham; if (qr) qr.hidden = !sham;
+  };
+  tk.addEventListener("click", () => show(false)); ts.addEventListener("click", () => show(true));
+  document.getElementById("toSham")?.addEventListener("click", () => { show(true); ts.focus(); });
+  if (KOFI_URL) { const b = document.getElementById("kofiBtn"); b.href = KOFI_URL; b.hidden = false; document.getElementById("kofiSoon").hidden = true; }
+})();
 // Support: copy the ShamCash address
 document.getElementById("copySham")?.addEventListener("click", async (e) => {
   const b = e.currentTarget, a = document.getElementById("shamAddr").textContent.trim();

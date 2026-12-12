@@ -14,14 +14,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=0293504dc7">
+<link rel="stylesheet" href="style.css?v=d30e9ebaed">
 </head>
 <body>
 <!-- The nav floats over the whole page, centred, all the way down (2026-11-27, Sammy: "make it stay on longer, center it,
      a bit wider"). It lives outside the column: the column's containment would pin a fixed element to it. -->
 <header class="nav">
   <a class="wordmark" href="#top" aria-label="Folio"><img src="assets/folio-mark.svg" alt=""><span aria-hidden="true">olio</span></a>
-  <nav class="tabs" id="navTabs" aria-label="Sections"><span class="nav-glider" aria-hidden="true"></span><a href="#films">Features</a><a href="#compare">Compare</a><a href="#bench">Benchmarks</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></nav>
+  <nav class="tabs" id="navTabs" aria-label="Sections"><span class="nav-glider" aria-hidden="true"></span><a href="#films">Features</a><a href="#compare">Compare</a><a href="#bench">Benchmarks</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a><a href="#support">Support</a></nav>
   <a class="btn btn-nav" id="navBtn" href="#download">Download</a>
   <a class="nav-ico nav-dl" href="#download" aria-label="Download Folio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <button class="nav-ico nav-menu" id="navMenu" aria-label="Sections" aria-expanded="false" aria-controls="navTabs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -392,10 +392,19 @@
     <div class="support-card">
       <div class="support-text">
         <h2>Support Folio</h2>
-        <p>Folio is free, with no ads and nothing sold about you. If it made your browsing better, you can chip in through ShamCash.</p>
-        <div class="support-addr"><code id="shamAddr">aba56daf61774cd800ce194dbdd265a5</code><button class="btn" id="copySham" type="button">Copy address</button></div>
+        <p>Folio is free, with no ads and nothing sold about you. If it made your browsing better, you can chip in.</p>
+        <div class="pay-tabs" role="tablist" aria-label="How to support"><button type="button" role="tab" aria-selected="true" aria-controls="payKofi" id="tabKofi">Ko-fi</button><button type="button" role="tab" aria-selected="false" aria-controls="paySham" id="tabSham">ShamCash</button></div>
+        <div class="pay" id="payKofi" role="tabpanel" aria-labelledby="tabKofi">
+          <p class="pay-note">Card or PayPal, from anywhere.</p>
+          <a class="btn" id="kofiBtn" href="#" target="_blank" rel="noopener" hidden>Support on Ko-fi</a>
+          <p class="pay-soon" id="kofiSoon">The Ko-fi page is almost ready. In Syria? <button type="button" class="linkish" id="toSham">ShamCash</button> works today.</p>
+        </div>
+        <div class="pay" id="paySham" role="tabpanel" aria-labelledby="tabSham" hidden>
+          <p class="pay-note">For people in Syria.</p>
+          <div class="support-addr"><code id="shamAddr">aba56daf61774cd800ce194dbdd265a5</code><button class="btn" id="copySham" type="button">Copy address</button></div>
+        </div>
       </div>
-      <img class="support-qr" src="assets/shamcash-qr.svg" alt="ShamCash QR code for Folio" width="180" height="180">
+      <img class="support-qr" id="shamQr" hidden src="assets/shamcash-qr.svg" alt="ShamCash QR code for Folio" width="180" height="180">
     </div>
   </section>
 
@@ -417,6 +426,6 @@
   </footer>
 </div>
 
-<script src="app.js?v=b04897a598"></script>
+<script src="app.js?v=b6a6aafef7"></script>
 </body>
 </html>
