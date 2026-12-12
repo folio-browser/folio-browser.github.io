@@ -943,3 +943,10 @@ html { scroll-padding-top: 88px; }
   .kb-mini kbd { font: 600 .78rem var(--font-text); padding: 4px 7px; border-radius: 7px; background: rgba(255, 255, 255, .09); color: #fff; }
 }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 860px) {
+  /* the header was centred with left 50% + translateX(-50%) and sized from 100vw: on a real phone, when the browser's
+     address bar slides away mid-scroll, it blanked for a moment and came back pushed to the right (2026-12-12, Sammy).
+     Pinned to both edges instead, no transform; and nothing can make the page wider than the screen. */
+  html body > .nav { left: 12px; right: 12px; width: auto; transform: none; }
+  html, body { overflow-x: clip; }
+}
