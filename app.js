@@ -120,14 +120,31 @@ for (const b of $$("#picks button")) b.addEventListener("click", () => { userPic
 // Phones: the stage is far up the page, so the picker carries its own copy of the shot (2026-12-12).
 const pickPrev = (() => {
   const picks = $("#picks"); if (!picks) return null;
-  const im = document.createElement("img"); im.className = "pick-preview"; im.alt = ""; im.decoding = "async";
-  im.src = $('#shots img[data-key="lake"]').getAttribute("src"); picks.before(im); return im;
+  const box = document.createElement("div"); box.className = "pick-preview";
+  const im = document.createElement("img"); im.className = "pp-shot"; im.alt = ""; im.decoding = "async";
+  im.src = $('#shots img[data-key="lake"]').getAttribute("src");
+  const own = document.createElement("div"); own.className = "pp-own";   // your picture + Folio's real window over it
+  box.append(im, own); picks.before(box); return box;
 })();
 function previewShot(key) {
   if (!pickPrev) return;
-  const src = $(`#shots img[data-key="${key}"]`)?.getAttribute("src"); if (!src || pickPrev.getAttribute("src") === src) return;
-  pickPrev.classList.add("swap"); setTimeout(() => { pickPrev.src = src; pickPrev.classList.remove("swap"); }, 180);
+  const im = $(".pp-shot", pickPrev);
+  const src = $(`#shots img[data-key="${key}"]`)?.getAttribute("src"); if (!src) return;
+  if (!pickPrev.classList.contains("is-own") && im.getAttribute("src") === src) return;
+  pickPrev.classList.add("swap");
+  setTimeout(() => { im.src = src; pickPrev.classList.remove("is-own"); pickPrev.classList.remove("swap"); }, 180);
 }
+// Your own picture in the picker's preview (2026-12-12, Sammy: "the colors changed but the browser picture stayed the blue lake"):
+// the same window the stage builds (#ownWin: Folio's window lifted off the real screenshots, F + clock tinted by the picture).
+function previewOwn() {
+  if (!pickPrev) return;
+  const layer = $(".pp-own", pickPrev), win = $("#ownWin").cloneNode(true);
+  win.removeAttribute("id"); for (const e of win.querySelectorAll("[id]")) e.removeAttribute("id");
+  layer.replaceChildren(win);
+  pickPrev.classList.add("swap");
+  setTimeout(() => { pickPrev.classList.add("is-own"); pickPrev.classList.remove("swap"); }, 180);
+}
+{ const base = showOwn; showOwn = async function () { const r = await base(); if (ownUrl) previewOwn(); return r; }; }
 for (const b of $$("#picks button")) b.addEventListener("click", () => previewShot(b.dataset.key));
 
 // Your own picture: read in this page only (never uploaded), then shown in the HTML Folio. It belongs to the wallpaper

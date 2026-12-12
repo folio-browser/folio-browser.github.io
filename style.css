@@ -864,8 +864,12 @@ html { scroll-padding-top: 88px; }
   /* the headline first, then the browser (the picture used to come before the title) */
   .hero { order: -2; }
   /* the wallpaper picker shows what it does right there (the stage with the browser sits at the top of the page) */
-  .pick-preview { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; margin: 4px 0 18px;
+  .pick-preview { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; margin: 4px 0 18px;
     box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7); transition: opacity .35s var(--ease); }
+  .pick-preview .pp-shot { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pick-preview .pp-own { position: absolute; inset: 0; background: var(--mock-wall) center / cover; opacity: 0; transition: opacity .3s var(--ease); }
+  .pick-preview.is-own .pp-own { opacity: 1; }
+  .pick-preview .own-win { left: 50%; top: 50%; width: 90%; opacity: 1; visibility: visible; transform: translate(-50%, -50%); transition: none; }
   .pick-preview.swap { opacity: 0; }
   /* privacy log: one entry per line (address, then what it is for); addresses break at dots, not mid-word */
   .pv-log { padding: 8px 18px 14px; }
