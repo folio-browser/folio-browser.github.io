@@ -286,7 +286,15 @@ setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeco
   $("#dlOther").replaceChildren("On another computer? ", o);
   $("#navBtn").href = "#download"; // the nav button scrolls to "Stop looking"; the real file is the button there
   if (isMac) $("#dlSay").textContent = "Folio runs on Windows and Linux. There is no Mac version yet.";
-  if (isPhone) $("#dlSay").textContent = "Folio is a desktop browser. Open this page on your computer to get it.";
+  // Phones (2026-12-12): Folio can't be installed there yet. Say so, say a phone version is planned, and send the link on.
+  if (isPhone) {
+    $("#download").classList.add("on-phone"); $("#dlPhone").hidden = false;
+    const btn = $("#dlShare"), url = "https://folio-browser.github.io/";
+    btn.addEventListener("click", async () => {
+      try { if (navigator.share) { await navigator.share({ title: "Folio", text: "Folio, a free browser for Windows and Linux", url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+      try { await navigator.clipboard.writeText(url); btn.textContent = "Link copied. Open it on your computer"; } catch (e) { btn.textContent = url; }
+    });
+  }
 })();
 
 // ---- entrances: every heading rises letter by letter (like the hero), then its text, then the rest.
@@ -544,3 +552,45 @@ document.getElementById("copySham")?.addEventListener("click", async (e) => {
   try { await navigator.clipboard.writeText(a); } catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById("shamAddr")); getSelection().removeAllRanges(); getSelection().addRange(r); }
   b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy address"), 1600);
 });
+
+// ---- phones, designed for phones (2026-12-12) ----
+(function () {
+  const phoneQ = matchMedia("(max-width: 860px)");
+  // header menu: the sections open as a sheet under the bar
+  const nav = $("body > .nav"), menu = $("#navMenu");
+  if (nav && menu) {
+    const set = (on) => { nav.classList.toggle("open", on); menu.setAttribute("aria-expanded", String(on)); };
+    menu.addEventListener("click", (e) => { e.stopPropagation(); set(!nav.classList.contains("open")); });
+    for (const a of $$("#navTabs a")) a.addEventListener("click", () => set(false));
+    document.addEventListener("click", (e) => { if (!nav.contains(e.target)) set(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    phoneQ.addEventListener("change", () => set(false));
+  }
+  // films: one swipeable row with dots
+  const filmsSec = $("#films"), cards = $$(".film");
+  let track = null, dots = null;
+  const wrap = () => {
+    if (track || !filmsSec || !cards.length) return;
+    track = document.createElement("div"); track.className = "film-track";
+    cards[0].before(track); for (const c of cards) track.append(c);
+    dots = document.createElement("div"); dots.className = "film-dots";
+    cards.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", c.querySelector("h3")?.textContent || "Film " + (i + 1));
+      b.addEventListener("click", () => track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: "smooth" })); dots.append(b); });
+    track.after(dots);
+    const mark = () => { const mid = track.scrollLeft + track.clientWidth / 2; let k = 0, best = 1e9;
+      cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < best) { best = d; k = i; } });
+      [...dots.children].forEach((b, i) => b.setAttribute("aria-current", String(i === k))); };
+    track.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true }); mark();
+  };
+  const unwrap = () => { if (!track) return; for (const c of cards) track.before(c); track.remove(); dots.remove(); track = dots = null; };
+  const apply = () => (phoneQ.matches ? wrap() : unwrap());
+  apply(); phoneQ.addEventListener("change", apply);
+  // privacy log: groups open on tap (the first one open)
+  $$(".pv-group").forEach((g, i) => { if (i === 0) g.classList.add("open"); $(".pv-head", g)?.addEventListener("click", () => g.classList.toggle("open")); });
+  // shortcuts: on phones each row shows its keys (there is no keyboard to try them on)
+  for (const b of $$("#kbList button")) {
+    const m = document.createElement("span"); m.className = "kb-mini"; m.setAttribute("aria-hidden", "true");
+    for (const k of b.dataset.keys.split(" ")) { const kb = document.createElement("kbd"); const t = k.replace(/^\+/, ""); kb.textContent = t[0].toUpperCase() + t.slice(1); m.append(kb); }
+    b.append(m);
+  }
+})();

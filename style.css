@@ -861,14 +861,6 @@ html { scroll-padding-top: 88px; }
 
 /* ---------- phones, part 2 (2026-12-12, Sammy: "the header only shows the F, no olio, no buttons to move through the page") ---------- */
 @media (max-width: 860px) {
-  /* header: row 1 = the full wordmark (F + olio) and Download; row 2 = every section, swipeable, the current one lit */
-  html body > .nav { height: auto; flex-wrap: wrap; row-gap: 6px; padding: 8px 8px 6px 14px; }
-  html body > .nav .wordmark span { display: inline; }
-  html body > .nav nav.tabs { display: flex; order: 3; flex: 1 0 100%; margin: 0 -2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-  html body > .nav nav.tabs::-webkit-scrollbar { display: none; }
-  html body > .nav nav.tabs a, html body > .nav nav.tabs a[href="#faq"] { display: flex; flex: none; height: 34px; padding: 0 12px; font-size: .92rem; }
-  html { scroll-padding-top: 128px; }
-  .page { padding-top: 124px; }   /* the header is fixed and now two rows tall */
   /* the headline first, then the browser (the picture used to come before the title) */
   .hero { order: -2; }
   /* the wallpaper picker shows what it does right there (the stage with the browser sits at the top of the page) */
@@ -885,5 +877,69 @@ html { scroll-padding-top: 88px; }
 @media (max-width: 860px) { .hero { padding: 8px 0 32px; } }
 @media (max-width: 860px) {
   /* Make it yours: the screenshot stays in view under the header while the layout / side / tabs controls scroll past it */
-  .features .mock { position: sticky; top: 120px; z-index: 3; margin: 8px 0 16px; padding-bottom: 10px; background: var(--paper); }
+  .features .mock { position: sticky; top: 76px; z-index: 3; margin: 8px 0 16px; padding-bottom: 10px; background: var(--paper); }
 }
+
+/* ---------- phones, designed for phones (2026-12-12, Sammy: "don't squeeze the laptop page onto a phone") ---------- */
+.nav-ico, .dl-phone, .kb-mini { display: none; }
+@media (max-width: 860px) {
+  /* header: one row. Folio wordmark, a download icon, a menu that opens the sections as a sheet */
+  html body > .nav { height: 56px; padding: 0 6px 0 14px; gap: 6px; }
+  html body > .nav .wordmark { margin-right: auto; }
+  html body > .nav .wordmark span { display: inline; }
+  html body > .nav .btn-nav { display: none; }
+  .nav-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 0; padding: 0; color: #fff; cursor: pointer;
+    background: rgba(255, 255, 255, .07); -webkit-tap-highlight-color: transparent; }
+  .nav-ico svg { width: 22px; height: 22px; }
+  .nav-dl { background: color-mix(in srgb, var(--accent) 62%, #0d0c12); }
+  html body > .nav nav.tabs { display: none; }
+  html body > .nav.open nav.tabs { display: flex; flex-direction: column; position: absolute; top: calc(100% + 8px); left: 0; right: 0; margin: 0; gap: 2px;
+    padding: 8px; border-radius: 16px; background: #15131b; isolation: isolate; z-index: 40; border: 1px solid rgba(255, 255, 255, .1);
+    box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .7); animation: sheet-in .22s var(--ease); }
+  html body > .nav.open nav.tabs a, html body > .nav.open nav.tabs a[href="#faq"] { display: flex; height: 48px; padding: 0 14px; font-size: 1.05rem; opacity: .9; border-radius: 10px; }
+  html body > .nav.open nav.tabs a[aria-current="true"] { background: rgba(255, 255, 255, .08); opacity: 1; }
+  .nav-glider { display: none; }
+  html { scroll-padding-top: 76px; }
+
+  /* films: one swipeable row of four cards (video, title, line), dots under it */
+  .film-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -20px; padding: 4px 20px 6px;
+    overscroll-behavior-x: contain; }
+  .film-track::-webkit-scrollbar { display: none; }
+  .film-track .film { flex: 0 0 86%; scroll-snap-align: center; margin: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px;
+    background: var(--paper-2); border-radius: 18px; padding: 10px 10px 18px; }
+  .film-track .film video { order: -1; border-radius: 12px; }
+  .film-track .film h3 { font-size: 1.45rem; line-height: 1.12; margin: 6px 6px 0; }
+  .film-track .film p { font-size: 1rem; margin: 0 6px; }
+  .film-dots { display: flex; justify-content: center; gap: 8px; margin: 14px 0 8px; }
+  .film-dots button { width: 8px; height: 8px; border-radius: 99px; border: 0; padding: 0; background: rgba(255, 255, 255, .25); transition: width .25s var(--ease), background-color .25s; }
+  .film-dots button[aria-current="true"] { width: 22px; background: var(--accent); }
+  .films-head { padding: 40px 0 18px; }
+
+  /* wallpaper picker: one row of round swatches under the live preview */
+  .picks { display: flex; flex-direction: row; gap: 14px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 2px 20px 8px; list-style: none; }
+  .picks::-webkit-scrollbar { display: none; }
+  .picks li { flex: none; }
+  .picks button, .own { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 68px; font-size: .78rem !important; line-height: 1.15; text-align: center; padding: 0; background: none; }
+  .picks img, .own-swatch { width: 56px !important; height: 56px !important; border-radius: 50% !important; outline: 2px solid transparent; outline-offset: 3px; transition: outline-color .2s; }
+  .picks button[aria-pressed="true"] img, .own.on .own-swatch { outline-color: var(--accent); opacity: 1 !important; }
+  .picks button[aria-pressed="true"], .own.on { background: none; }
+
+  /* download on a phone: say it plainly, send it to the computer */
+  .dl-phone-say { font-size: 1.1rem; line-height: 1.45; margin: 0 0 18px; }
+  .dl-phone .btn { align-self: stretch; width: 100%; justify-content: center; min-height: 54px; font-size: 1.1rem; padding: 0 18px; white-space: nowrap; }
+  .dl-phone .dl-other { margin-top: 14px; }
+  .download.on-phone .dl-row, .download.on-phone .dl-os { display: none; }
+  .download.on-phone .dl-phone { display: block; }
+
+  /* lighter: no QR (you can't scan your own screen), privacy groups open on tap, shortcuts as a compact list */
+  .support-qr { display: none; }
+  .pv-head { cursor: pointer; display: flex !important; justify-content: space-between; align-items: center; }
+  .pv-head::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .25s var(--ease); margin-right: 4px; }
+  .pv-group.open .pv-head::after { transform: rotate(-135deg); }
+  .pv-group:not(.open) p:not(.pv-head) { display: none; }
+  .keys .kb { display: none; }
+  .kb-list button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; }
+  .kb-mini { display: inline-flex; gap: 4px; flex: none; }
+  .kb-mini kbd { font: 600 .78rem var(--font-text); padding: 4px 7px; border-radius: 7px; background: rgba(255, 255, 255, .09); color: #fff; }
+}
+@keyframes sheet-in { from { opacity: 0; transform: translateY(-6px); } }
