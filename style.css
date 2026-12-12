@@ -983,3 +983,14 @@ html { scroll-padding-top: 88px; }
 .support-addr code { background: var(--paper-2); color: var(--ink); }
 .support-card { width: min(820px, 100%); min-height: 236px; box-sizing: border-box; }
 @media (max-width: 640px) { .support-card { min-height: 0; } }
+
+/* Maker link to Sammy's portfolio (2026-12-12) */
+.maker { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 8px 18px 8px 8px; border-radius: 999px; text-decoration: none; color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); transition: background-color .2s, transform .25s; }
+.maker:hover { background: color-mix(in srgb, var(--ink) 11%, transparent); transform: translateY(-2px); }
+.maker img { width: 40px; height: 40px; border-radius: 50%; }
+.maker span { display: grid; line-height: 1.25; text-align: left; }
+.maker b { font-size: .95rem; }
+.maker small { font-size: .82rem; color: var(--soft); }
+.foot-brand { display: flex; flex-direction: column; align-items: flex-start; }
+.foot-base a { color: inherit; }
