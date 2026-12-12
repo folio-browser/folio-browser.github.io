@@ -117,6 +117,18 @@ function pick(key) {
 }
 let userPicked = false;
 for (const b of $$("#picks button")) b.addEventListener("click", () => { userPicked = true; pick(b.dataset.key); stopCycle(); });
+// Phones: the stage is far up the page, so the picker carries its own copy of the shot (2026-12-12).
+const pickPrev = (() => {
+  const picks = $("#picks"); if (!picks) return null;
+  const im = document.createElement("img"); im.className = "pick-preview"; im.alt = ""; im.decoding = "async";
+  im.src = $('#shots img[data-key="lake"]').getAttribute("src"); picks.before(im); return im;
+})();
+function previewShot(key) {
+  if (!pickPrev) return;
+  const src = $(`#shots img[data-key="${key}"]`)?.getAttribute("src"); if (!src || pickPrev.getAttribute("src") === src) return;
+  pickPrev.classList.add("swap"); setTimeout(() => { pickPrev.src = src; pickPrev.classList.remove("swap"); }, 180);
+}
+for (const b of $$("#picks button")) b.addEventListener("click", () => previewShot(b.dataset.key));
 
 // Your own picture: read in this page only (never uploaded), then shown in the HTML Folio. It belongs to the wallpaper
 // section: the films and Make it yours were shot on the lake, so there the stage wears the lake and your picture comes
@@ -510,6 +522,7 @@ const CMP = {
     if (!a) return;
     glider.style.width = a.offsetWidth + "px";
     glider.style.transform = `translateX(${a.offsetLeft}px)`;
+    if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
   };
   let cur = null;
   const seen = new Map();

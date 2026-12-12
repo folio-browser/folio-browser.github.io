@@ -858,3 +858,32 @@ html { scroll-padding-top: 88px; }
   .kc { min-width: 60px; height: 60px; padding: 0 10px; font-size: 1.05rem; border-radius: 12px; }
   .kc-plus { font-size: 1.2rem; }
 }
+
+/* ---------- phones, part 2 (2026-12-12, Sammy: "the header only shows the F, no olio, no buttons to move through the page") ---------- */
+@media (max-width: 860px) {
+  /* header: row 1 = the full wordmark (F + olio) and Download; row 2 = every section, swipeable, the current one lit */
+  html body > .nav { height: auto; flex-wrap: wrap; row-gap: 6px; padding: 8px 8px 6px 14px; }
+  html body > .nav .wordmark span { display: inline; }
+  html body > .nav nav.tabs { display: flex; order: 3; flex: 1 0 100%; margin: 0 -2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  html body > .nav nav.tabs::-webkit-scrollbar { display: none; }
+  html body > .nav nav.tabs a, html body > .nav nav.tabs a[href="#faq"] { display: flex; flex: none; height: 34px; padding: 0 12px; font-size: .92rem; }
+  html { scroll-padding-top: 128px; }
+  .page { padding-top: 124px; }   /* the header is fixed and now two rows tall */
+  /* the headline first, then the browser (the picture used to come before the title) */
+  .hero { order: -2; }
+  /* the wallpaper picker shows what it does right there (the stage with the browser sits at the top of the page) */
+  .pick-preview { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; margin: 4px 0 18px;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7); transition: opacity .35s var(--ease); }
+  .pick-preview.swap { opacity: 0; }
+  /* privacy log: one entry per line (address, then what it is for); addresses break at dots, not mid-word */
+  .pv-log { padding: 8px 18px 14px; }
+  .pv-group p { grid-template-columns: 1fr; gap: 2px; }
+  .pv-head span:last-child { display: none; }
+  .pv-never s, .pv-group p > span:first-child { overflow-wrap: normal; word-break: normal; }
+}
+@media (min-width: 861px) { .pick-preview { display: none; } }
+@media (max-width: 860px) { .hero { padding: 8px 0 32px; } }
+@media (max-width: 860px) {
+  /* Make it yours: the screenshot stays in view under the header while the layout / side / tabs controls scroll past it */
+  .features .mock { position: sticky; top: 120px; z-index: 3; margin: 8px 0 16px; padding-bottom: 10px; background: var(--paper); }
+}
