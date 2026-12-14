@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <updates>
-  <update type="minor" displayVersion="161.0" appVersion="161.0" platformVersion="161.0" buildID="20261214083738" detailsURL="https://github.com/folio-browser/desktop/releases/tag/v161.0">
-    <patch type="complete" URL="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-161.0-windows-x86_64.complete.mar" hashFunction="sha512" hashValue="a3cebaf499a8b3ea1202e59d9fdbe61c1da8b799184503c447b25b77ef211e4776fdcf1e51387fbb2032ef13795b43f48ffcb3a31b19313a9fb63077f021496d" size="111998890"/>
+  <update type="minor" displayVersion="161.0" appVersion="161.0" platformVersion="161.0" buildID="20261214180110" detailsURL="https://github.com/folio-browser/desktop/releases/tag/v161.0">
+    <patch type="complete" URL="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-161.0-windows-x86_64.complete.mar" hashFunction="sha512" hashValue="96606dd0ae0f3ddd2d7a2a602f0b44aefb545d8d3bfe7494f859ed19740583de31602142985b5b95d7562ea75a1721551db2a74cb0ae2c8553e88714104cb758" size="111973806"/>
   </update>
 </updates>
