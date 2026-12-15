@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio changelog: every change, big and small</title>
+<meta name="description" content="Everything that changed in Folio, release by release: added, fixed, changed and removed.">
+<link rel="canonical" href="https://folio-browser.github.io/changelog">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Folio changelog">
+<meta property="og:description" content="Every change in Folio, big and small.">
+<meta property="og:url" content="https://folio-browser.github.io/changelog">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16171f">
+<meta name="color-scheme" content="dark light">
+<meta name="darkreader-lock">
+<link rel="icon" href="assets/folio-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  /* Folio's own dark palette for the lake wallpaper (the colors the home page opens with). */
+  :root {
+    --paper: #16171f; --paper-2: #1e1f28; --paper-3: #272833; --ink: #f2f0f6; --soft: #b9b5c2; --faint: #8b8796;
+    --accent: #8fb4e8; --accent-ink: #121115; --line: rgba(242, 240, 246, .10); --glow: rgba(143, 180, 232, .22);
+    --r: 22px; --ease: cubic-bezier(.2, .7, .2, 1); --spring: cubic-bezier(.34, 1.4, .64, 1);
+    --step-small: clamp(.95rem, .9rem + .15vw, 1.02rem);
+    --step-body: clamp(1.125rem, 1.05rem + .3vw, 1.3rem);
+    --step-lead: clamp(1.25rem, 1.1rem + .7vw, 1.6rem);
+    --step-head: clamp(2.4rem, 1.4rem + 3.2vw, 4.2rem);
+    --step-hero: clamp(2.9rem, 1.5rem + 5vw, 6rem);
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --paper: #f6f5f9; --paper-2: #ecebf2; --paper-3: #e2e1ea; --ink: #1b1a22; --soft: #55525e; --faint: #6d6a77;
+      --accent: #2f5fb0; --accent-ink: #ffffff; --line: rgba(27, 26, 34, .12); --glow: rgba(47, 95, 176, .16); }
+  }
+  
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--step-body)/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif; overflow-x: hidden; }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .mark { display: inline-flex; align-items: baseline; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.6rem; }
+  .mark img { height: 1.05em; margin-right: -0.17em; transform: translateY(.12em); }
+  .navlinks { display: flex; gap: 18px; font-size: var(--step-small); }
+  .navlinks a { color: var(--soft); text-decoration: none; } .navlinks a:hover { color: var(--ink); }
+  header.hero { padding: 64px 0 40px; }
+  h1 { font-size: var(--step-hero); line-height: 1; margin: 0 0 18px; letter-spacing: -.02em; }
+  .lead { font-size: var(--step-lead); color: var(--soft); max-width: 36ch; margin: 0 0 28px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; font-weight: 650; text-decoration: none;
+    font-size: var(--step-small); transition: transform .2s var(--spring), background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.reddit { background: #ff4500; color: #fff; }
+  .btn.ghost { background: var(--paper-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  select.jump { font: inherit; font-size: var(--step-small); background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 12px 18px; }
+  .release { display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding: 40px 0; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+  .release.yours { position: relative; }
+  .rel-head { position: sticky; top: 20px; align-self: start; }
+  .rel-ver { font-weight: 750; font-size: 1.35rem; line-height: 1.2; }
+  .rel-date { color: var(--faint); font-size: var(--step-small); margin-top: 6px; }
+  .badge { display: inline-block; margin-top: 10px; padding: 4px 11px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+  .badge.coming { background: var(--paper-3); color: var(--soft); }
+  .badge.yours { background: #3ccf74; color: #0d1f14; }
+  ul.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ul.items li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: baseline; }
+  .t { font-size: .78rem; font-weight: 750; text-transform: none; padding: 3px 0; border-radius: 7px; text-align: center; }
+  .t.added { background: rgba(60,207,116,.14); color: #5fdc8f; } .t.fixed { background: var(--glow); color: var(--accent); }
+  .t.changed { background: rgba(240,180,80,.15); color: #f0b450; } .t.removed { background: rgba(240,96,96,.14); color: #f07a7a; }
+  @media (prefers-color-scheme: light) { .t.added { color: #1d8a4a; } .t.changed { color: #a26a0c; } .t.removed { color: #b8322f; } }
+  footer { padding: 48px 0 64px; color: var(--faint); font-size: var(--step-small); border-top: 1px solid var(--line); }
+  @media (max-width: 760px) {
+    .release { grid-template-columns: 1fr; gap: 14px; padding: 30px 0; } .rel-head { position: static; }
+    ul.items li { grid-template-columns: 1fr; gap: 4px; } .t { justify-self: start; padding: 3px 10px; }
+    .navlinks { display: none; } header.hero { padding: 36px 0 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a class="mark" href="./"><img src="assets/folio-mark.svg" alt="F">olio</a>
+    <div class="navlinks"><a href="./">Home</a><a href="./#download">Download</a><a href="https://www.reddit.com/r/FolioBrowser/">Community</a><a href="https://github.com/folio-browser/desktop/issues">Report a bug</a></div></nav>
+  <header class="hero">
+    <h1>Changelog</h1>
+    <p class="lead">Everything that changed in Folio, big and small, release by release.</p>
+    <div class="ctas">
+      <a class="btn reddit" href="https://www.reddit.com/r/FolioBrowser/">Join r/FolioBrowser</a>
+      <a class="btn ghost" href="https://github.com/folio-browser/desktop/issues">Report a bug</a>
+      <select class="jump" id="jump" aria-label="Go to a version"></select>
+    </div>
+  </header>
+  <main id="list"></main>
+  <footer>Folio is free and built on Firefox. Something missing from this list, or broken? Tell us on <a href="https://www.reddit.com/r/FolioBrowser/">r/FolioBrowser</a>.</footer>
+</div>
+<script>
+const DATA = {
+ "releases": [
+  {
+   "version": "Beta 3",
+   "date": "coming",
+   "status": "coming",
+   "platforms": "Windows, Linux",
+   "items": [
+    {
+     "type": "added",
+     "text": "Command bar (Ctrl+K): run Folio actions, jump to any tab in any space, switch spaces, move a tab to another space, or search, all from one box."
+    },
+    {
+     "type": "added",
+     "text": "The welcome tour now asks whether you want see-through, and offers the Island layout."
+    },
+    {
+     "type": "changed",
+     "text": "Colors now follow a new wallpaper within a second."
+    },
+    {
+     "type": "fixed",
+     "text": "See-through now clears every box painted in a site's own background color and frosts sticky headers, so sites like Google no longer show dark patches."
+    },
+    {
+     "type": "changed",
+     "text": "Updates are about 10 MB instead of 100 MB."
+    },
+    {
+     "type": "added",
+     "text": "A \"Folio has been updated\" moment after an update that opens this changelog."
+    }
+   ]
+  },
+  {
+   "version": "Beta 2 · Dec 15 update",
+   "date": "2026-12-15",
+   "status": "released",
+   "platforms": "Windows, Linux",
+   "items": [
+    {
+     "type": "fixed",
+     "text": "Your tab folders no longer disappear when you open a second window or a private window."
+    },
+    {
+     "type": "added",
+     "text": "The menu has an Updates section: check for updates, restart to update, and a \"What's new\" page."
+    },
+    {
+     "type": "changed",
+     "text": "Folio's own Settings now live in the menu, and Firefox's settings entry is gone from it."
+    },
+    {
+     "type": "changed",
+     "text": "The update dot uses your theme's color instead of Firefox blue."
+    },
+    {
+     "type": "fixed",
+     "text": "The address bar's suggestions line up under the bar again in the top bar and Island layouts."
+    },
+    {
+     "type": "fixed",
+     "text": "Island shows one set of window buttons instead of two."
+    },
+    {
+     "type": "fixed",
+     "text": "Lots of spaces no longer run under the menu button: the row scrolls and the + button always works."
+    },
+    {
+     "type": "fixed",
+     "text": "Renaming a space now fits any sidebar width, on either side or in the icon rail."
+    },
+    {
+     "type": "fixed",
+     "text": "Deleting a space no longer leaves hidden tabs behind."
+    },
+    {
+     "type": "fixed",
+     "text": "The sidebar scrolls to the tab you select, even with many tabs open."
+    },
+    {
+     "type": "fixed",
+     "text": "Three Settings links opened the wrong Firefox page."
+    },
+    {
+     "type": "fixed",
+     "text": "Menu > Bookmarks opens your bookmarks library instead of an error page."
+    },
+    {
+     "type": "fixed",
+     "text": "The top bar's menu button opens Folio's menu from the keyboard too."
+    },
+    {
+     "type": "fixed",
+     "text": "In the shortcut editor, Escape cancels a \"key already used\" prompt, and your shortcuts keep working meanwhile."
+    },
+    {
+     "type": "fixed",
+     "text": "Searching Settings for vertical, horizontal, compact or island now finds the layout picker."
+    },
+    {
+     "type": "added",
+     "text": "Move a tab to another space from its right-click menu, or by dragging it onto a space."
+    },
+    {
+     "type": "fixed",
+     "text": "Folio no longer quits at startup when \"Let Claude control Folio\" is on and another app already uses its port."
+    },
+    {
+     "type": "fixed",
+     "text": "The sidebar width slider in Settings now covers the same range as dragging the edge."
+    },
+    {
+     "type": "removed",
+     "text": "The \"Open Firefox View\" address bar action, since Firefox View is off in Folio."
+    },
+    {
+     "type": "fixed",
+     "text": "The Account card no longer shows a Mozilla logo."
+    }
+   ]
+  },
+  {
+   "version": "Beta 2 · Dec 14 evening update",
+   "date": "2026-12-14",
+   "status": "released",
+   "platforms": "Windows, Linux",
+   "items": [
+    {
+     "type": "fixed",
+     "text": "In the Horizontal and top-bar layouts, the address bar is centered, including on Windows next to the window buttons."
+    },
+    {
+     "type": "fixed",
+     "text": "After your first download there is no longer a second, duplicate downloads icon."
+    },
+    {
+     "type": "removed",
+     "text": "Windows: the \"Change browser icon\" setting that offered Firefox logos."
+    },
+    {
+     "type": "changed",
+     "text": "Island animates more smoothly and responds faster: it slides in and out without lag, and the hover area is larger."
+    },
+    {
+     "type": "fixed",
+     "text": "Renaming a space in a right-side sidebar no longer grows the field out over the menu button."
+    },
+    {
+     "type": "changed",
+     "text": "Windows: see-through now looks exactly like Linux instead of adding a lighter floor."
+    }
+   ]
+  },
+  {
+   "version": "Beta 2 · Dec 14 morning update",
+   "date": "2026-12-14",
+   "status": "released",
+   "platforms": "Windows, Linux",
+   "items": [
+    {
+     "type": "fixed",
+     "text": "Windows: dragging the window by the sidebar or top bar now works in all four layouts."
+    },
+    {
+     "type": "fixed",
+     "text": "Windows: the search engine you pick in the welcome tour is kept, and Brave Search is the default if you skip it."
+    },
+    {
+     "type": "fixed",
+     "text": "Installing extensions no longer hangs on the loading bar."
+    },
+    {
+     "type": "fixed",
+     "text": "In the vertical layout on Windows, GNOME and KDE, the toolbar no longer gets squeezed to nothing next to the window buttons."
+    },
+    {
+     "type": "fixed",
+     "text": "Island on Windows, GNOME and KDE now has its own window buttons and a place to drag the window."
+    },
+    {
+     "type": "changed",
+     "text": "Windows: see-through is off by default, since it needs Windows 11 with transparency effects."
+    },
+    {
+     "type": "fixed",
+     "text": "Windows: updates are now found and offered; earlier Windows installs never saw them."
+    }
+   ]
+  },
+  {
+   "version": "Beta 2 · Dec 13 update",
+   "date": "2026-12-13",
+   "status": "released",
+   "platforms": "Windows, Linux",
+   "items": [
+    {
+     "type": "fixed",
+     "text": "Windows: sites now see Folio as a Firefox browser, so addons.mozilla.org offers the install button and YouTube shows fully dark instead of half-themed."
+    },
+    {
+     "type": "added",
+     "text": "The extension store's buttons now say \"Add to Folio\" instead of \"Add to Firefox\"."
+    },
+    {
+     "type": "fixed",
+     "text": "The search engine you choose in the welcome tour is no longer lost."
+    },
+    {
+     "type": "fixed",
+     "text": "Windows: the window can be dragged from the top bar in the sidebar layouts."
+    },
+    {
+     "type": "fixed",
+     "text": "Startpage no longer shows a light box in a dark theme."
+    }
+   ]
+  },
+  {
+   "version": "Beta 2 · Dec 12 respin",
+   "date": "2026-12-12",
+   "status": "released",
+   "platforms": "Windows, Linux",
+   "items": [
+    {
+     "type": "fixed",
+     "text": "Playing 4K video no longer stutters because of the memory limit: the limit is lifted while a tab plays media and restored afterwards."
+    },
+    {
+     "type": "fixed",
+     "text": "A note saying see-through needs Windows 11 showed to everyone, including Linux and Windows 11; now it only shows where it applies."
+    },
+    {
+     "type": "changed",
+     "text": "Arc import fetches site icons faster."
+    }
+   ]
+  },
+  {
+   "version": "Beta 2 · Dec 11 update",
+   "date": "2026-12-11",
+   "status": "released",
+   "platforms": "Windows, Linux",
+   "items": [
+    {
+     "type": "added",
+     "text": "Rename tab: right-click a tab and choose Rename tab. The name stays across page loads and restarts, and tabs you renamed in Arc keep their names when imported."
+    },
+    {
+     "type": "fixed",
+     "text": "Windows 10 see-through: Folio showed a plain white window. It now shows your desktop wallpaper behind the sidebar and new tab, and stays solid if Windows transparency effects are off."
+    },
+    {
+     "type": "fixed",
+     "text": "Arc import: Favorites and tabs get their site icons right away instead of showing letters until opened."
+    },
+    {
+     "type": "fixed",
+     "text": "Arc import: split views no longer turn into empty folders, and stray empty folders are gone."
+    },
+    {
+     "type": "changed",
+     "text": "New installs start with an always-dark look, pages edge to edge, and Tab Islands on."
+    },
+    {
+     "type": "fixed",
+     "text": "Windows: double-clicking empty space in the sidebar opens a new tab instead of maximizing the window."
+    },
+    {
+     "type": "fixed",
+     "text": "Windows: right-clicking a space or tab opens Folio's own menu to rename, change icon or delete."
+    },
+    {
+     "type": "fixed",
+     "text": "Dragging the sidebar edge to resize it no longer moves the whole window on Linux."
+    },
+    {
+     "type": "fixed",
+     "text": "WhatsApp with see-through: the Channels list no longer draws over the chat list."
+    }
+   ]
+  },
+  {
+   "version": "Beta 2",
+   "date": "2026-12-06",
+   "status": "released",
+   "platforms": "Windows, Linux",
+   "items": [
+    {
+     "type": "added",
+     "text": "Cookie popups are hidden on most sites while your cookies are kept, so you stay signed in. Switch: Settings > Privacy > Hide cookie popups."
+    },
+    {
+     "type": "added",
+     "text": "Adult-site blocker, on by default. Turning it off takes effect after 24 hours, and it covers restored tabs and redirects."
+    },
+    {
+     "type": "added",
+     "text": "A new block page with the Folio mark in your theme's accent color."
+    },
+    {
+     "type": "fixed",
+     "text": "Import from Arc now works with older Arc versions and unusual sidebar files, where spaces could go missing."
+    },
+    {
+     "type": "fixed",
+     "text": "Brave Search result links no longer hang."
+    },
+    {
+     "type": "fixed",
+     "text": "Tabs restored from a previous session are checked by the blocker too."
+    },
+    {
+     "type": "added",
+     "text": "Folio's own downloads popup opens from the toolbar button when the sidebar is hidden or compact, instead of an invisible panel."
+    },
+    {
+     "type": "fixed",
+     "text": "The \"Downloaded\" notice no longer covers the download buttons for five seconds."
+    },
+    {
+     "type": "removed",
+     "text": "Proton VPN is no longer bundled, so it no longer opens its welcome page every time Folio starts."
+    },
+    {
+     "type": "changed",
+     "text": "Folio blocks ads and trackers with lists that are bundled in the browser."
+    }
+   ]
+  },
+  {
+   "version": "Beta 1 · Dec 1 update",
+   "date": "2026-12-01",
+   "status": "released",
+   "platforms": "Windows, Linux",
+   "items": [
+    {
+     "type": "added",
+     "text": "Island layout: the sidebar stays, and the address bar becomes a small floating glass pill over the page that grows on hover, focus or after you switch tabs, and hides when idle."
+    },
+    {
+     "type": "added",
+     "text": "Spaces can be edited from Settings, with an Edit button per space, and the space name at the top opens the space menu."
+    },
+    {
+     "type": "changed",
+     "text": "The default space is a house icon with no fixed color, and new spaces copy your current wallpaper and see-through look and get a rotating icon."
+    },
+    {
+     "type": "changed",
+     "text": "Space and accent colors follow your wallpaper's palette; the color picker has an automatic option, and with no wallpaper the accent is a neutral silver."
+    },
+    {
+     "type": "added",
+     "text": "Site themes and the WhatsApp theme are now built into Folio instead of being add-ons, and restyle live when your wallpaper changes."
+    },
+    {
+     "type": "fixed",
+     "text": "See-through pages and extension pages with dark text on a clear background are readable again."
+    },
+    {
+     "type": "fixed",
+     "text": "The Island pill no longer shows a square box behind it or squeezes the address to nothing when idle."
+    },
+    {
+     "type": "changed",
+     "text": "Ctrl+T always opens a new tab."
+    },
+    {
+     "type": "fixed",
+     "text": "The menu button at the bottom of the sidebar shows in every layout, and the spaces are exactly centered in the bottom row."
+    },
+    {
+     "type": "fixed",
+     "text": "Peek is no longer cut off in the Island layout."
+    },
+    {
+     "type": "changed",
+     "text": "See-through is on by default."
+    },
+    {
+     "type": "fixed",
+     "text": "The remote-control stripes and robot icon no longer show in the address bar."
+    }
+   ]
+  },
+  {
+   "version": "Beta 1",
+   "date": "2026-11-28",
+   "status": "released",
+   "platforms": "Windows, Linux",
+   "items": [
+    {
+     "type": "added",
+     "text": "Three layouts: Vertical, Horizontal and Compact, with Compact's sidebar sliding in on edge hover (Peek)."
+    },
+    {
+     "type": "added",
+     "text": "Spaces with their own wallpaper, plus Essentials, tab folders, pinned tabs, space routing, and tab hibernation."
+    },
+    {
+     "type": "added",
+     "text": "Tab Islands: colored tab groups."
+    },
+    {
+     "type": "added",
+     "text": "Wallpaper colors: Folio takes its accent and site themes from your wallpaper."
+    },
+    {
+     "type": "added",
+     "text": "Built-in ad and tracker blocking."
+    },
+    {
+     "type": "added",
+     "text": "See-through windows with blur behind the sidebar and page, with sidebar and page opacity sliders."
+    },
+    {
+     "type": "added",
+     "text": "Split view: up to four pages side by side in grid, vertical or horizontal."
+    },
+    {
+     "type": "added",
+     "text": "Glance: Alt+click a link for a preview card that expands to a full tab."
+    },
+    {
+     "type": "added",
+     "text": "Search shortcuts (bangs) and Brave Search as the default among 13 engines."
+    },
+    {
+     "type": "added",
+     "text": "Memory and CPU limits in Settings > Performance."
+    },
+    {
+     "type": "added",
+     "text": "A keyboard shortcut editor where every shortcut can be changed."
+    },
+    {
+     "type": "added",
+     "text": "A welcome tour, Import from Arc, built-in sounds, and the option to let Claude control Folio."
+    },
+    {
+     "type": "added",
+     "text": "Automatic updates, with Windows and Linux builds."
+    }
+   ]
+  }
+ ]
+};
+const L = { added: "Added", fixed: "Fixed", changed: "Changed", removed: "Removed" };
+const fmt = d => d === "coming" ? "Coming next" : new Date(d + "T12:00:00").toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric" });
+// Folio opens this page as /changelog#<build id> after it updates: mark the release that build belongs to.
+const h = location.hash.slice(1), bday = /^\d{8}/.test(h) ? h.slice(0, 4) + "-" + h.slice(4, 6) + "-" + h.slice(6, 8) : "";
+const mine = bday ? DATA.releases.findIndex(r => r.date !== "coming" && r.date <= bday) : -1;
+const list = document.getElementById("list"), jump = document.getElementById("jump");
+jump.append(new Option("Go to a version…", ""));
+DATA.releases.forEach((r, i) => {
+  const id = "v" + i;
+  const s = document.createElement("section"); s.className = "release" + (i === mine ? " yours" : ""); s.id = id;
+  const head = document.createElement("div"); head.className = "rel-head";
+  head.innerHTML = '<div class="rel-ver"></div><div class="rel-date"></div>';
+  head.children[0].textContent = r.version; head.children[1].textContent = fmt(r.date) + (r.platforms ? " · " + r.platforms : "");
+  if (r.status === "coming") head.insertAdjacentHTML("beforeend", '<span class="badge coming">In the works</span>');
+  if (i === mine) head.insertAdjacentHTML("beforeend", '<span class="badge yours">You just got this</span>');
+  const ul = document.createElement("ul"); ul.className = "items";
+  for (const it of r.items) { const li = document.createElement("li"); li.innerHTML = '<span class="t"></span><span></span>';
+    li.children[0].className = "t " + it.type; li.children[0].textContent = L[it.type] || it.type; li.children[1].textContent = it.text; ul.append(li); }
+  s.append(head, ul); list.append(s);
+  jump.append(new Option(r.version, id));
+});
+jump.onchange = () => { if (jump.value) document.getElementById(jump.value).scrollIntoView({ behavior: "smooth" }); };
+if (mine >= 0) requestAnimationFrame(() => document.getElementById("v" + mine).scrollIntoView());
+</script>
+</body>
+</html>
