@@ -30,7 +30,7 @@
 <!-- The nav floats over the whole page, centred, all the way down (2026-11-27, Sammy: "make it stay on longer, center it,
      a bit wider"). It lives outside the column: the column's containment would pin a fixed element to it. -->
 <header class="nav">
-  <a class="wordmark" href="#top" aria-label="Folio"><img src="assets/folio-mark.svg" alt=""><span aria-hidden="true">olio</span></a>
+  <a class="wordmark" href="#top" aria-label="Folio"><img src="assets/folio-mark.svg" alt="Folio logo"><span aria-hidden="true">olio</span></a>
   <nav class="tabs" id="navTabs" aria-label="Sections"><span class="nav-glider" aria-hidden="true"></span><a href="#films">Features</a><a href="#compare">Compare</a><a href="#bench">Benchmarks</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a><a href="#support">Support</a></nav>
   <a class="btn btn-nav" id="navBtn" href="#download">Download</a>
   <a class="nav-ico nav-dl" href="#download" aria-label="Download Folio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -57,7 +57,7 @@
          (real/window-matte.png, see CLAUDE.md), laid over the visitor's picture; the F and clock are drawn live, tinted by it -->
     <div class="own-win" id="ownWin" aria-hidden="true">
       <div class="ow-tint"></div>
-      <img class="ow-matte" src="img/window-matte.webp" srcset="img/window-matte-720.webp 720w, img/window-matte.webp 1440w" sizes="(max-width: 860px) 100vw, 50vw" alt="" loading="lazy">
+      <img class="ow-matte" src="img/window-matte.webp" srcset="img/window-matte-720.webp 720w, img/window-matte.webp 1440w" sizes="(max-width: 860px) 100vw, 50vw" alt="Folio browser window with your wallpaper behind it" loading="lazy">
       <div class="np" id="np">
         <div class="np-mark"><div class="np-wall"></div></div>
         <div class="np-time" id="npTime">--:--</div>
@@ -93,13 +93,13 @@
     <section class="manifesto" id="manifesto" data-stage="shot">
       <h2>Every browser has one great idea.</h2>
       <div class="orbit" id="orbit" aria-label="Zen's Glance, Vivaldi's control, Brave's ad blocking, Opera GX's RAM limiter and Firefox's privacy, all in Folio">
-        <figure class="ob" style="--a: -90deg"><img src="img/logos/zen-128.png" alt=""><figcaption>Glance</figcaption></figure>
-        <figure class="ob" style="--a: -18deg"><img src="img/logos/vivaldi-128.png" alt=""><figcaption>Control</figcaption></figure>
-        <figure class="ob" style="--a: 54deg"><img src="img/logos/brave.png" alt=""><figcaption>No ads</figcaption></figure>
-        <figure class="ob" style="--a: 126deg"><img src="img/logos/operagx.png" alt=""><figcaption>RAM limiter</figcaption></figure>
-        <figure class="ob" style="--a: 198deg"><img src="img/logos/firefox-128.png" alt=""><figcaption>Privacy</figcaption></figure>
+        <figure class="ob" style="--a: -90deg"><img src="img/logos/zen-128.png" alt="Zen browser logo"><figcaption>Glance</figcaption></figure>
+        <figure class="ob" style="--a: -18deg"><img src="img/logos/vivaldi-128.png" alt="Vivaldi logo"><figcaption>Control</figcaption></figure>
+        <figure class="ob" style="--a: 54deg"><img src="img/logos/brave.png" alt="Brave logo"><figcaption>No ads</figcaption></figure>
+        <figure class="ob" style="--a: 126deg"><img src="img/logos/operagx.png" alt="Opera GX logo"><figcaption>RAM limiter</figcaption></figure>
+        <figure class="ob" style="--a: 198deg"><img src="img/logos/firefox-128.png" alt="Firefox logo"><figcaption>Privacy</figcaption></figure>
         <span class="ob-ring" aria-hidden="true"></span>
-        <img class="ob-folio" src="img/logos/folio.png" alt="">
+        <img class="ob-folio" src="img/logos/folio.png" alt="Folio logo">
         <p class="mf-end">Folio has all of them.</p>
       </div>
     </section>
@@ -135,11 +135,11 @@
       <h2>Your wallpaper, your browser.</h2>
       <p class="say">Pick one. Folio recolors itself.</p>
       <ul class="picks" id="picks">
-        <li><button data-key="lake" aria-pressed="true"><img src="img/thumb-lake.webp" alt="">Blue lake</button></li>
-        <li><button data-key="sunset" aria-pressed="false"><img src="img/thumb-sunset.webp" alt="">Pink sunset</button></li>
-        <li><button data-key="stars" aria-pressed="false"><img src="img/thumb-stars.webp" alt="">Purple night</button></li>
-        <li><button data-key="dnieper" aria-pressed="false"><img src="img/thumb-dnieper.webp" alt="">Green moonlight</button></li>
-        <li><button data-key="sand" aria-pressed="false"><img src="img/thumb-sand.webp" alt="">Desert sand</button></li>
+        <li><button data-key="lake" aria-pressed="true"><img src="img/thumb-lake.webp" alt="Blue lake wallpaper">Blue lake</button></li>
+        <li><button data-key="sunset" aria-pressed="false"><img src="img/thumb-sunset.webp" alt="Pink sunset wallpaper">Pink sunset</button></li>
+        <li><button data-key="stars" aria-pressed="false"><img src="img/thumb-stars.webp" alt="Purple night wallpaper">Purple night</button></li>
+        <li><button data-key="dnieper" aria-pressed="false"><img src="img/thumb-dnieper.webp" alt="Green moonlight wallpaper">Green moonlight</button></li>
+        <li><button data-key="sand" aria-pressed="false"><img src="img/thumb-sand.webp" alt="Desert sand wallpaper">Desert sand</button></li>
         <li><label class="own"><input type="file" accept="image/*" id="ownFile"><span class="own-swatch" id="ownSwatch"></span>Your own picture</label></li>
       </ul>
       <p class="note">Your picture isn't uploaded: its colors are read in your browser with the same code Folio runs.</p>
@@ -420,10 +420,10 @@
 
   <footer class="foot">
     <div class="foot-brand">
-      <p class="foot-mark" aria-hidden="true"><img src="assets/folio-mark.svg" alt=""><span>olio</span></p>
+      <p class="foot-mark" aria-hidden="true"><img src="assets/folio-mark.svg" alt="Folio logo"><span>olio</span></p>
       <p class="foot-say">The best of every browser. Private by default, colored by your wallpaper.</p>
       <a class="btn btn-ghost" href="https://github.com/folio-browser/desktop">Source code on GitHub</a>
-      <a class="maker" href="https://sammynashed.github.io"><img src="assets/sammy.webp" alt="" width="40" height="40"><span><b>Made by Sammy</b><small>See my other work</small></span></a>
+      <a class="maker" href="https://sammynashed.github.io"><img src="assets/sammy.webp" alt="Sammy, the developer of Folio" width="40" height="40"><span><b>Made by Sammy</b><small>See my other work</small></span></a>
     </div>
     <div class="foot-cols">
       <p><span class="kind">Folio</span><a href="#films">Features</a><a href="#wallpapers">Wallpapers</a><a href="#compare">Compare</a><a href="arc.html">Coming from Arc</a></p>
