@@ -62,9 +62,8 @@
   .btn.primary { background: var(--acc); color: var(--acc-ink); }
   .btn.quiet { background: var(--soft-fill); }
   .btn.kofi { background: #d93a3a; color: #fff; }
-  .btn .bell { transform-origin: 50% 0; }
-  .btn:hover .bell { animation: ring .7s var(--ease); }
-  @keyframes ring { 20% { transform: rotate(16deg); } 45% { transform: rotate(-12deg); } 70% { transform: rotate(6deg); } }
+  .why { color: var(--soft); font-size: .95rem; margin: 18px 0 0; max-width: 52ch; }
+  .why a { color: var(--ink); }
 
   .support { display: flex; align-items: center; gap: 20px; padding: 22px 0 22px 26px; margin: 0 0 140px; border-left: 4px solid #d93a3a; }
   .support .heart { width: 30px; height: 30px; color: #ff6b6b; }
@@ -100,7 +99,7 @@
 
   .rise { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
   .rise.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .rise { opacity: 1 !important; transition: none; } .btn:hover .bell { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .rise { opacity: 1 !important; transition: none; } }
   @media (max-width: 900px) {
     .poster { min-height: 0; padding-bottom: 80px; }
     .poster { grid-template-columns: 1fr; }
@@ -116,7 +115,7 @@
 <div class="wrap">
   <nav><a class="mark" href="./"><img src="assets/folio-mark.svg" alt="">olio</a>
     <div class="navlinks">
-      <a href="https://www.reddit.com/r/FolioBrowser/"><i class="i" style="--u:url(img/icons/lucide-bell.svg)"></i><span>Update news</span></a>
+      <a href="https://www.reddit.com/r/FolioBrowser/"><i class="i" style="--u:url(img/icons/reddit.svg)"></i><span>Community</span></a>
       <a href="https://github.com/folio-browser/desktop/issues"><i class="i" style="--u:url(img/icons/lucide-bug.svg)"></i><span>Report a bug</span></a>
       <a href="https://ko-fi.com/sammynashed"><i class="i" style="--u:url(img/icons/lucide-heart.svg);color:#ff6b6b"></i><span>Support</span></a>
     </div></nav>
@@ -166,9 +165,10 @@ document.getElementById("poster").insertAdjacentHTML("beforeend", `
   <div class="kicker rise"><span>${i(latest.date === "coming" ? "lucide-clock" : "lucide-calendar")}${fmt(latest.date)}</span><span>${plat(latest.platforms)} ${esc(latest.platforms || "")}</span></div>
   <p class="sum rise">${esc(tRest.join(" · ") || (latest.status === "coming" ? "The next Folio" : "The newest Folio"))}: ${sumText}.</p>
   <div class="ctas rise">
-    <a class="btn primary" href="https://www.reddit.com/r/FolioBrowser/"><i class="i bell" style="--u:url(img/icons/lucide-bell.svg)"></i>${latest.status === "coming" ? "Get notified when it's out" : "Get update news"}</a>
+    <a class="btn primary" href="https://www.reddit.com/r/FolioBrowser/">${i("lucide-message-circle")}Join the community</a>
     <a class="btn quiet" href="#v0">${i("lucide-list")}Every change in it</a>
-  </div></div>
+  </div>
+  <p class="why rise">Sneak peeks, feature votes and bug help, straight from the dev. No Reddit? <a href="https://github.com/folio-browser/desktop">Follow releases on GitHub</a> ${i("lucide-arrow-up-right")}</p></div>
   <ul class="high rise">${high}</ul>`);
 
 // Every release
