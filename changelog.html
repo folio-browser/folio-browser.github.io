@@ -165,7 +165,11 @@ const plat = p => (p || "").split(/,\s*/).map(x => /win/i.test(x) ? '<img class=
 const count = r => { const c = {}; for (const it of r.items) c[it.type] = (c[it.type] || 0) + 1; return c; };
 // Folio opens this page as /changelog#<build id> after it updates: mark the release that build belongs to.
 const h = location.hash.slice(1), bday = /^\d{8}/.test(h) ? h.slice(0, 4) + "-" + h.slice(4, 6) + "-" + h.slice(6, 8) : "";
-const mine = bday ? DATA.releases.findIndex(r => r.date !== "coming" && r.date <= bday) : -1;
+// A build newer than the newest dated release belongs to the release still marked "coming" (2026-12-16: a Beta 3 build
+// was marked as the Dec 15 update).
+const lastDated = DATA.releases.find(r => r.date !== "coming");
+const mine = !bday ? -1 : (DATA.releases[0].date === "coming" && lastDated && bday > lastDated.date) ? 0
+  : DATA.releases.findIndex(r => r.date !== "coming" && r.date <= bday);
 
 // The poster: the newest release
 const latest = DATA.releases[0], tc = count(latest), tName = latest.num || latest.version, tRest = [latest.version];
