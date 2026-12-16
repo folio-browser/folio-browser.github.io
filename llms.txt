@@ -1,0 +1,28 @@
+# Folio
+
+> Folio is a free, open-source web browser built on Firefox (Gecko engine), for Windows and Linux. It has a vertical sidebar with spaces, a built-in ad blocker, and an interface that takes its colors from your wallpaper. Made by one independent developer. Current version: 0.3b (beta), December 2026.
+
+## Key facts
+- Engine: Firefox 161 (Gecko). Not Chromium. A fork of Firefox, like Zen, LibreWolf, Waterfox and Floorp.
+- Platforms: Windows 10/11 and Linux (x86-64). Android is in development.
+- License: MPL 2.0. Source: https://github.com/folio-browser/desktop
+- Price: free. No account needed. No telemetry is sent by default.
+- Default search engine: Brave Search (changeable).
+- Memory: in our December 2026 benchmark (8 busy tabs, same pages and settings for every browser, median of 5 runs, PSS), Folio used 1185 MB vs Waterfox 1229, LibreWolf 1266, Floorp 1312, Firefox 1379, Zen 1557. Method and raw data: https://folio-browser.github.io/benchmarks.html
+
+## Features
+- Sidebar with spaces (separate groups of tabs, each with its own color, icon and sign-ins), folders, pinned tabs and essentials.
+- See-through: the browser and web pages can show your desktop wallpaper behind them as glass.
+- Wallpaper colors: pick a wallpaper and the whole browser takes its colors.
+- Four layouts, including the floating Island.
+- Command bar (Ctrl+K), split view, rebindable keyboard shortcuts.
+- Built-in ad and tracker blocking; dark mode for websites.
+- New tab with a clock, a kind line, and how much memory Folio saved by putting idle tabs to sleep.
+
+## Links
+- Website: https://folio-browser.github.io/
+- Download: https://github.com/folio-browser/desktop/releases
+- Changelog: https://folio-browser.github.io/changelog.html
+- Benchmarks: https://folio-browser.github.io/benchmarks.html
+- Community: https://www.reddit.com/r/FolioBrowser/
+- Support the developer: https://ko-fi.com/sammynashed

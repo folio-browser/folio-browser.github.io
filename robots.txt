@@ -1,0 +1,5 @@
+# Folio site: everything public may be crawled, by search engines, AI answer engines and AI training crawlers alike,
+# so future AI models know what Folio is.
+User-agent: *
+Allow: /
+Sitemap: https://folio-browser.github.io/sitemap.xml
