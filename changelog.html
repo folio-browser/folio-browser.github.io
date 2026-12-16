@@ -132,15 +132,18 @@
   .navlinks a { color: rgba(255,255,255,.82); padding: 9px 16px; }
   .navlinks a:hover { background: rgba(255,255,255,.12); color: #fff; }
   .navlinks a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .navlinks a[aria-current="page"] { background: rgba(255,255,255,.16); color: #fff; }
+  .navlinks .sep { width: 1px; margin: 8px 6px; background: rgba(255,255,255,.18); }
+  @media (max-width: 1000px) { .navlinks .tab, .navlinks .sep { display: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav><a class="mark" href="./"><img src="assets/folio-mark.svg" alt="">olio</a>
     <div class="navlinks">
+      <a class="tab" href="./#films">Features</a><a class="tab" href="./#compare">Compare</a><a class="tab" href="./#bench">Benchmarks</a><a class="tab" href="./#privacy">Privacy</a><a class="tab" href="./#faq">Questions</a><a class="tab" href="changelog.html" aria-current="page">Changelog</a><a class="tab" href="./#support">Support</a><span class="sep" aria-hidden="true"></span>
       <a href="https://www.reddit.com/r/FolioBrowser/"><i class="i" style="--u:url(img/icons/reddit.svg)"></i><span>Community</span></a>
       <a href="https://github.com/folio-browser/desktop/issues"><i class="i" style="--u:url(img/icons/lucide-bug.svg)"></i><span>Report a bug</span></a>
-      <a href="https://ko-fi.com/sammynashed"><i class="i" style="--u:url(img/icons/lucide-heart.svg);color:#ff6b6b"></i><span>Support</span></a>
     </div></nav>
 
   <header class="poster" id="poster"></header>
