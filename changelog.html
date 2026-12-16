@@ -122,6 +122,13 @@
     .navlinks a span { display: none; }
     .support { flex-direction: column; align-items: flex-start; margin-bottom: 90px; }
   }
+  /* Links as the home page's glass tab strip (2026-12-16, Sammy: "make it like our Folio site, glass like"). */
+  .navlinks { display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .08);
+    backdrop-filter: blur(14px) saturate(1.2); }
+  .navlinks a { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px; border-radius: 8px; color: #fff; text-decoration: none;
+    font-weight: 500; opacity: .82; transition: opacity .2s, background-color .2s; }
+  .navlinks a:hover { opacity: 1; background: rgba(255, 255, 255, .1); }
+  .navlinks a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 </style>
 </head>
 <body>
