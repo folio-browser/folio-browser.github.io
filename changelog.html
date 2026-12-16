@@ -52,6 +52,11 @@
     font-size: var(--step-small); transition: transform .2s var(--spring), background .2s; }
   .btn:hover { transform: translateY(-2px); }
   .btn.reddit { background: #ff4500; color: #fff; }
+  .support { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin: 32px 0 8px;
+    padding: 22px 26px; border-radius: 22px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .support p { margin: 0; color: var(--soft); max-width: 58ch; font-size: var(--step-small); line-height: 1.55; }
+  .support p b { color: var(--ink); }
+  .btn.kofi { background: #ff5e5b; color: #fff; }
   .btn.ghost { background: var(--paper-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
   select.jump { font: inherit; font-size: var(--step-small); background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 12px 18px; }
   .release { display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding: 40px 0; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
@@ -89,6 +94,10 @@
       <a class="btn ghost" href="https://github.com/folio-browser/desktop/issues">Report a bug</a>
       <select class="jump" id="jump" aria-label="Go to a version"></select>
     </div>
+    <aside class="support" aria-label="Support Folio">
+      <p><b>Folio is made by one person.</b> No company, no ads, no tracking, no investors. Every feature, fix and update here was built in my free time, and the tools that make it possible cost real money. If Folio saved you some RAM or made your browser feel like home, you can help keep it going.</p>
+      <a class="btn kofi" href="https://ko-fi.com/sammynashed">Support on Ko-fi</a>
+    </aside>
   </header>
   <main id="list"></main>
   <footer>Folio is free and built on Firefox. Something missing from this list, or broken? Tell us on <a href="https://www.reddit.com/r/FolioBrowser/">r/FolioBrowser</a>.</footer>
