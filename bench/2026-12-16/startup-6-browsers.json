@@ -1,0 +1,278 @@
+{
+ "b3c": {
+  "cold": [
+   {
+    "request": 1122,
+    "loaded": 1287
+   },
+   {
+    "request": 1146,
+    "loaded": 1309
+   },
+   {
+    "request": 1132,
+    "loaded": 1285
+   },
+   {
+    "request": 1127,
+    "loaded": 1300
+   },
+   {
+    "request": 1160,
+    "loaded": 1306
+   }
+  ],
+  "warm": [
+   {
+    "request": 826,
+    "loaded": 980
+   },
+   {
+    "request": 823,
+    "loaded": 977
+   },
+   {
+    "request": 817,
+    "loaded": 973
+   },
+   {
+    "request": 811,
+    "loaded": 979
+   },
+   {
+    "request": 830,
+    "loaded": 981
+   }
+  ]
+ },
+ "firefox161": {
+  "cold": [
+   {
+    "request": 1247,
+    "loaded": 1359
+   },
+   {
+    "request": 1173,
+    "loaded": 1300
+   },
+   {
+    "request": 1221,
+    "loaded": 1335
+   },
+   {
+    "request": 1209,
+    "loaded": 1327
+   },
+   {
+    "request": 1189,
+    "loaded": 1307
+   }
+  ],
+  "warm": [
+   {
+    "request": 756,
+    "loaded": 884
+   },
+   {
+    "request": 759,
+    "loaded": 883
+   },
+   {
+    "request": 765,
+    "loaded": 887
+   },
+   {
+    "request": 767,
+    "loaded": 894
+   },
+   {
+    "request": 769,
+    "loaded": 893
+   }
+  ]
+ },
+ "librewolf": {
+  "cold": [
+   {
+    "request": 1138,
+    "loaded": 1266
+   },
+   {
+    "request": 1148,
+    "loaded": 1278
+   },
+   {
+    "request": 1152,
+    "loaded": 1278
+   },
+   {
+    "request": 1151,
+    "loaded": 1279
+   },
+   {
+    "request": 1154,
+    "loaded": 1283
+   }
+  ],
+  "warm": [
+   {
+    "request": 758,
+    "loaded": 880
+   },
+   {
+    "request": 743,
+    "loaded": 860
+   },
+   {
+    "request": 748,
+    "loaded": 870
+   },
+   {
+    "request": 753,
+    "loaded": 871
+   },
+   {
+    "request": 752,
+    "loaded": 866
+   }
+  ]
+ },
+ "zen126": {
+  "cold": [
+   {
+    "request": 1587,
+    "loaded": 1654
+   },
+   {
+    "request": 1587,
+    "loaded": 1661
+   },
+   {
+    "request": 1582,
+    "loaded": 1656
+   },
+   {
+    "request": 1595,
+    "loaded": 1655
+   },
+   {
+    "request": 1599,
+    "loaded": 1674
+   }
+  ],
+  "warm": [
+   {
+    "request": 1248,
+    "loaded": 1320
+   },
+   {
+    "request": 1237,
+    "loaded": 1322
+   },
+   {
+    "request": 1246,
+    "loaded": 1315
+   },
+   {
+    "request": 1237,
+    "loaded": 1304
+   },
+   {
+    "request": 1258,
+    "loaded": 1340
+   }
+  ]
+ },
+ "waterfox": {
+  "cold": [
+   {
+    "request": 1523,
+    "loaded": 1718
+   },
+   {
+    "request": 1493,
+    "loaded": 1682
+   },
+   {
+    "request": 1524,
+    "loaded": 1723
+   },
+   {
+    "request": 1503,
+    "loaded": 1691
+   },
+   {
+    "request": 1518,
+    "loaded": 1722
+   }
+  ],
+  "warm": [
+   {
+    "request": 1148,
+    "loaded": 1339
+   },
+   {
+    "request": 1264,
+    "loaded": 1453
+   },
+   {
+    "request": 1149,
+    "loaded": 1336
+   },
+   {
+    "request": 1159,
+    "loaded": 1347
+   },
+   {
+    "request": 1157,
+    "loaded": 1348
+   }
+  ]
+ },
+ "floorp": {
+  "cold": [
+   {
+    "request": 1435,
+    "loaded": 1582
+   },
+   {
+    "request": 1438,
+    "loaded": 1557
+   },
+   {
+    "request": 1452,
+    "loaded": 1572
+   },
+   {
+    "request": 1452,
+    "loaded": 1574
+   },
+   {
+    "request": 1447,
+    "loaded": 1578
+   }
+  ],
+  "warm": [
+   {
+    "request": 1041,
+    "loaded": 1167
+   },
+   {
+    "request": 1027,
+    "loaded": 1160
+   },
+   {
+    "request": 1028,
+    "loaded": 1162
+   },
+   {
+    "request": 1039,
+    "loaded": 1160
+   },
+   {
+    "request": 1038,
+    "loaded": 1165
+   }
+  ]
+ }
+}

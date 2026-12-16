@@ -1,0 +1,37 @@
+1 b3c {'request': 1575, 'loaded': 1714} {'request': 1159, 'loaded': 1321}
+1 fast {'request': 1468, 'loaded': 1628} {'request': 822, 'loaded': 1118}
+1 firefox161 {'request': 1692, 'loaded': 1973} {'request': 994, 'loaded': 1118}
+1 librewolf {'request': 1529, 'loaded': 1695} {'request': 907, 'loaded': 1027}
+2 b3c {'request': 1421, 'loaded': 1648} {'request': 863, 'loaded': 1170}
+2 fast {'request': 1469, 'loaded': 1672} {'request': 998, 'loaded': 1151}
+2 firefox161 {'request': 2020, 'loaded': 2270} {'request': 1027, 'loaded': 1172}
+2 librewolf {'request': 1520, 'loaded': 1632} {'request': 987, 'loaded': 1241}
+3 b3c {'request': 1586, 'loaded': 1741} {'request': 1030, 'loaded': 1229}
+3 fast {'request': 1533, 'loaded': 1671} {'request': 901, 'loaded': 1073}
+3 firefox161 {'request': 1760, 'loaded': 1930} {'request': 932, 'loaded': 1053}
+3 librewolf {'request': 1567, 'loaded': 1757} {'request': 1042, 'loaded': 1170}
+4 b3c {'request': 1484, 'loaded': 1642} {'request': 977, 'loaded': 1387}
+4 fast {'request': 1520, 'loaded': 1767} {'request': 951, 'loaded': 1210}
+4 firefox161 {'request': 1908, 'loaded': 2090} {'request': 1043, 'loaded': 1243}
+4 librewolf {'request': 1438, 'loaded': 1695} {'request': 939, 'loaded': 1136}
+5 b3c {'request': 1528, 'loaded': 1695} {'request': 1068, 'loaded': 1172}
+5 fast {'request': 1319, 'loaded': 1561} {'request': 1060, 'loaded': 1261}
+5 firefox161 {'request': 2094, 'loaded': 2321} {'request': 1009, 'loaded': 1260}
+5 librewolf {'request': 1757, 'loaded': 2035} {'request': 903, 'loaded': 1109}
+b3c         cold request mean   1519 ms  med   1528  sd    61  [1575, 1421, 1586, 1484, 1528]
+b3c         cold loaded  mean   1688 ms  med   1695  sd    38  [1714, 1648, 1741, 1642, 1695]
+b3c         warm request mean   1019 ms  med   1030  sd    98  [1159, 863, 1030, 977, 1068]
+b3c         warm loaded  mean   1256 ms  med   1229  sd    86  [1321, 1170, 1229, 1387, 1172]
+fast        cold request mean   1462 ms  med   1469  sd    76  [1468, 1469, 1533, 1520, 1319]
+fast        cold loaded  mean   1660 ms  med   1671  sd    67  [1628, 1672, 1671, 1767, 1561]
+fast        warm request mean    946 ms  med    951  sd    81  [822, 998, 901, 951, 1060]
+fast        warm loaded  mean   1163 ms  med   1151  sd    66  [1118, 1151, 1073, 1210, 1261]
+firefox161  cold request mean   1895 ms  med   1908  sd   152  [1692, 2020, 1760, 1908, 2094]
+firefox161  cold loaded  mean   2117 ms  med   2090  sd   156  [1973, 2270, 1930, 2090, 2321]
+firefox161  warm request mean   1001 ms  med   1009  sd    38  [994, 1027, 932, 1043, 1009]
+firefox161  warm loaded  mean   1169 ms  med   1172  sd    77  [1118, 1172, 1053, 1243, 1260]
+librewolf   cold request mean   1562 ms  med   1529  sd   106  [1529, 1520, 1567, 1438, 1757]
+librewolf   cold loaded  mean   1763 ms  med   1695  sd   142  [1695, 1632, 1757, 1695, 2035]
+librewolf   warm request mean    956 ms  med    939  sd    53  [907, 987, 1042, 939, 903]
+librewolf   warm loaded  mean   1137 ms  med   1136  sd    70  [1027, 1241, 1170, 1136, 1109]
+DONE

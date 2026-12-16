@@ -1,0 +1,55 @@
+1 b3c {'request': 1122, 'loaded': 1287} {'request': 826, 'loaded': 980}
+1 firefox161 {'request': 1247, 'loaded': 1359} {'request': 756, 'loaded': 884}
+1 librewolf {'request': 1138, 'loaded': 1266} {'request': 758, 'loaded': 880}
+1 zen126 {'request': 1587, 'loaded': 1654} {'request': 1248, 'loaded': 1320}
+1 waterfox {'request': 1523, 'loaded': 1718} {'request': 1148, 'loaded': 1339}
+1 floorp {'request': 1435, 'loaded': 1582} {'request': 1041, 'loaded': 1167}
+2 b3c {'request': 1146, 'loaded': 1309} {'request': 823, 'loaded': 977}
+2 firefox161 {'request': 1173, 'loaded': 1300} {'request': 759, 'loaded': 883}
+2 librewolf {'request': 1148, 'loaded': 1278} {'request': 743, 'loaded': 860}
+2 zen126 {'request': 1587, 'loaded': 1661} {'request': 1237, 'loaded': 1322}
+2 waterfox {'request': 1493, 'loaded': 1682} {'request': 1264, 'loaded': 1453}
+2 floorp {'request': 1438, 'loaded': 1557} {'request': 1027, 'loaded': 1160}
+3 b3c {'request': 1132, 'loaded': 1285} {'request': 817, 'loaded': 973}
+3 firefox161 {'request': 1221, 'loaded': 1335} {'request': 765, 'loaded': 887}
+3 librewolf {'request': 1152, 'loaded': 1278} {'request': 748, 'loaded': 870}
+3 zen126 {'request': 1582, 'loaded': 1656} {'request': 1246, 'loaded': 1315}
+3 waterfox {'request': 1524, 'loaded': 1723} {'request': 1149, 'loaded': 1336}
+3 floorp {'request': 1452, 'loaded': 1572} {'request': 1028, 'loaded': 1162}
+4 b3c {'request': 1127, 'loaded': 1300} {'request': 811, 'loaded': 979}
+4 firefox161 {'request': 1209, 'loaded': 1327} {'request': 767, 'loaded': 894}
+4 librewolf {'request': 1151, 'loaded': 1279} {'request': 753, 'loaded': 871}
+4 zen126 {'request': 1595, 'loaded': 1655} {'request': 1237, 'loaded': 1304}
+4 waterfox {'request': 1503, 'loaded': 1691} {'request': 1159, 'loaded': 1347}
+4 floorp {'request': 1452, 'loaded': 1574} {'request': 1039, 'loaded': 1160}
+5 b3c {'request': 1160, 'loaded': 1306} {'request': 830, 'loaded': 981}
+5 firefox161 {'request': 1189, 'loaded': 1307} {'request': 769, 'loaded': 893}
+5 librewolf {'request': 1154, 'loaded': 1283} {'request': 752, 'loaded': 866}
+5 zen126 {'request': 1599, 'loaded': 1674} {'request': 1258, 'loaded': 1340}
+5 waterfox {'request': 1518, 'loaded': 1722} {'request': 1157, 'loaded': 1348}
+5 floorp {'request': 1447, 'loaded': 1578} {'request': 1038, 'loaded': 1165}
+b3c         cold request mean   1137 ms  med   1132  sd    14  [1122, 1146, 1132, 1127, 1160]
+b3c         cold loaded  mean   1297 ms  med   1300  sd    10  [1287, 1309, 1285, 1300, 1306]
+b3c         warm request mean    821 ms  med    823  sd     7  [826, 823, 817, 811, 830]
+b3c         warm loaded  mean    978 ms  med    979  sd     3  [980, 977, 973, 979, 981]
+firefox161  cold request mean   1208 ms  med   1209  sd    26  [1247, 1173, 1221, 1209, 1189]
+firefox161  cold loaded  mean   1326 ms  med   1327  sd    21  [1359, 1300, 1335, 1327, 1307]
+firefox161  warm request mean    763 ms  med    765  sd     5  [756, 759, 765, 767, 769]
+firefox161  warm loaded  mean    888 ms  med    887  sd     5  [884, 883, 887, 894, 893]
+librewolf   cold request mean   1149 ms  med   1151  sd     6  [1138, 1148, 1152, 1151, 1154]
+librewolf   cold loaded  mean   1277 ms  med   1278  sd     6  [1266, 1278, 1278, 1279, 1283]
+librewolf   warm request mean    751 ms  med    752  sd     5  [758, 743, 748, 753, 752]
+librewolf   warm loaded  mean    869 ms  med    870  sd     7  [880, 860, 870, 871, 866]
+zen126      cold request mean   1590 ms  med   1587  sd     6  [1587, 1587, 1582, 1595, 1599]
+zen126      cold loaded  mean   1660 ms  med   1656  sd     7  [1654, 1661, 1656, 1655, 1674]
+zen126      warm request mean   1245 ms  med   1246  sd     8  [1248, 1237, 1246, 1237, 1258]
+zen126      warm loaded  mean   1320 ms  med   1320  sd    12  [1320, 1322, 1315, 1304, 1340]
+waterfox    cold request mean   1512 ms  med   1518  sd    12  [1523, 1493, 1524, 1503, 1518]
+waterfox    cold loaded  mean   1707 ms  med   1718  sd    17  [1718, 1682, 1723, 1691, 1722]
+waterfox    warm request mean   1175 ms  med   1157  sd    45  [1148, 1264, 1149, 1159, 1157]
+waterfox    warm loaded  mean   1365 ms  med   1347  sd    44  [1339, 1453, 1336, 1347, 1348]
+floorp      cold request mean   1445 ms  med   1447  sd     7  [1435, 1438, 1452, 1452, 1447]
+floorp      cold loaded  mean   1573 ms  med   1574  sd     9  [1582, 1557, 1572, 1574, 1578]
+floorp      warm request mean   1035 ms  med   1038  sd     6  [1041, 1027, 1028, 1039, 1038]
+floorp      warm loaded  mean   1163 ms  med   1162  sd     3  [1167, 1160, 1162, 1160, 1165]
+DONE
