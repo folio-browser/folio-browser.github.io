@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=c817703ccc">
+<link rel="stylesheet" href="style.css?v=daf8d362dc">
 </head>
 <body>
 <!-- The nav floats over the whole page, centred, all the way down (2026-11-27, Sammy: "make it stay on longer, center it,
@@ -369,7 +369,7 @@
       <div class="q"><button class="q-btn" aria-expanded="false">Does it sync between my devices?</button><div class="q-a"><div><p>Folio can use Firefox Sync, encrypted end to end, if you sign in. It is off until you do.</p></div></div></div>
       <div class="q"><button class="q-btn" aria-expanded="false">Can I change the keyboard shortcuts?</button><div class="q-a"><div><p>Every one of them, in Settings, Keyboard Shortcuts. Removing one can be undone, and each shortcut has its own reset.</p></div></div></div>
       <div class="q"><button class="q-btn" aria-expanded="false">Is Folio finished?</button><div class="q-a"><div><p>Not yet: this is beta 2. Everything on this page works, and Folio updates itself as new versions come out. If something breaks, <a href="https://github.com/folio-browser/desktop/issues">tell us here</a>.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Which systems does it run on?</button><div class="q-a"><div><p>Windows 10 and 11, and Linux on 64-bit PCs. There is no Mac version yet. A phone version is in our plans and we are working on it; there is no date yet.</p></div></div></div>
+      <div class="q"><button class="q-btn" aria-expanded="false">Which systems does it run on?</button><div class="q-a"><div><p>Windows 10 and 11, and Linux on 64-bit PCs. Android 8 and newer too, as an early beta. There is no Mac or iPhone version yet.</p></div></div></div>
       <div class="q"><button class="q-btn" aria-expanded="false">Why does Windows warn me when I install it?</button><div class="q-a"><div><p>The installer is not signed with a paid certificate yet, so Windows shows a blue SmartScreen box the first time. Choose More info, then Run anyway.</p></div></div></div>
       <div class="q"><button class="q-btn" aria-expanded="false">Does Folio update itself?</button><div class="q-a"><div><p>Yes. Folio checks about once a day for a new version, signed with Folio’s own key, downloads it in the background and installs it when you restart. You can turn the check off in Settings.</p></div></div></div>
       <div class="q"><button class="q-btn" aria-expanded="false">Is Folio a good Arc replacement?</button><div class="q-a"><div><p>Arc closes on December 22, 2026. Folio has the things Arc users miss most: tabs in a sidebar, spaces, a floating peek at links, and a one-step import of your Arc setup.</p></div></div></div>
@@ -390,9 +390,10 @@
         <p class="dl-other" id="dlOther"></p>
       </div>
       <div class="dl-phone" id="dlPhone" hidden>
-        <p class="dl-phone-say">Folio runs on Windows and Linux computers for now. <b>A phone version is in our plans</b>, and we're working on it.</p>
-        <button class="btn btn-big" id="dlShare" type="button">Send to my computer</button>
-        <p class="dl-other">Or download for <a href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-Setup.exe">Windows</a> · <a href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-linux-x86_64.tar.xz">Linux</a></p>
+        <p class="dl-phone-say" id="dlPhoneSay"><b>Folio for Android is here, as an early beta.</b> Android 8 and newer, 136 MB. Your phone will ask to allow installs from your browser the first time.</p>
+        <a class="btn btn-big" id="dlApk" href="https://github.com/folio-browser/android/releases/download/v0.1b/Folio-android.apk">Download for Android</a>
+        <button class="btn btn-big" id="dlShare" type="button" hidden>Send to my computer</button>
+        <p class="dl-other">On a computer? Folio for <a href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-Setup.exe">Windows</a> · <a href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-linux-x86_64.tar.xz">Linux</a></p>
       </div>
     </div>
     <img src="img/folio-sunset.webp" alt="Folio with a pink sunset as its wallpaper" class="dl-shot" loading="lazy">
@@ -439,6 +440,6 @@
   </footer>
 </div>
 
-<script src="app.js?v=4dde781ae9"></script>
+<script src="app.js?v=35cfc56386"></script>
 </body>
 </html>

@@ -300,15 +300,20 @@ setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeco
   // Like Zen: one button for the system you're on; the other one is a quiet line, not a second button.
   for (const p of $$(".dl-os [data-os]")) p.hidden = p.dataset.os !== (isLinux ? "linux" : "win");
   const o = document.createElement("a"); o.href = other.href; o.textContent = isLinux ? "Folio for Windows" : "Folio for Linux";
-  $("#dlOther").replaceChildren("On another computer? ", o);
+  const apk = document.createElement("a"); apk.href = "https://github.com/folio-browser/android/releases/download/v0.1b/Folio-android.apk"; apk.textContent = "Folio for Android";
+  $("#dlOther").replaceChildren("On another computer? ", o, ". On your phone? ", apk, " (early beta)");
   $("#navBtn").href = "#download"; // the nav button scrolls to "Stop looking"; the real file is the button there
   if (isMac) $("#dlSay").textContent = "Folio runs on Windows and Linux. There is no Mac version yet.";
-  // Phones (2026-12-12): Folio can't be installed there yet. Say so, say a phone version is planned, and send the link on.
+  // Phones: Android gets the app (2026-12-17, early beta); iPhones are told there is none and can send the link on.
   if (isPhone) {
     $("#download").classList.add("on-phone"); $("#dlPhone").hidden = false;
+    if (!/android/i.test(ua)) { // iPhone and iPad: nothing to install there
+      $("#dlPhoneSay").textContent = "Folio runs on Windows, Linux and Android. There is no iPhone version yet.";
+      $("#dlApk").hidden = true; $("#dlShare").hidden = false;
+    }
     const btn = $("#dlShare"), url = "https://folio-browser.github.io/";
     btn.addEventListener("click", async () => {
-      try { if (navigator.share) { await navigator.share({ title: "Folio", text: "Folio, a free browser for Windows and Linux", url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+      try { if (navigator.share) { await navigator.share({ title: "Folio", text: "Folio, a free browser for Windows, Linux and Android", url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
       try { await navigator.clipboard.writeText(url); btn.textContent = "Link copied. Open it on your computer"; } catch (e) { btn.textContent = url; }
     });
   }

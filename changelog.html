@@ -73,6 +73,9 @@
   /* Timeline of every release */
   .all h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 4.6rem); letter-spacing: -.04em; line-height: 1; margin: 0 0 12px; }
   .all .jumpline { display: flex; gap: 12px; align-items: center; margin-bottom: 60px; color: var(--soft); }
+  .which { display: inline-flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--soft-fill); }
+  .which a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; color: var(--soft); text-decoration: none; font-weight: 600; }
+  .which a[aria-current] { color: var(--ink); background: var(--soft-fill); }
   .jumpline .btn { border: 0; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; }
   dialog#picker { border: 0; padding: 0; border-radius: 26px; background: #191a22; color: var(--ink); width: min(520px, 92vw); max-height: 82vh; overflow: auto; }
   dialog#picker::backdrop { background: rgba(8,9,12,.6); }
@@ -159,7 +162,7 @@
 
   <section class="all" aria-label="Every release">
     <h2 class="rise">Every release</h2>
-    <div class="jumpline rise"><button class="btn quiet" id="pick">Choose version</button></div>
+    <div class="jumpline rise"><div class="which" role="group" aria-label="Which Folio"><a href="changelog.html" aria-current="page"><i class="i" style="--u:url(img/icons/lucide-monitor.svg)"></i>Computer</a><a href="changelog-phone.html"><i class="i" style="--u:url(img/icons/lucide-smartphone.svg)"></i>Phone</a></div><button class="btn quiet" id="pick">Choose version</button></div>
     <main id="list"></main>
     <dialog id="picker" aria-label="Choose version"><div class="pk-head"><h2>Choose version</h2><button class="pk-x" id="pkx" aria-label="Close"><i class="i" style="--u:url(img/icons/lucide-x.svg)"></i></button></div><ul id="pklist"></ul></dialog>
   </section>
@@ -177,14 +180,16 @@ const ICON = { added: "lucide-plus", changed: "lucide-refresh-cw", fixed: "lucid
 const i = (u, x = "") => `<i class="i" style="--u:url(img/icons/${u}.svg)${x}"></i>`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = d => d === "coming" ? "Coming next" : new Date(d + "T12:00:00").toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric" });
-const plat = p => (p || "").split(/,\s*/).map(x => /win/i.test(x) ? '<img class="logo" src="img/icons/windows.svg" alt="Windows">' : /linux/i.test(x) ? i("linux") : "").join(" ");
+const plat = p => (p || "").split(/,\s*/).map(x => /win/i.test(x) ? '<img class="logo" src="img/icons/windows.svg" alt="Windows">' : /linux/i.test(x) ? i("linux") : /android/i.test(x) ? i("android") : "").join(" ");
 const count = r => { const c = {}; for (const it of r.items) c[it.type] = (c[it.type] || 0) + 1; return c; };
 // Folio opens this page as /changelog#<build id> after it updates: mark the release that build belongs to.
 const h = location.hash.slice(1), bday = /^\d{8}/.test(h) ? h.slice(0, 4) + "-" + h.slice(4, 6) + "-" + h.slice(6, 8) : "";
 // A build newer than the newest dated release belongs to the release still marked "coming" (2026-12-16: a Beta 3 build
 // was marked as the Dec 15 update).
 const lastDated = DATA.releases.find(r => r.date !== "coming");
-const mine = !bday ? -1 : (DATA.releases[0].date === "coming" && lastDated && bday > lastDated.date) ? 0
+// The phone opens its own page as #<version>, for example #0.1b.
+const byNum = DATA.releases.findIndex(r => r.num && r.num === h);
+const mine = byNum >= 0 ? byNum : !bday ? -1 : (DATA.releases[0].date === "coming" && lastDated && bday > lastDated.date) ? 0
   : DATA.releases.findIndex(r => r.date !== "coming" && r.date <= bday);
 
 // The poster: the newest release

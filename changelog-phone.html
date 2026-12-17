@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio for Android changelog: every change, big and small</title>
+<meta name="description" content="Everything that changed in Folio for Android, release by release: added, fixed, changed and removed.">
+<link rel="canonical" href="https://folio-browser.github.io/changelog-phone">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Folio for Android changelog">
+<meta property="og:description" content="Every change in Folio, big and small.">
+<meta property="og:url" content="https://folio-browser.github.io/changelog-phone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16171f">
+<meta name="color-scheme" content="dark light">
+<meta name="darkreader-lock">
+<link rel="icon" href="assets/folio-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  /* 2026-12-16 round 3 (Sammy: "go wild", no purposeless video, no filter, no Download, bell for updates).
+     The newest release is a poster: its name set huge next to a giant cropped Folio F mark (the real logo, as a mask in the
+     accent), its real counts and its biggest changes. Older releases follow as a timeline with NO boxes: Folio's see-through
+     clears large page-colored boxes, so boxes looked different down the page. Icons: downloaded sets only (img/icons). */
+  :root { --paper: #14151c; --ink: #f2f0f6; --soft: #c4c0cd; --faint: #8f8a9a; --acc: #8fb4e8; --acc-ink: #101116;
+    --soft-fill: rgba(255,255,255,.06); --ease: cubic-bezier(.2,.7,.2,1); --spring: cubic-bezier(.34,1.4,.64,1);
+    --added: #7fd8a8; --changed: #f0c36b; --fixed: #8fb4e8; --removed: #f08a8a; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); scroll-behavior: smooth; overflow-x: clip; }
+  body { margin: 0; background: var(--paper); color: var(--ink); overflow-x: clip;
+    font: 400 clamp(1.05rem, 1rem + .25vw, 1.2rem)/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; position: relative; }
+  .i { display: inline-block; width: 1.15em; height: 1.15em; flex: none; background: currentColor; vertical-align: -.2em;
+    -webkit-mask: var(--u) center / contain no-repeat; mask: var(--u) center / contain no-repeat; }
+  .logo { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.2em; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; position: relative; z-index: 2; }
+  .mark { display: inline-flex; align-items: baseline; text-decoration: none; font-weight: 700; font-size: 1.6rem; }
+  .mark img { height: 1.05em; margin-right: -0.17em; transform: translateY(.12em); }
+  .navlinks { display: flex; gap: 6px; font-size: .95rem; }
+  .navlinks a { display: inline-flex; gap: 8px; align-items: center; color: var(--soft); text-decoration: none; padding: 9px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+  .navlinks a:hover { background: var(--soft-fill); color: var(--ink); }
+
+  /* The poster */
+  .poster { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; padding: 40px 0 110px; min-height: 80vh; }
+  .poster .col { min-width: 0; }
+  .poster > * { position: relative; }
+  .kicker { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; color: var(--soft); font-size: 1.05rem; margin: -8px 0 26px; }
+  .kicker span { display: inline-flex; gap: 8px; align-items: center; }
+  .poster h1 { white-space: nowrap; font-size: clamp(4rem, 1rem + 10vw, 11.5rem); line-height: .82; letter-spacing: -.06em; margin: 0 0 28px; font-weight: 800; }
+  .sum { font-size: clamp(1.3rem, 1.1rem + 1vw, 2rem); line-height: 1.3; max-width: 26ch; margin: 0 0 34px; letter-spacing: -.01em; }
+  .sum b { font-weight: 750; }
+  .sum .n { display: inline-flex; align-items: center; gap: 6px; }
+  .high { list-style: none; padding: 8px 0 8px 34px; margin: 0; display: flex; flex-direction: column; gap: 22px; border-left: 4px solid var(--acc); }
+  .high li { display: flex; gap: 14px; align-items: flex-start; font-size: clamp(1.1rem, 1rem + .4vw, 1.35rem); font-weight: 600; }
+  .high li .i { color: var(--c); width: 22px; height: 22px; margin-top: 2px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: .98rem;
+    transition: transform .25s var(--spring); }
+  .btn:hover { transform: translateY(-2px); } .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--acc); color: var(--acc-ink); }
+  .btn.quiet { background: var(--soft-fill); }
+  .btn.kofi { background: #d93a3a; color: #fff; }
+  .why { color: var(--soft); font-size: .95rem; margin: 18px 0 0; max-width: 52ch; }
+  .why a { color: var(--ink); }
+
+  .support { display: flex; align-items: center; gap: 20px; padding: 22px 0 22px 26px; margin: 0 0 140px; border-left: 4px solid #d93a3a; }
+  .support .heart { width: 30px; height: 30px; color: #ff6b6b; }
+  .support p { margin: 0; flex: 1; color: var(--soft); max-width: 70ch; }
+  .support p b { color: var(--ink); }
+
+  /* Timeline of every release */
+  .all h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 4.6rem); letter-spacing: -.04em; line-height: 1; margin: 0 0 12px; }
+  .all .jumpline { display: flex; gap: 12px; align-items: center; margin-bottom: 60px; color: var(--soft); }
+  .which { display: inline-flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--soft-fill); }
+  .which a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; color: var(--soft); text-decoration: none; font-weight: 600; }
+  .which a[aria-current] { color: var(--ink); background: var(--soft-fill); }
+  .jumpline .btn { border: 0; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; }
+  dialog#picker { border: 0; padding: 0; border-radius: 26px; background: #191a22; color: var(--ink); width: min(520px, 92vw); max-height: 82vh; overflow: auto; }
+  dialog#picker::backdrop { background: rgba(8,9,12,.6); }
+  dialog#picker[open] { animation: pk-in .35s var(--spring); }
+  @keyframes pk-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+  .pk-head { display: flex; align-items: center; justify-content: space-between; padding: 26px 28px 10px; position: sticky; top: 0; background: #191a22; }
+  .pk-head h2 { margin: 0; font-size: 2rem; letter-spacing: -.03em; }
+  .pk-x { border: 0; background: var(--soft-fill); color: var(--ink); width: 40px; height: 40px; border-radius: 999px; cursor: pointer; display: grid; place-items: center; }
+  #pklist { list-style: none; margin: 0; padding: 6px 14px 20px; }
+  #pklist a { display: flex; align-items: baseline; gap: 14px; padding: 12px 14px; border-radius: 14px; text-decoration: none; transition: background .2s; }
+  #pklist a:hover, #pklist a:focus-visible { background: var(--soft-fill); }
+  #pklist b { font-size: 1.35rem; font-weight: 750; min-width: 4.2em; }
+  #pklist span { color: var(--soft); flex: 1; }
+  #pklist em { font-style: normal; color: var(--acc); display: inline-flex; gap: 6px; align-items: center; font-size: .95rem; }
+  .release { display: grid; grid-template-columns: 280px 1fr; gap: 48px; padding: 0 0 90px; scroll-margin-top: 24px; }
+  .rel-side { position: sticky; top: 24px; align-self: start; }
+  .rel-ver { font-size: clamp(2.2rem, 1.6rem + 1.8vw, 3.4rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; margin: 0 0 8px; }
+  .rel-sub { font-size: 1.15rem; font-weight: 700; color: var(--soft); margin: 0 0 14px; }
+  .meta { display: flex; flex-direction: column; gap: 8px; color: var(--soft); font-size: .95rem; }
+  .meta div { display: flex; align-items: center; gap: 10px; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: .95rem; background: var(--acc); color: var(--acc-ink); }
+  .counts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: .95rem; }
+  .counts span { display: inline-flex; align-items: center; gap: 6px; }
+  .items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .items li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 12px 14px; border-radius: 16px; transition: background .2s; }
+  .items li:hover { background: var(--soft-fill); }
+  .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+  .ic .i { width: 20px; height: 20px; }
+  .items li .t { display: block; font-size: .95rem; font-weight: 700; color: var(--c); margin-bottom: 2px; }
+  .added { --c: var(--added); } .changed { --c: var(--changed); } .fixed { --c: var(--fixed); } .removed { --c: var(--removed); }
+
+  footer { padding: 40px 0 40px; }
+  .bigmark { display: flex; align-items: baseline; font-weight: 800; font-size: clamp(5rem, 2rem + 16vw, 16rem); letter-spacing: -.05em; line-height: .8; color: var(--ink); }
+  .bigmark .fmark { display: inline-block; width: .9em; height: .9em; margin-right: -0.17em; transform: translateY(.1em); background: currentColor;
+    -webkit-mask: url(assets/folio-mark.svg) center / contain no-repeat; mask: url(assets/folio-mark.svg) center / contain no-repeat; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; margin-top: 36px; color: var(--faint); font-size: .95rem; }
+
+  .rise { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .rise.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rise { opacity: 1 !important; transition: none; } }
+  @media (max-width: 900px) {
+    .poster { min-height: 0; padding-bottom: 80px; }
+    .poster { grid-template-columns: 1fr; }
+    .high { grid-template-columns: 1fr; }
+    .release { grid-template-columns: 1fr; gap: 18px; padding-bottom: 70px; }
+    .rel-side { position: static; }
+    .navlinks a span { display: none; }
+    .support { flex-direction: column; align-items: flex-start; margin-bottom: 90px; }
+  }
+  /* The whole nav is one floating glass pill (2026-12-16, Sammy: like the Emran site's bar, "but feels more glassy"). */
+  nav { position: sticky; top: 14px; z-index: 20; margin: 14px 0 0; padding: 8px 8px 8px 22px; border-radius: 999px;
+    background: rgba(18,16,24,.94); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+  .navlinks { gap: 4px; }
+  .navlinks a { color: rgba(255,255,255,.82); padding: 9px 16px; }
+  .navlinks a:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .navlinks a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  /* Same bar as the site (2026-12-17, Sammy: "make the changelog in the site's style"): centred 820px pill, links in the inner tab box. */
+  nav { width: min(820px, 100%); height: 60px; margin: 14px auto 0; padding: 0 10px 0 18px; box-sizing: border-box; border-radius: 16px;
+    background: rgba(18,16,24,.62); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+  .mark { font-size: 1.55rem; letter-spacing: -0.03em; }
+  .navlinks { gap: 2px; padding: 4px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); }
+  .navlinks a { height: 32px; padding: 0 13px; box-sizing: border-box; border-radius: 8px; font-size: .95rem; font-weight: 500; color: #fff; opacity: .78; transition: opacity .2s, background-color .2s; }
+  .navlinks a:hover { opacity: 1; background: rgba(255,255,255,.06); color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a class="mark" href="./"><img src="assets/folio-mark.svg" alt="">olio</a>
+    <div class="navlinks">
+      <a href="https://www.reddit.com/r/FolioBrowser/"><i class="i" style="--u:url(img/icons/reddit.svg)"></i><span>Reddit</span></a>
+      <a href="https://discord.gg/NCdM68y3Xa"><i class="i" style="--u:url(img/icons/discord.svg)"></i><span>Discord</span></a>
+      <a href="https://github.com/folio-browser/desktop/issues"><i class="i" style="--u:url(img/icons/lucide-bug.svg)"></i><span>Report a bug</span></a>
+      <a href="https://ko-fi.com/sammynashed"><i class="i" style="--u:url(img/icons/lucide-heart.svg);color:#ff6b6b"></i><span>Support</span></a>
+    </div></nav>
+
+  <header class="poster" id="poster"></header>
+
+  <section class="support rise" aria-label="Support Folio">
+    <i class="i heart" style="--u:url(img/icons/lucide-heart.svg)"></i>
+    <p><b>Made by one person.</b> No company, no ads, no tracking, no investors. If Folio made your browser feel like home, you can help keep it going.</p>
+    <a class="btn kofi" href="https://ko-fi.com/sammynashed"><i class="i" style="--u:url(img/icons/kofi.svg)"></i>Support on Ko-fi</a>
+  </section>
+
+  <section class="all" aria-label="Every release">
+    <h2 class="rise">Every release</h2>
+    <div class="jumpline rise"><div class="which" role="group" aria-label="Which Folio"><a href="changelog.html"><i class="i" style="--u:url(img/icons/lucide-monitor.svg)"></i>Computer</a><a href="changelog-phone.html" aria-current="page"><i class="i" style="--u:url(img/icons/lucide-smartphone.svg)"></i>Phone</a></div><button class="btn quiet" id="pick">Choose version</button></div>
+    <main id="list"></main>
+    <dialog id="picker" aria-label="Choose version"><div class="pk-head"><h2>Choose version</h2><button class="pk-x" id="pkx" aria-label="Close"><i class="i" style="--u:url(img/icons/lucide-x.svg)"></i></button></div><ul id="pklist"></ul></dialog>
+  </section>
+
+  <footer>
+    <div class="bigmark" aria-label="Folio"><i class="fmark"></i>olio</div>
+    <div class="foot"><span>Free, open source, built on Firefox. Something broken? <a href="https://github.com/folio-browser/desktop/issues">Report it</a>.</span><span>Icons: Lucide (ISC), Simple Icons (CC0), Devicon (MIT).</span></div>
+  </footer>
+</div>
+<script>
+const DATA = {"releases": [{"version": "First beta", "num": "0.1b", "date": "2026-12-17", "status": "released", "platforms": "Android 8 and newer", "items": [{"type": "added", "text": "Folio on your phone: built on Firefox 162, with the look of Folio on your computer."}, {"type": "added", "text": "Your phone's own wallpaper behind every new tab, with the F, the clock and a kind line on top."}, {"type": "added", "text": "Websites wear your wallpaper's colors, with the same site styles as on the computer."}, {"type": "added", "text": "The sidebar: your tabs, spaces at the bottom, settings on the left and the menu on the right."}, {"type": "added", "text": "Three layouts: Island (a floating pill), Compact (a bar across the screen) and Vertical (no bar, the address sits in the sidebar)."}, {"type": "added", "text": "Zen: tap the lotus, then tap anything on a page to hide it. It stays hidden the next time you visit."}, {"type": "added", "text": "Ads, trackers, cookie popups and adult sites blocked from the first start, with uBlock Origin built in."}, {"type": "added", "text": "Close all tabs at once, private tabs, desktop site, find in page, translate, and websites on your home screen, all in one menu."}]}]};
+const L = { added: "Added", fixed: "Fixed", changed: "Changed", removed: "Removed" };
+const PLURAL = { added: ["new feature", "new features"], changed: ["change", "changes"], fixed: ["fix", "fixes"], removed: ["removal", "removals"] };
+const ICON = { added: "lucide-plus", changed: "lucide-refresh-cw", fixed: "lucide-wrench", removed: "lucide-minus" };
+const i = (u, x = "") => `<i class="i" style="--u:url(img/icons/${u}.svg)${x}"></i>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = d => d === "coming" ? "Coming next" : new Date(d + "T12:00:00").toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric" });
+const plat = p => (p || "").split(/,\s*/).map(x => /win/i.test(x) ? '<img class="logo" src="img/icons/windows.svg" alt="Windows">' : /linux/i.test(x) ? i("linux") : /android/i.test(x) ? i("android") : "").join(" ");
+const count = r => { const c = {}; for (const it of r.items) c[it.type] = (c[it.type] || 0) + 1; return c; };
+// Folio opens this page as /changelog#<build id> after it updates: mark the release that build belongs to.
+const h = location.hash.slice(1), bday = /^\d{8}/.test(h) ? h.slice(0, 4) + "-" + h.slice(4, 6) + "-" + h.slice(6, 8) : "";
+// A build newer than the newest dated release belongs to the release still marked "coming" (2026-12-16: a Beta 3 build
+// was marked as the Dec 15 update).
+const lastDated = DATA.releases.find(r => r.date !== "coming");
+// The phone opens its own page as #<version>, for example #0.1b.
+const byNum = DATA.releases.findIndex(r => r.num && r.num === h);
+const mine = byNum >= 0 ? byNum : !bday ? -1 : (DATA.releases[0].date === "coming" && lastDated && bday > lastDated.date) ? 0
+  : DATA.releases.findIndex(r => r.date !== "coming" && r.date <= bday);
+
+// The poster: the newest release
+const latest = DATA.releases[0], tc = count(latest), tName = latest.num || latest.version, tRest = [latest.version];
+const parts = Object.keys(L).filter(k => tc[k]).map(k => `<span class="n ${k}"><b>${tc[k]}</b> ${PLURAL[k][tc[k] === 1 ? 0 : 1]}</span>`);
+const sumText = parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts.at(-1) : parts[0];
+const high = [...latest.items].sort((a, b) => (a.type === "added" ? 0 : 1) - (b.type === "added" ? 0 : 1)).slice(0, 6)
+  .map(it => `<li class="${it.type}">${i(ICON[it.type])}<span>${esc(it.text.split(/[:.(]/)[0].trim())}</span></li>`).join("");
+document.getElementById("poster").insertAdjacentHTML("beforeend", `
+  <div class="col">
+  <h1 class="rise">${esc(tName)}</h1>
+  <div class="kicker rise"><span>${i(latest.date === "coming" ? "lucide-clock" : "lucide-calendar")}${fmt(latest.date)}</span><span>${plat(latest.platforms)} ${esc(latest.platforms || "")}</span></div>
+  <p class="sum rise">${esc(latest.version)}${latest.status === "coming" ? ", the next Folio" : ""}: ${sumText}.</p>
+  <div class="ctas rise">
+    <a class="btn primary" href="https://www.reddit.com/r/FolioBrowser/">${i("lucide-message-circle")}Join the community</a>
+    <a class="btn quiet" href="#v0">${i("lucide-list")}Every change in it</a>
+  </div>
+  <p class="why rise">Sneak peeks, feature votes and bug help, straight from the dev. No Reddit? <a href="https://github.com/folio-browser/desktop">Follow releases on GitHub</a> ${i("lucide-arrow-up-right")}</p></div>
+  <ul class="high rise">${high}</ul>`);
+
+// Every release
+const list = document.getElementById("list"), pk = document.getElementById("pklist"), dlg = document.getElementById("picker");
+DATA.releases.forEach((r, n) => {
+  const c = count(r), name = r.num || r.version, rest = [r.version];
+  const s = document.createElement("section");
+  s.className = "release rise"; s.id = "v" + n;
+  s.innerHTML = `<div class="rel-side">
+      <h3 class="rel-ver">${esc(name)}</h3>${rest.length ? `<div class="rel-sub">${esc(rest.join(" · "))}</div>` : ""}
+      <div class="meta"><div>${i(r.date === "coming" ? "lucide-clock" : "lucide-calendar")}${fmt(r.date)}</div>${r.platforms ? `<div>${plat(r.platforms)}<span>${esc(r.platforms)}</span></div>` : ""}</div>
+      ${n === mine ? `<span class="badge">${i("lucide-sparkles")}You just got this</span>` : ""}
+      <div class="counts">${Object.keys(L).filter(k => c[k]).map(k => `<span class="${k}" style="color:var(--c)">${i(ICON[k])}${c[k]}</span>`).join("")}</div>
+    </div>
+    <ul class="items">${r.items.map(it => `<li class="${it.type}"><span class="ic">${i(ICON[it.type] || "lucide-list")}</span><span><span class="t">${L[it.type] || it.type}</span>${esc(it.text)}</span></li>`).join("")}</ul>`;
+  list.append(s);
+  pk.insertAdjacentHTML("beforeend", `<li><a href="#v${n}"><b>${esc(r.num || r.version)}</b><span>${esc(r.version)}</span>${r.status === "coming" ? `<em>${i("lucide-clock")}In the works</em>` : ""}</a></li>`);
+});
+document.getElementById("pick").onclick = () => dlg.showModal();
+document.getElementById("pkx").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); if (e.target.closest("a")) dlg.close(); });
+// Entrances
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+document.querySelectorAll(".rise").forEach((el, k) => { el.style.transitionDelay = (k < 7 ? k * 80 : 0) + "ms"; io.observe(el); });
+if (mine >= 0) requestAnimationFrame(() => document.getElementById("v" + mine).scrollIntoView());
+</script>
+</body>
+</html>

@@ -1,10 +1,10 @@
 # Folio
 
-> Folio is a free, open-source web browser built on Firefox (Gecko engine), for Windows and Linux. It has a vertical sidebar with spaces, a built-in ad blocker, and an interface that takes its colors from your wallpaper. Made by one independent developer. Current version: 0.3b (beta), December 2026.
+> Folio is a free, open-source web browser built on Firefox (Gecko engine), for Windows, Linux and Android (early beta). It has a vertical sidebar with spaces, a built-in ad blocker, and an interface that takes its colors from your wallpaper. Made by one independent developer. Current version: 0.3b (beta), December 2026.
 
 ## Key facts
 - Engine: Firefox 161 (Gecko). Not Chromium. A fork of Firefox, like Zen, LibreWolf, Waterfox and Floorp.
-- Platforms: Windows 10/11 and Linux (x86-64). Android is in development.
+- Platforms: Windows 10/11 and Linux (x86-64). Android 8+ (arm64) as an early beta, 0.1b.
 - License: MPL 2.0. Source: https://github.com/folio-browser/desktop
 - Price: free. No account needed. No telemetry is sent by default.
 - Default search engine: Brave Search (changeable).
