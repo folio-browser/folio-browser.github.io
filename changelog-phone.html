@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* 2026-12-18: phones open the PHONE changelog (the site's Changelog link is the same everywhere). "Computer" in the switch adds ?computer, and a desktop build's #<build id> stays here. */
+if (/android/i.test(navigator.userAgent) && !/changelog-phone/.test(location.pathname) && !/[?&]computer/.test(location.search) && !/^#\d{8}/.test(location.hash)) location.replace("changelog-phone.html" + location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Folio for Android changelog: every change, big and small</title>
@@ -162,7 +164,7 @@
 
   <section class="all" aria-label="Every release">
     <h2 class="rise">Every release</h2>
-    <div class="jumpline rise"><div class="which" role="group" aria-label="Which Folio"><a href="changelog.html"><i class="i" style="--u:url(img/icons/lucide-monitor.svg)"></i>Computer</a><a href="changelog-phone.html" aria-current="page"><i class="i" style="--u:url(img/icons/lucide-smartphone.svg)"></i>Phone</a></div><button class="btn quiet" id="pick">Choose version</button></div>
+    <div class="jumpline rise"><div class="which" role="group" aria-label="Which Folio"><a href="changelog.html?computer"><i class="i" style="--u:url(img/icons/lucide-monitor.svg)"></i>Computer</a><a href="changelog-phone.html" aria-current="page"><i class="i" style="--u:url(img/icons/lucide-smartphone.svg)"></i>Phone</a></div><button class="btn quiet" id="pick">Choose version</button></div>
     <main id="list"></main>
     <dialog id="picker" aria-label="Choose version"><div class="pk-head"><h2>Choose version</h2><button class="pk-x" id="pkx" aria-label="Close"><i class="i" style="--u:url(img/icons/lucide-x.svg)"></i></button></div><ul id="pklist"></ul></dialog>
   </section>
@@ -188,7 +190,7 @@ const h = location.hash.slice(1), bday = /^\d{8}/.test(h) ? h.slice(0, 4) + "-" 
 // was marked as the Dec 15 update).
 const lastDated = DATA.releases.find(r => r.date !== "coming");
 // The phone opens its own page as #<version>, for example #0.1b.
-const byNum = DATA.releases.findIndex(r => r.num && r.num === h);
+const byNum = DATA.releases.findIndex(r => (r.num && r.num === h) || (r.builds || []).includes(h));  // exact build id first (2026-12-18: 0.4b was built Dec 17, published Dec 18)
 const mine = byNum >= 0 ? byNum : !bday ? -1 : (DATA.releases[0].date === "coming" && lastDated && bday > lastDated.date) ? 0
   : DATA.releases.findIndex(r => r.date !== "coming" && r.date <= bday);
 
