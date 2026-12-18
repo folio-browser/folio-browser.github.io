@@ -1,10 +1,10 @@
 # Folio
 
-> Folio is a free, open-source web browser built on Firefox (Gecko engine), for Windows, Linux and Android (early beta). It has a vertical sidebar with spaces, a built-in ad blocker, and an interface that takes its colors from your wallpaper. Made by one independent developer. Current version: 0.3b (beta), December 2026.
+> Folio is a free, open-source web browser built on Firefox (Gecko engine), for Windows, Linux and Android (early beta). It has a vertical sidebar with spaces, a built-in ad blocker, and an interface that takes its colors from your wallpaper. Made by one independent developer. Current version: 0.4b (beta), December 2026.
 
 ## Key facts
-- Engine: Firefox 161 (Gecko). Not Chromium. A fork of Firefox, like Zen, LibreWolf, Waterfox and Floorp.
-- Platforms: Windows 10/11 and Linux (x86-64). Android 8+ (arm64) as an early beta, 0.1b.
+- Engine: Firefox 162 (Gecko). Not Chromium. A fork of Firefox, like Zen, LibreWolf, Waterfox and Floorp.
+- Platforms: Windows 10/11 and Linux (x86-64). Android 8+ (arm64) as an early beta, 0.2b: https://github.com/folio-browser/android
 - License: MPL 2.0. Source: https://github.com/folio-browser/desktop
 - Price: free. No account needed. No telemetry is sent by default.
 - Default search engine: Brave Search (changeable).
@@ -17,6 +17,9 @@
 - Four layouts, including the floating Island.
 - Command bar (Ctrl+K), split view, rebindable keyboard shortcuts.
 - Built-in ad and tracker blocking; dark mode for websites.
+- Folio Sync: pair devices (computer and phone) with a QR code, no account; spaces, essentials, bookmarks, history and open tabs, encrypted end to end.
+- Claude in Folio: Folio is its own MCP server (Settings > AI > Let Claude use Folio, then Add to Claude Code). Claude works in its own tabs, in a "Claude" folder, with real clicks; hidden text and AI-directed instructions are filtered, passwords and card numbers are hidden, and a Stop button halts it.
+- Auto-archive for old tabs; your own picture or page as the new tab.
 - New tab with a clock, a kind line, and how much memory Folio saved by putting idle tabs to sleep.
 
 ## Links

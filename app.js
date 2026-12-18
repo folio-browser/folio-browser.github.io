@@ -235,11 +235,12 @@ function startCycle() {
 function stopCycle() { clearInterval(cycle); cycle = null; }
 startCycle();
 
-// ---- Make it yours: three real Folio settings, each combination a real screenshot (img/real/<layout>-<side>-<width>) ----
+// ---- Make it yours: real Folio settings (shots retaken on 0.4b with Island, 2026-12-18: real04b/shoot.sh), each combination a real screenshot (img/real/<layout>-<side>-<width>) ----
 const LAYOUT_NOTE = { // Folio's own descriptions, from Settings, Look and Feel
   vertical: "A sidebar with the address bar inside it. No top bar.",
   horizontal: "A top bar across the window, with the sidebar beside the page.",
   compact: "The sidebar is hidden. Only the top bar and the page.",
+  island: "The address bar floats over the page as a small pill, and opens wide when you use it.",
 };
 const look = { layout: "vertical", side: "left", width: "wide" };
 function showLook() {
@@ -252,7 +253,7 @@ function showLook() {
   for (const id of ["#ctlSide", "#ctlWidth"]) $(id).classList.toggle("off", look.layout === "compact");
 }
 // preload, so a click swaps at once
-for (const l of ["vertical", "horizontal", "compact"]) for (const s of ["left", "right"]) for (const w of ["wide", "icons"]) { const i = new Image(); i.src = `img/real/${l}-${s}-${w}.webp`; }
+for (const l of ["vertical", "horizontal", "compact", "island"]) for (const s of ["left", "right"]) for (const w of ["wide", "icons"]) { const i = new Image(); i.src = `img/real/${l}-${s}-${w}.webp`; }
 function seg(id, fn) {
   const g = $(id);
   g.addEventListener("click", (e) => {
@@ -292,15 +293,15 @@ setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeco
   const REL = "https://github.com/folio-browser/desktop/releases";
   // Windows is live since 2026-11-28 (publish-windows.sh set WIN_READY and the exact-tag link). false = "coming soon", no dead link.
   const WIN_READY = true;
-  const win = WIN_READY ? { href: REL + "/download/v161.0/Folio-Setup.exe", label: "Download for Windows" }
+  const win = WIN_READY ? { href: REL + "/download/v162.0.1/Folio-Setup.exe", label: "Download for Windows" }
     : { href: "#download", label: "Windows version coming soon" };
-  const lin = { href: REL + "/download/v161.0/Folio-linux-x86_64.tar.xz", label: "Download for Linux" };
+  const lin = { href: REL + "/download/v162.0.1/Folio-linux-x86_64.tar.xz", label: "Download for Linux" };
   const [main, other] = isLinux ? [lin, win] : [win, lin];
   $("#dlMain").href = main.href; $("#dlMain").textContent = main.label;
   // Like Zen: one button for the system you're on; the other one is a quiet line, not a second button.
   for (const p of $$(".dl-os [data-os]")) p.hidden = p.dataset.os !== (isLinux ? "linux" : "win");
   const o = document.createElement("a"); o.href = other.href; o.textContent = isLinux ? "Folio for Windows" : "Folio for Linux";
-  const apk = document.createElement("a"); apk.href = "https://github.com/folio-browser/android/releases/download/v0.1b/Folio-android.apk"; apk.textContent = "Folio for Android";
+  const apk = document.createElement("a"); apk.href = "https://github.com/folio-browser/android/releases/download/v0.2b/Folio-android.apk"; apk.textContent = "Folio for Android";
   $("#dlOther").replaceChildren("On another computer? ", o, ". On your phone? ", apk, " (early beta)");
   $("#navBtn").href = "#download"; // the nav button scrolls to "Stop looking"; the real file is the button there
   if (isMac) $("#dlSay").textContent = "Folio runs on Windows and Linux. There is no Mac version yet.";
@@ -333,7 +334,7 @@ if (!reduce) {
     }));
     h.classList.add("letters");
   }
-  const groups = $$(".films-head > .say, .film, .showcase, .features, .cmp-head, .arc-count, .arc-say, .bench, .privacy, .pv-log, .numbers, .kb-say, .faq, .download");
+  const groups = $$(".films-head > .say, .film, .showcase, .features, .cmp-head, .arc-count, .arc-say, .nw, .bench, .privacy, .pv-log, .numbers, .kb-say, .faq, .download");
   for (const g of groups) [...g.children].forEach((c, i) => { if (!c.classList.contains("letters")) { c.classList.add("rise"); c.style.setProperty("--d", `${Math.min(i, 6) * 80 + 180}ms`); } });
   const rio = new IntersectionObserver((es) => {
     for (const e of es) {
@@ -545,7 +546,7 @@ const CMP = {
   const glider = $(".nav-glider", bar), links = $$("a", bar);
   // which tab each part of the page belongs to
   const owner = { films: "#films", wallpapers: "#films", features: "#films", numbers: "#films", manifesto: "#films", arc: "#films",
-    compare: "#compare", bench: "#bench", privacy: "#privacy", keys: "#privacy", faq: "#faq" };
+    compare: "#compare", claude: "#films", everywhere: "#films", cmd: "#films", bench: "#bench", privacy: "#privacy", keys: "#privacy", faq: "#faq" };
   const place = (a) => {
     for (const l of links) l.setAttribute("aria-current", String(l === a));
     bar.classList.toggle("has-current", !!a);

@@ -996,3 +996,28 @@ html { scroll-padding-top: 88px; }
 .foot-brand { display: flex; flex-direction: column; align-items: flex-start; }
 .foot-base a { color: inherit; }
 .btn[hidden] { display: none; }
+
+/* ---------- 2026-12-18: what came after the first site (Claude in Folio, phone + Folio Sync, command bar).
+   Same shape as .bench: words on one side, a real screenshot of the released build on the other; they alternate. ---------- */
+.nw { scroll-snap-align: center; min-height: calc(100svh - 96px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: center; align-content: center; padding: 8px 0; }
+.nw-flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.nw-flip .nw-say { order: 2; }
+.nw-say h2 { font-size: var(--step-head); margin-bottom: 18px; }
+.nw-say .say { max-width: 30ch; }
+.nw-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; max-width: 34ch; }
+.nw-list li { font-size: var(--step-body); line-height: 1.45; color: var(--ink); padding-inline-start: 18px; position: relative; }
+.nw-list li::before { content: ""; position: absolute; inset-inline-start: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transition: background-color 1.2s var(--ease); }
+.nw-list b { font-weight: 600; }
+.nw-links { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.nw-links a:not(.btn) { color: var(--ink); text-underline-offset: 3px; }
+.nw-shot { margin: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px -30px rgb(0 0 0 / .6); background: #1b1d22; }
+.nw-shot img { display: block; width: 100%; height: auto; }
+.nw-card { justify-self: center; max-width: 640px; width: 100%; }
+@media (max-width: 860px) {
+  .nw { grid-template-columns: 1fr; min-height: 0; padding: 56px 0 8px; gap: 24px; }
+  .nw-flip { grid-template-columns: 1fr; }
+  .nw-flip .nw-say { order: 0; }
+}
+.nw-say .say { margin-bottom: 0; }
+/* 4 layouts (Island added 2026-12-18) must fit a 360 px phone */
+@media (max-width: 430px) { #ctlLayout { max-width: 100%; } #ctlLayout button { padding-inline: 11px; font-size: .9rem; } }
