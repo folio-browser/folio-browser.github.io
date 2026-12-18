@@ -1021,3 +1021,5 @@ html { scroll-padding-top: 88px; }
 .nw-say .say { margin-bottom: 0; }
 /* 4 layouts (Island added 2026-12-18) must fit a 360 px phone */
 @media (max-width: 430px) { #ctlLayout { max-width: 100%; } #ctlLayout button { padding-inline: 11px; font-size: .9rem; } }
+.nw-phone img { width: 100%; height: auto; display: block; border: 0; box-shadow: none; background: none; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); }
+.nw-shot.nw-phone { background: none; box-shadow: none; border-radius: 0; overflow: visible; justify-self: center; max-width: 560px; width: 100%; }
