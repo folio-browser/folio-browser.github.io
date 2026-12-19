@@ -293,9 +293,9 @@ setTimeout(() => { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeco
   const REL = "https://github.com/folio-browser/desktop/releases";
   // Windows is live since 2026-11-28 (publish-windows.sh set WIN_READY and the exact-tag link). false = "coming soon", no dead link.
   const WIN_READY = true;
-  const win = WIN_READY ? { href: REL + "/download/v162.0.1/Folio-Setup.exe", label: "Download for Windows" }
+  const win = WIN_READY ? { href: REL + "/download/v0.4.1b/Folio-Setup.exe", label: "Download for Windows" }
     : { href: "#download", label: "Windows version coming soon" };
-  const lin = { href: REL + "/download/v162.0.1/Folio-linux-x86_64.tar.xz", label: "Download for Linux" };
+  const lin = { href: REL + "/download/v0.4.1b/Folio-linux-x86_64.tar.xz", label: "Download for Linux" };
   const [main, other] = isLinux ? [lin, win] : [win, lin];
   $("#dlMain").href = main.href; $("#dlMain").textContent = main.label;
   // Like Zen: one button for the system you're on; the other one is a quiet line, not a second button.

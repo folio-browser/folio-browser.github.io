@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <updates>
-  <update type="minor" displayVersion="162.0.1" appVersion="162.0.1" platformVersion="162.0.1" buildID="20261218181841" detailsURL="https://github.com/folio-browser/desktop/releases/tag/v162.0.1">
-    <patch type="partial" URL="https://github.com/folio-browser/desktop/releases/download/v162.0.1/Folio-162.0.1-linux-x86_64.partial-from-20261216223259.mar" hashFunction="sha512" hashValue="e82de55fa8e33aa5dc5edc165c5de2984368dcecf55af5cceec04ae6a2e29c5ad6565633cd9122df47f086261ccda683c1e17f34d59da4ffcfdbd789d65aba13" size="30000726"/>
-    <patch type="complete" URL="https://github.com/folio-browser/desktop/releases/download/v162.0.1/Folio-162.0.1-linux-x86_64.complete.mar" hashFunction="sha512" hashValue="71e086a799ca5e733bc145c94378b0981ca66d7c365c632a51a6f7b6f587e215a43fd152c7232d692d8188cea715dc67a39b014f53f630e8012916778b63ff79" size="107367677"/>
+  <update type="minor" displayVersion="162.0.1" appVersion="162.0.1" platformVersion="162.0.1" buildID="20261219040432" detailsURL="https://github.com/folio-browser/desktop/releases/tag/v0.4.1b">
+    <patch type="partial" URL="https://github.com/folio-browser/desktop/releases/download/v0.4.1b/Folio-162.0.1-linux-x86_64.partial-from-20261216223259.mar" hashFunction="sha512" hashValue="6e8456f48c4dadfaacbf0bcc58fcaafaea37927259d7dfc9110595233a2f6545bf969b4833bd62b6e01409641758ebea9cbdd00d0ddb3a3c2d9bb94e55a1c261" size="30074850"/>
+    <patch type="complete" URL="https://github.com/folio-browser/desktop/releases/download/v0.4.1b/Folio-162.0.1-linux-x86_64.complete.mar" hashFunction="sha512" hashValue="c066ecc00915cf0956c8e6605292320f9a6a8ecee00c5af88fd19a3d59459f9a5132490ed983fbea0d807d0b265ac670ff9e6ad8e1b3e1156b2777640571aaa1" size="107382605"/>
   </update>
 </updates>
