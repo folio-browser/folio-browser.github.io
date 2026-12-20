@@ -137,7 +137,7 @@ async function run() {
   const spots = small.matches ? [[.3, .55], [.7, .4], [.5, .65]].map(([x, y]) => () => [innerWidth * x, innerHeight * y]) : null;
   for (const [i, k] of ["stars", "dnieper", "sand"].entries()) {
     const b = $(`#dots [data-k=${k}]`); if (!await glide(spots || C.contains("shut") ? (spots || [() => [innerWidth / 2, innerHeight / 2]])[i % (spots?.length || 1)]() : mid(b), id)) return;
-    ptr.animate([{ scale: 1 }, { scale: .8 }, { scale: 1 }], { duration: 260, easing: "ease-out" }); if (!pinned) paint(k, pos); await wait(1500); if (claude !== id) return;
+    ptr.firstChild.animate([{ scale: 1 }, { scale: .8 }, { scale: 1 }], { duration: 260, easing: "ease-out" }); if (!pinned) paint(k, pos); await wait(1500); if (claude !== id) return;
   }
   await glide([innerWidth * .62, innerHeight * .55], id); await wait(1600); if (claude === id) stop();
 }
