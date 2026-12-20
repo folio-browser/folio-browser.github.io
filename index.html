@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=f969e9e26d">
+<link rel="stylesheet" href="style.css?v=7e0b4d1f46">
 </head>
 <body>
 <!-- The nav floats over the whole page, centred, all the way down (2026-11-27, Sammy: "make it stay on longer, center it,
@@ -256,10 +256,10 @@
   <section class="nw nw-flip" id="everywhere" aria-label="Folio on your phone, and Folio Sync">
     <div class="nw-say">
       <h2>On your phone too.</h2>
-      <p class="say">Folio for Android has the sidebar, spaces, folders, Zen, site colors and the same blockers. It updates itself.</p>
-      <ul class="nw-list">
-        <li><b>Folio Sync.</b> Scan the code once. Spaces, essentials and bookmarks follow you, both ways.</li>
-        <li><b>No account.</b> Everything is encrypted before it leaves your device.</li>
+      <p class="say nw-hype">The sidebar, spaces, folders and blockers. In your pocket.</p>
+      <ul class="nw-chips">
+        <li><i style="--i:url(img/icons/lucide-refresh-cw.svg)"></i><b>Folio Sync</b><span>Scan once. Both ways.</span></li>
+        <li><i style="--i:url(img/icons/lucide-lock.svg)"></i><b>No account</b><span>Encrypted before it leaves.</span></li>
       </ul>
       <p class="nw-links"><a class="btn" href="https://github.com/folio-browser/android/releases/download/v0.2b/Folio-android.apk">Folio for Android</a> <a href="changelog-phone.html">What’s in it</a></p>
     </div>
@@ -271,11 +271,11 @@
   <section class="nw" id="cmd" aria-label="The command bar">
     <div class="nw-say">
       <h2>Ctrl K, then anything.</h2>
-      <p class="say">One box for every action, every tab in every space, and search.</p>
-      <ul class="nw-list">
-        <li><b>Folders.</b> Group tabs. New tabs follow you in.</li>
-        <li><b>Auto-archive.</b> Old tabs tidy themselves away, ready to restore.</li>
-        <li><b>Your own new tab.</b> Your picture, your page, or nothing at all.</li>
+      <p class="say nw-hype">One box for every action, tab and search.</p>
+      <ul class="nw-chips">
+        <li><i style="--i:url(img/icons/lucide-folder.svg)"></i><b>Folders</b><span>New tabs follow you in.</span></li>
+        <li><i style="--i:url(img/icons/lucide-archive.svg)"></i><b>Auto-archive</b><span>Old tabs tidy away.</span></li>
+        <li><i style="--i:url(img/icons/lucide-image.svg)"></i><b>Your new tab</b><span>Your picture, or nothing.</span></li>
       </ul>
     </div>
     <figure class="nw-shot">
@@ -286,7 +286,7 @@
   <section class="bench" id="bench" aria-label="Where Folio is light, and where it is not">
     <div class="bn-say">
       <h2>Light where it counts. Honest about the rest.</h2>
-      <p class="say">We measured Folio against eight browsers on one laptop. Here’s where it wins, where it doesn’t, and why.</p>
+      <p class="say nw-hype">Measured against eight browsers. Wins and losses.</p>
       <p class="note">Memory with eight busy sites open, median of 5 rounds, December 4, 2026, Linux with a real GPU. Shorter is better. Your computer will differ. <a href="benchmarks.html">Method, raw data and scripts</a>.</p>
     </div>
     <div class="bn-chart" role="table" aria-label="Memory in MB with eight sites open, nine browsers">
@@ -331,23 +331,23 @@
 
   <section class="wins" id="wins" aria-label="Where Folio wins">
     <h2>Where Folio wins</h2>
-    <ul class="win-list">
-      <li><b>The lightest Firefox-based browser.</b> 1,136 MB with eight sites open: less than Firefox (1,200), LibreWolf (1,215) and Zen (1,309).</li>
-      <li><b>Video.</b> On Linux at 360p, Folio used 948 MB and 7% of one CPU core; Helium used 1,356 MB and 31%. On Windows 11, 11 to 23% less memory than Helium.</li>
-      <li><b>Everyday CPU.</b> A video plus nine sites: 80% of one core for Folio, 114% for Helium. Less fan, more battery.</li>
-      <li><b>Long sessions.</b> Tabs you haven’t touched for 30 minutes go to sleep. After 35 minutes with ten tabs, Folio used 617 MB and Helium 727 (in 2 of 3 rounds).</li>
-      <li><b>Ads gone before they load.</b> About 90% fewer ad and tracker requests than Firefox (24 vs 244 on the same pages), built in, no extension. Not limited by Chrome’s new extension rules.</li>
+    <ul class="stat-grid">
+      <li><strong>90%</strong><b>fewer ad requests</b><span>24 vs 244 on the same pages. Built in.</span></li>
+      <li><strong>7%</strong><b>CPU on video</b><span>of one core. Helium used 31%.</span></li>
+      <li><strong>1,136 MB</strong><b>lightest Firefox-based</b><span>Firefox 1,200. Zen 1,309.</span></li>
+      <li><strong>80%</strong><b>everyday CPU</b><span>Helium used 114%. Less fan, more battery.</span></li>
+      <li><strong>617 MB</strong><b>after 35 minutes</b><span>Helium 727. Idle tabs fall asleep.</span></li>
     </ul>
   </section>
 
   <section class="wins heavy" id="heavy" aria-label="Why Folio can look heavy at first">
     <h2>“Why is Folio using so much?”</h2>
-    <ul class="win-list">
-      <li><b>Many links opened at once.</b> When another app hands Folio ten links in one go, Folio loads them all right away: 1,526 MB in the first two minutes, against Helium’s 728. Tabs you restore or open by clicking load the normal way, and untouched tabs fall asleep later.</li>
-      <li><b>Count every process.</b> Folio’s main process also paints the screen. Chromium does that in a separate GPU process, so compare the total, not one row in Task Manager.</li>
-      <li><b>Many busy sites.</b> With lots of heavy pages open, Chrome, Helium and Brave use less memory than Folio. That’s the price of Firefox’s engine, which every Firefox-based browser pays.</li>
-      <li><b>Some animations.</b> Endless page animations, like Wikipedia’s pulsing dot, cost Firefox’s engine about twice the CPU Chromium spends.</li>
-    </ul>
+    <div class="heavy-list">
+      <details><summary>Many links opened at once</summary><p>When another app hands Folio ten links in one go, it loads them all right away: 1,526 MB in the first two minutes, against Helium’s 728. Tabs you restore or open by clicking load the normal way, and untouched tabs fall asleep later.</p></details>
+      <details><summary>Count every process</summary><p>Folio’s main process also paints the screen. Chromium does that in a separate GPU process, so compare the total, not one row in Task Manager.</p></details>
+      <details><summary>Many busy sites</summary><p>With lots of heavy pages open, Chrome, Helium and Brave use less memory than Folio. That’s the price of Firefox’s engine, which every Firefox-based browser pays.</p></details>
+      <details><summary>Some animations</summary><p>Endless page animations, like Wikipedia’s pulsing dot, cost Firefox’s engine about twice the CPU Chromium spends.</p></details>
+    </div>
   </section>
 
   <section class="privacy" id="privacy">
