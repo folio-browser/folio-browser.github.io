@@ -175,4 +175,8 @@ for (const t of $$("main h1, main h2, main h3, main .lead, .film p")) {
 for (const t of $$("main .chips, main .stats, main .log, main .picks, main details, main .btn, main .shot:not(video), main .note, #orbit")) if (!t.closest("#ideas, .film")) t.classList.add("rv");
 const io = new IntersectionObserver(es => es.forEach(e => { for (const x of [e.target, ...$$(".rv, .film", e.target)]) x.classList.toggle("in", e.isIntersecting); }), { rootMargin: "0px 0px -12% 0px" });
 for (const t of $$("main section > *, .film, .film > div, main details, main .rv")) io.observe(t);
+// films fetch a screen early and only reveal once a frame is ready
+const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const v = e.target, f = v.closest(".film"); near.unobserve(v);
+  const ok = () => f.classList.add("ready"); const p = new Image(); p.onload = ok; p.src = v.poster; v.preload = "auto"; v.addEventListener("loadeddata", ok, { once: true }); v.load(); }), { rootMargin: "120% 0px" });
+$$(".film video").forEach(v => near.observe(v));
 track();
