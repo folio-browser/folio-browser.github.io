@@ -120,17 +120,24 @@ let q = 0; const tick = () => { q ||= requestAnimationFrame(() => { q = 0; track
 addEventListener("scroll", tick, { passive: true }); addEventListener("resize", tick); new ResizeObserver(tick).observe($("main"));
 // Claude takes over the window's own buttons: it picks wallpapers while you watch. Scrolling stays yours.
 const ptr = $("#ptr"); let pos = [0, 0], done = false;
-function stop() { if (!claude) return; claude = 0; C.remove("run"); ptr.getAnimations().forEach(a => a instanceof CSSTransition || a.pause()); setTimeout(() => { if (!claude) { ptr.style.visibility = "hidden"; } }, calm ? 0 : 420); }
-async function glide(to, id) {
-  const d = Math.hypot(to[0] - pos[0], to[1] - pos[1]), a = pos; pos = to;
-  await ptr.animate([{ transform: `translate(${a[0]}px,${a[1]}px)` }, { transform: `translate(${(a[0] + to[0]) / 2 + d * .06}px,${(a[1] + to[1]) / 2 - d * .1}px)`, easing: "ease-out" }, { transform: `translate(${to[0]}px,${to[1]}px)` }], { duration: 450 + d * .8, easing: "ease-in", fill: "forwards" }).finished.catch(() => {}); ptr.style.transform = `translate(${to[0]}px,${to[1]}px)`; return claude === id;
+function stop() { if (!claude) return; claude = 0; C.remove("run"); setTimeout(() => { if (!claude) { ptr.style.visibility = "hidden"; } }, calm ? 0 : 420); }
+// one smooth curve per move, drawn frame by frame (keyframe chains jerked at their joins)
+function glide(to, id) {
+  const a = pos, d = Math.hypot(to[0] - a[0], to[1] - a[1]), dur = 650 + d * .95, c = [(a[0] + to[0]) / 2 - (to[1] - a[1]) * .18, (a[1] + to[1]) / 2 + (to[0] - a[0]) * .18], t0 = performance.now();
+  return new Promise(done => { (function f(now) {
+    if (claude !== id) return done(false);
+    const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2, u = 1 - e;
+    pos = [u * u * a[0] + 2 * u * e * c[0] + e * e * to[0], u * u * a[1] + 2 * u * e * c[1] + e * e * to[1]];
+    ptr.style.transform = `translate(${pos[0]}px,${pos[1]}px)`;
+    k < 1 ? requestAnimationFrame(f) : done(true);
+  })(t0); });
 }
 async function run() {
   if (claude || done || calm) return; done = true; const id = claude = Date.now(); C.add("run"); ptr.style.visibility = "visible"; pos = [innerWidth + 20, innerHeight * .4]; ptr.getAnimations().forEach(a => a instanceof CSSTransition || a.cancel()); ptr.style.transform = `translate(${pos[0]}px,${pos[1]}px)`;
   const spots = small.matches ? [[.3, .55], [.7, .4], [.5, .65]].map(([x, y]) => () => [innerWidth * x, innerHeight * y]) : null;
   for (const [i, k] of ["stars", "dnieper", "sand"].entries()) {
     const b = $(`#dots [data-k=${k}]`); if (!await glide(spots || C.contains("shut") ? (spots || [() => [innerWidth / 2, innerHeight / 2]])[i % (spots?.length || 1)]() : mid(b), id)) return;
-    ptr.animate([{ scale: 1 }, { scale: .75 }, { scale: 1 }], 240); if (!pinned) paint(k, pos); await wait(1500); if (claude !== id) return;
+    ptr.animate([{ scale: 1 }, { scale: .8 }, { scale: 1 }], { duration: 260, easing: "ease-out" }); if (!pinned) paint(k, pos); await wait(1500); if (claude !== id) return;
   }
   await glide([innerWidth * .62, innerHeight * .55], id); await wait(1600); if (claude === id) stop();
 }
