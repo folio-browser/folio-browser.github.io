@@ -3,3 +3,4 @@ Icons used on folio-browser.github.io (downloaded 2026-12-16, unmodified):
 - linux.svg, kofi.svg, reddit.svg, github.svg: Simple Icons 13.21.0, CC0 1.0, https://simpleicons.org (brand marks belong to their owners)
 - discord.svg: Simple Icons (latest via jsDelivr, 2026-12-17), CC0 1.0
 - windows.svg: Devicon v2.16.0 (windows8-original), MIT License, https://devicon.dev (Windows is a trademark of Microsoft)
+- lucide-{plug-zap,mouse-pointer-click,eye,lock}.svg: Lucide 0.468.0, ISC (2026-12-20)
