@@ -88,7 +88,7 @@ const TURN = ["stars", "sunset", "lake", "sand", "dnieper", "stars", "lake"], FI
 let level = 0, spin = 0, size = 1, loop = 0, then = 0, flip = null, full = 0;
 const corePos = () => { const b = stick.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height * (small.matches ? .56 : .63)]; };
 function say(n, quick) {   // the title changes with the same circle that brings the wallpaper
-  if (n === level) return; const from = says[level], to = says[n]; level = n; flip?.forEach(f => f.cancel()); flip = null;
+  if (n === level) return; const from = says[level], to = says[n]; level = n; stick.classList.toggle("done", n === 6); if (n === 6 && !quick) core.animate([{ scale: 1 }, { scale: 1.45 }, { scale: .92 }, { scale: 1 }], { duration: 900, easing: "cubic-bezier(.2,.8,.3,1)" }); flip?.forEach(f => f.cancel()); flip = null;
   says.forEach(e => { e.className = e === to ? "say in" : e === from && !quick ? "say out" : "say"; });
   if (active === ideas && !pinned) paint(TURN[n], corePos());
   if (quick) return; const [x, y] = corePos(), b = stick.getBoundingClientRect(), R0 = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
