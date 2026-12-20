@@ -85,7 +85,7 @@ function track() {
 // Every browser gets its own moment: scrolling decides whose turn it is, the pull itself always plays at its own pace, one after another.
 const ideas = $("#ideas"), stick = $(".stick"), figs = $$("#orbit figure"), core = $(".core"), says = $$(".say"), cl = t => Math.min(1, Math.max(0, t)), ease = t => t * t * (3 - 2 * t);
 const TURN = ["stars", "sunset", "lake", "sand", "dnieper", "stars", "lake"], FIRST = .45, STEP = .7, PULL = .95, a = figs.map(() => 0);
-let level = 0, spin = 0, size = 1, loop = 0, then = 0, flip = null, full = 0;
+let clock = 0, level = 0, spin = 0, size = 1, loop = 0, then = 0, flip = null, full = 0;
 const corePos = () => { const b = stick.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height * (small.matches ? .56 : .63)]; };
 function say(n, quick) {   // the title changes with the same circle that brings the wallpaper
   if (n === level) return; const from = says[level], to = says[n]; level = n; stick.classList.toggle("done", n === 6); if (n === 6 && !quick) core.animate([{ scale: 1 }, { scale: 1.45 }, { scale: .92 }, { scale: 1 }], { duration: 900, easing: "cubic-bezier(.2,.8,.3,1)" }); flip?.forEach(f => f.cancel()); flip = null;
@@ -97,7 +97,7 @@ function say(n, quick) {   // the title changes with the same circle that brings
   flip[1].finished.then(() => { from.className = from === says[level] ? "say in" : "say"; }, () => {});
 }
 function orbit(now) {
-  const b = stick.getBoundingClientRect(), p = -ideas.getBoundingClientRect().top / innerHeight, dt = then ? Math.min(.05, (now - then) / 1000) : 0; then = now; spin += dt * .09;
+  const b = stick.getBoundingClientRect(), r = ideas.getBoundingClientRect(), dt = then ? Math.min(.05, (now - then) / 1000) : 0, seen = r.top < innerHeight * .35 && r.bottom > innerHeight * .65; clock = seen ? clock + dt * .44 : r.top > innerHeight || r.bottom < 0 ? 0 : clock; const p = clock; then = now; spin += dt * .09;
   const cy = b.height * (small.matches ? .56 : .63), rx = Math.min(b.width * .36, 470), ry = Math.min(b.height * .25, rx * (small.matches ? 1.35 : .95));
   let got = 0;
   figs.forEach((f, i) => {
