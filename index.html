@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,10 +13,10 @@
 <meta property="og:url" content="https://folio-browser.github.io/">
 <meta property="og:image" content="https://folio-browser.github.io/brand/folio-social.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Folio", "alternateName": "Folio browser", "description": "Folio is a free, open-source web browser built on Firefox (Gecko), with a sidebar, spaces, a built-in ad blocker and colors taken from your wallpaper.", "url": "https://folio-browser.github.io/", "applicationCategory": "BrowserApplication", "operatingSystem": "Windows, Linux", "softwareVersion": "0.3b", "license": "https://www.mozilla.org/en-US/MPL/2.0/", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/folio-browser/desktop/releases", "codeRepository": "https://github.com/folio-browser/desktop", "image": "https://folio-browser.github.io/brand/folio-icon-256.png", "author": {"@type": "Person", "name": "Sammy", "url": "https://github.com/SammyNashed"}, "publisher": {"@id": "https://folio-browser.github.io/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://folio-browser.github.io/#org", "name": "Folio", "url": "https://folio-browser.github.io/", "logo": "https://folio-browser.github.io/brand/folio-icon-256.png", "sameAs": ["https://github.com/folio-browser", "https://www.reddit.com/r/FolioBrowser/", "https://discord.gg/NCdM68y3Xa"]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Folio", "alternateName": "Folio browser", "description": "Folio is a free, open-source web browser built on Firefox (Gecko), with a sidebar, spaces, a built-in ad blocker and colors taken from your wallpaper.", "url": "https://folio-browser.github.io/", "applicationCategory": "BrowserApplication", "operatingSystem": "Windows, Linux, Android", "softwareVersion": "0.4.1b", "license": "https://www.mozilla.org/en-US/MPL/2.0/", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/folio-browser/desktop/releases", "codeRepository": "https://github.com/folio-browser/desktop", "image": "https://folio-browser.github.io/brand/folio-icon-256.png", "author": {"@type": "Person", "name": "Sammy", "url": "https://github.com/SammyNashed"}, "publisher": {"@id": "https://folio-browser.github.io/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://folio-browser.github.io/#org", "name": "Folio", "url": "https://folio-browser.github.io/", "logo": "https://folio-browser.github.io/brand/folio-icon-256.png", "sameAs": ["https://github.com/folio-browser", "https://www.reddit.com/r/FolioBrowser/", "https://discord.gg/NCdM68y3Xa"]}]</script>
 
 <meta name="theme-color" content="#16161c">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <!-- The site draws its own dark look: Dark Reader (the extension, and Folio's built-in pages add-on) must leave it alone.
      2026-11-27: it re-tinted every text with the wallpaper accent and dropped the stage's pictures. -->
 <meta name="darkreader-lock">
@@ -24,471 +24,103 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7e0b4d1f46">
+<link rel="preload" as="image" href="img/paint-lake.webp">
+<style>
+@property --ac{syntax:"<color>";inherits:true;initial-value:#7fb2d6}
+@property --r{syntax:"<length>";inherits:false;initial-value:9999px}
+@property --side{syntax:"<color>";inherits:true;initial-value:#151c24}
+:root{--w:260px;--text:#f2f0f6;--mut:rgba(242,240,246,.72);--sf:rgb(255 255 255/.06);--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark;scroll-behavior:smooth;background:#10151b;scrollbar-color:rgb(255 255 255/.3) transparent}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font:400 clamp(18px,1.25vw,21px)/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit}
+h1,h2,h3{font-weight:650;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}h2{font-size:clamp(38px,4.7vw,78px)}h3{font-size:clamp(28px,2.7vw,44px)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.walls,.walls div,.dim{position:fixed;inset:0}.walls{z-index:-2}.walls div{background:center/cover}.dim{z-index:-1;background:color-mix(in srgb,var(--side) 88%,black);opacity:0;transition:opacity .9s}.deep .dim{opacity:.6}
+.ic{display:block;width:16px;height:16px;background:currentColor;mask:var(--i) center/contain no-repeat;flex:none}
+/* sidebar: sizes from Folio's browser-shared.css */
+#side{position:fixed;z-index:5;inset:0 auto 0 0;width:var(--w);padding:8px 9px 8px 8px;display:flex;flex-direction:column;font-size:13px;line-height:1.3;background:color-mix(in srgb,var(--side) 46%,transparent);border-right:1px solid rgb(255 255 255/.07);transition:transform .42s var(--ease)}
+.top{display:flex;justify-content:space-between;height:34px}.sb{appearance:none;border:0;background:none;width:34px;height:30px;border-radius:8px;display:grid;place-items:center;cursor:pointer}.sb:hover{background:rgb(255 255 255/.1)}
+.addr{height:34px;margin:6px 0 8px;border-radius:17px;display:flex;align-items:center;gap:9px;padding:0 13px;background:rgb(0 0 0/.34);font-size:14px;white-space:nowrap;overflow:hidden}.addr .ic{width:14px;height:14px;color:var(--ac)}.addr b{font-weight:400;color:var(--mut)}
+.ess{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid rgb(255 255 255/.12)}.ess a{height:56px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--e) 34%,rgb(255 255 255/.08));transition:filter .2s,scale .3s var(--ease)}.ess a:hover{filter:brightness(1.25)}.ess a:active{scale:.96}.ess .ic{width:24px;height:24px;color:#fff}
+.sp{display:flex;align-items:center;gap:8px;padding:8px 10px 6px 14px;font-weight:600;color:color-mix(in srgb,var(--ac) 55%,var(--text))}
+#tabs{position:relative;overflow-y:auto;scrollbar-width:none;flex:1;min-height:0}#tabs a{position:relative;display:flex;align-items:center;gap:11px;height:34px;margin-bottom:2px;padding:0 10px;border-radius:8px;text-decoration:none}#tabs a:hover{background:rgb(255 255 255/.08)}#tabs .ic{color:var(--mut)}#tabs a.on .ic{color:var(--ac)}#tabs a:focus-visible{outline-offset:-2px}
+#sel{position:absolute;inset:0 0 auto;height:34px;border-radius:8px;background:rgb(255 255 255/.17);transition:transform .45s var(--ease)}
+.bot{display:flex;align-items:center;justify-content:space-between;padding-top:6px}.dots{display:flex;gap:2px}.dots button,.dots label{appearance:none;border:0;background:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;cursor:pointer;transition:background .2s}.dots button:hover,.dots label:hover{background:rgb(255 255 255/.12)}.dots i{width:9px;height:9px;border-radius:50%;background:var(--d);transition:scale .3s var(--ease)}.dots .on{background:color-mix(in srgb,var(--ac) 22%,transparent);box-shadow:inset 0 0 0 1.5px var(--ac)}.dots .on i{scale:1.1}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label:has(:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+#open{position:fixed;z-index:6;left:10px;top:9px;opacity:0;pointer-events:none;background:rgb(0 0 0/.45);transition:opacity .3s}.shut #open{opacity:1;pointer-events:auto}.shut #side{transform:translateX(-101%);visibility:hidden;transition:transform .42s var(--ease),visibility 0s .42s}
+main{margin-left:var(--w);transition:margin .42s var(--ease)}.shut main{margin-left:0}
+section{position:relative;min-height:100svh;align-content:center;padding:clamp(90px,15svh,170px) clamp(24px,5vw,96px);max-width:1640px;margin:auto}.lead{font-size:clamp(20px,1.6vw,27px);line-height:1.4;color:#fff;max-width:34em}h2+.lead,h3+p{margin-top:18px}.note{font-size:15px;color:var(--mut)}.note a{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 30px;border-radius:30px;background:#fff;color:#15161b;text-decoration:none;font-weight:650;font-size:20px;transition:scale .3s var(--ease);border:0;cursor:pointer}.btn:hover{scale:1.04}.btn .ic{width:20px;height:20px}
+#home{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px;padding-block:60px;text-shadow:0 2px 26px rgb(0 0 0/.5)}#home .btn{text-shadow:none;margin-top:8px}
+.mark{width:clamp(96px,17svh,150px);aspect-ratio:1;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 42%,white),var(--ac) 58%,color-mix(in srgb,var(--ac) 78%,black));mask:url(assets/folio-mark.svg) center/contain no-repeat}
+#home h1{font-size:clamp(46px,6.6vw,112px);letter-spacing:-.04em}
+#ideas{height:560svh;align-content:start;padding:0;max-width:none}.stick{position:sticky;top:0;height:100svh;overflow:clip;text-align:center}
+.say{position:absolute;inset:0;padding:clamp(70px,12svh,130px) 5% 0;font-size:clamp(38px,4.5vw,84px);font-weight:650;letter-spacing:-.035em;line-height:1.04;text-wrap:balance;visibility:hidden}.say.in,.say.out{visibility:visible}
+.say.in{mask:radial-gradient(circle at var(--x,50%) var(--y,50%),#000 calc(var(--r) - 1px),transparent var(--r))}.say.out{mask:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent calc(var(--r) - 1px),#000 var(--r))}
+#orbit>*{position:absolute;left:50%;top:0;will-change:transform}#orbit figure{width:150px;margin:-50px -75px;display:grid;justify-items:center;gap:12px;font-weight:600;font-size:20px}#orbit figure img{width:clamp(64px,6.4vw,100px);aspect-ratio:1;object-fit:contain}#orbit .core{width:clamp(104px,10vw,150px);margin:calc(clamp(104px,10vw,150px)/-2);z-index:1}
+.calm#ideas,.calm .stick{height:auto;position:relative}.calm .say{position:static;visibility:visible;mask:none;padding:20px}.calm #orbit{display:none}
+.film{min-height:88svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(28px,4vw,72px);align-items:center}.film.r{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}.film.r>div{order:2}.shot{width:100%;height:auto;border-radius:14px;box-shadow:0 30px 80px rgb(0 0 0/.45)}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}.picks button,.picks label{position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;aspect-ratio:16/9;overflow:hidden;cursor:pointer;background:center/cover;text-align:left;box-shadow:inset 0 0 0 1px rgb(255 255 255/.18);transition:scale .4s var(--ease)}.picks button:hover,.picks label:hover{scale:1.02}.picks span{position:absolute;left:14px;bottom:12px;font-weight:600;padding:5px 13px;border-radius:99px;background:rgb(0 0 0/.6);font-size:16px}.picks .on{box-shadow:0 0 0 3px #fff}.picks label{display:grid;place-items:center;background-color:rgb(255 255 255/.1)}.picks label .ic{width:34px;height:34px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 34px;margin:38px 0 48px}.chips li{display:grid;gap:3px}.chips .ic{width:26px;height:26px;color:var(--ac);margin-bottom:8px}.chips b{font-weight:650}.chips span{color:var(--mut);font-size:17px}
+#phone{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}#phone .chips{grid-template-columns:1fr 1fr}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:52px 0 34px}.stats strong{display:block;font-size:clamp(50px,6.6vw,112px);letter-spacing:-.05em;line-height:1;color:color-mix(in srgb,var(--ac) 70%,white)}.stats b{display:block;margin-top:12px}.stats span{color:var(--mut);font-size:17px}
+.log{margin:44px 0 26px;columns:2;column-gap:5vw}.log li{break-inside:avoid;display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid rgb(255 255 255/.14);font-size:17px}.log s{text-decoration-color:var(--ac);text-decoration-thickness:2px}.log span{color:var(--mut);text-align:right}
+details{border-bottom:1px solid rgb(255 255 255/.16)}summary{cursor:pointer;padding:20px 0;font-size:clamp(20px,1.6vw,26px);font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}summary .ic{transition:rotate .3s var(--ease)}details[open] .ic{rotate:180deg}details p{padding:0 0 24px;max-width:60ch}#faq h2{margin-bottom:30px}
+#download{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px;text-shadow:0 2px 26px rgb(0 0 0/.5)}#download h2{font-size:clamp(54px,8.4vw,140px);letter-spacing:-.045em}#download .btn{min-height:74px;padding:0 42px;font-size:25px;border-radius:37px;text-shadow:none}#download .mark{width:96px}#download nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin-top:16px;font-size:17px}
+/* Claude */
+#glow{position:fixed;inset:0 0 0 var(--w);z-index:4;pointer-events:none;opacity:0;transition:opacity .6s;box-shadow:inset 0 0 0 2px #d97757,inset 0 0 60px rgb(217 119 87/.42)}.shut #glow{left:0}.run #glow{opacity:1}
+#pill{position:fixed;z-index:7;bottom:22px;left:calc(50% + var(--w)/2);translate:-50% 90px;visibility:hidden;display:flex;align-items:center;gap:14px;padding:6px 6px 6px 18px;border-radius:99px;background:#1b1917;font-weight:600;font-size:16px;white-space:nowrap;transition:translate .5s var(--ease),visibility .5s}.run #pill{translate:-50% 0;visibility:visible}#pill button{border:0;border-radius:99px;background:#3d3732;padding:9px 18px;cursor:pointer}
+#ptr{position:fixed;z-index:8;left:0;top:0;width:30px;height:30px;pointer-events:none;opacity:0;transition:opacity .4s;background:url(img/icons/pointer-claude.svg) center/contain no-repeat;filter:drop-shadow(0 3px 8px rgb(0 0 0/.45))}.run #ptr{opacity:1}
+#bar,#veil{display:none}
+@media(max-width:1180px){.chips{grid-template-columns:1fr 1fr}.film,.film.r{grid-template-columns:1fr}.film.r>div{order:0}}
+@media(max-height:700px){.ess a{height:42px}}
+@media(max-width:820px){:root{--w:0px}#side{width:min(300px,82vw);background:color-mix(in srgb,var(--side) 96%,transparent);transform:translateX(-101%);visibility:hidden;transition:transform .42s var(--ease),visibility 0s .42s;font-size:16px;z-index:10;padding-bottom:16px}.drawer #side{transform:none;visibility:visible;transition:transform .42s var(--ease)}#side .addr,#open{display:none}#tabs a,#sel{height:44px}
+#veil{display:block;position:fixed;inset:0;z-index:9;background:rgb(0 0 0/.5);opacity:0;pointer-events:none;transition:opacity .3s}.drawer #veil{opacity:1;pointer-events:auto}
+#bar{position:fixed;z-index:8;left:12px;right:12px;bottom:12px;height:58px;border-radius:29px;display:flex;align-items:center;gap:8px;padding:0 8px;background:#17191d}#bar .addr{flex:1;height:42px;margin:0;border-radius:21px;background:rgb(255 255 255/.1);font-size:16px}#bar a,#bar button{border:0;background:none;width:44px;height:44px;border-radius:22px;display:grid;place-items:center}#bar .ic{width:21px;height:21px}#bar .n{width:25px;height:21px;border:2px solid;border-radius:6px;font-size:13px;font-weight:700;display:grid;place-items:center;line-height:1}
+section{padding:80px 20px}.picks{grid-template-columns:1fr 1fr}#phone,.stats{grid-template-columns:1fr}.log{columns:1}.log li{font-size:15px}.log s{overflow-wrap:anywhere}#orbit figure{font-size:16px;width:110px;margin:-40px -55px}.film{min-height:72svh}#download{padding-bottom:110px}#pill{bottom:84px}#yours label .ic{display:none}.btn{white-space:nowrap}#download .btn{font-size:21px;padding:0 30px;min-height:66px}}
+@media(prefers-reduced-motion:reduce){*,:root{transition:none!important;scroll-behavior:auto!important}}
+#tabs hr{border:0;border-top:1px solid rgb(255 255 255/.12);margin:6px 2px}
+.log h3{font-size:22px;letter-spacing:-.01em;margin:0 0 6px;break-after:avoid}.log{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px 5vw}.log li{overflow-wrap:anywhere}
+#support{min-height:auto;padding-bottom:40px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}#support h2{font-size:clamp(34px,3.4vw,56px)}.pay-tabs{display:inline-flex;gap:4px;margin:26px 0 18px;padding:4px;border-radius:99px;background:rgb(0 0 0/.4)}.pay-tabs button{border:0;background:none;border-radius:99px;padding:10px 22px;cursor:pointer}.pay-tabs [aria-selected=true]{background:rgb(255 255 255/.2)}.pay .btn{margin-top:14px;min-height:52px}.pay code{display:block;overflow-wrap:anywhere;font-size:16px;margin-top:10px}[hidden]{display:none!important}.qr{background:#fff;padding:12px;border-radius:16px}
+footer{max-width:1640px;margin:auto;padding:0 clamp(24px,5vw,96px) 40px;font-size:16px;color:#fff}footer nav{display:flex;flex-wrap:wrap;gap:8px 26px;padding:26px 0 18px;border-top:1px solid rgb(255 255 255/.25)}footer details{border:0}footer summary{font-size:16px;font-weight:400;padding:10px 0;justify-content:flex-start;gap:8px}footer details p{max-width:90ch}
+@media(max-width:820px){.log,#support{grid-template-columns:1fr}footer{padding:0 20px 100px}}
+</style>
 </head>
 <body>
-<!-- The nav floats over the whole page, centred, all the way down (2026-11-27, Sammy: "make it stay on longer, center it,
-     a bit wider"). It lives outside the column: the column's containment would pin a fixed element to it. -->
-<header class="nav">
-  <a class="wordmark" href="#top" aria-label="Folio"><img src="assets/folio-mark.svg" alt="Folio logo"><span aria-hidden="true">olio</span></a>
-  <nav class="tabs" id="navTabs" aria-label="Sections"><span class="nav-glider" aria-hidden="true"></span><a href="#films">Features</a><a href="#compare">Compare</a><a href="#bench">Benchmarks</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a><a href="changelog.html">Changelog</a><a href="#support">Support</a></nav>
-  <a class="btn btn-nav" id="navBtn" href="#download">Download</a>
-  <a class="nav-ico nav-dl" href="#download" aria-label="Download Folio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <button class="nav-ico nav-menu" id="navMenu" aria-label="Sections" aria-expanded="false" aria-controls="navTabs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    </header>
-<div class="page">
-
-  <!-- The stage: half the screen that never moves. Real Folio screenshots, one per wallpaper, and Folio built in HTML. -->
-  <aside class="stage" id="stage" aria-label="Folio, themed by the chosen wallpaper">
-    <div class="stage-wall" aria-hidden="true"></div>
-    <div class="stage-shots" id="shots" data-ui>
-      <img src="img/folio-lake.webp" data-key="lake" class="on" alt="Folio with a misty blue lake as its wallpaper: the sidebar, the F and the clock all turn blue">
-      <img src="img/folio-sunset.webp" data-key="sunset" alt="Folio with a pink sunset over the sea as its wallpaper, its F turned pink" loading="lazy">
-      <img src="img/folio-stars.webp" data-key="stars" alt="Folio with a purple night sky as its wallpaper, its F turned violet" loading="lazy">
-      <img src="img/folio-dnieper.webp" data-key="dnieper" alt="Folio with Kuindzhi's Moonlit Night on the Dnieper as its wallpaper, almost black with a green moon" loading="lazy">
-      <img src="img/folio-sand.webp" data-key="sand" alt="Folio with rippled desert sand as its wallpaper, its F turned sand-colored" loading="lazy">
-    </div>
-
-    <!-- Make it yours: real screenshots of Folio, one per layout / side / width (img/real, captured from Folio 161) -->
-    <div class="mock" id="mock" data-ui>
-      <img class="real-shot" id="realShot" src="img/real/vertical-left-wide.webp" alt="Folio in the vertical layout, sidebar on the left, wide">
-    </div>
-    <!-- Your own picture: Folio's real window (sidebar, tiles, tabs, border), lifted off the five real screenshots
-         (real/window-matte.png, see CLAUDE.md), laid over the visitor's picture; the F and clock are drawn live, tinted by it -->
-    <div class="own-win" id="ownWin" aria-hidden="true">
-      <div class="ow-tint"></div>
-      <img class="ow-matte" src="img/window-matte.webp" srcset="img/window-matte-720.webp 720w, img/window-matte.webp 1440w" sizes="(max-width: 860px) 100vw, 50vw" alt="Folio browser window with your wallpaper behind it" loading="lazy">
-      <div class="np" id="np">
-        <div class="np-mark"><div class="np-wall"></div></div>
-        <div class="np-time" id="npTime">--:--</div>
-        <div class="np-date" id="npDate"></div>
-      </div>
-    </div>
-
-    <div class="stage-films" id="stageFilms" data-ui>
-      <video data-film="spaces" src="img/feat-spaces.mp4" poster="img/feat-spaces.webp" muted loop playsinline preload="none"></video>
-      <video data-film="essentials" src="img/feat-essentials.mp4" poster="img/feat-essentials.webp" muted loop playsinline preload="none"></video>
-      <video data-film="glance" src="img/feat-glance.mp4" poster="img/feat-glance.webp" muted loop playsinline preload="none"></video>
-      <video data-film="split" src="img/feat-split.mp4" poster="img/feat-split.webp" muted loop playsinline preload="none"></video>
-    </div>
-
-    <div class="stage-bar">
-      <span id="stageCaption">Misty morning by Bohinj lake</span>
-      <span>Beta 4 · Built on Firefox 162</span>
-    </div>
-  </aside>
-
-  <!-- The reading column -->
-  <main class="column">
-
-    <section class="hero" id="top" data-stage="shot">
-      <h1 id="heroTitle">The last browser you'll try.</h1>
-      <p class="lead">The best of every browser. Private by default. Colored by your wallpaper.</p>
-      <div class="hero-row">
-        <a class="btn" href="#wallpapers" id="heroBtn">Try it with your wallpaper</a>
-        <a class="link" href="#manifesto">See why</a>
-      </div>
-    </section>
-
-    <section class="manifesto" id="manifesto" data-stage="shot">
-      <h2>Every browser has one great idea.</h2>
-      <div class="orbit" id="orbit" aria-label="Zen's Glance, Vivaldi's control, Brave's ad blocking, Opera GX's RAM limiter and Firefox's privacy, all in Folio">
-        <figure class="ob" style="--a: -90deg"><img src="img/logos/zen-128.png" alt="Zen browser logo"><figcaption>Glance</figcaption></figure>
-        <figure class="ob" style="--a: -18deg"><img src="img/logos/vivaldi-128.png" alt="Vivaldi logo"><figcaption>Control</figcaption></figure>
-        <figure class="ob" style="--a: 54deg"><img src="img/logos/brave.png" alt="Brave logo"><figcaption>No ads</figcaption></figure>
-        <figure class="ob" style="--a: 126deg"><img src="img/logos/operagx.png" alt="Opera GX logo"><figcaption>RAM limiter</figcaption></figure>
-        <figure class="ob" style="--a: 198deg"><img src="img/logos/firefox-128.png" alt="Firefox logo"><figcaption>Privacy</figcaption></figure>
-        <span class="ob-ring" aria-hidden="true"></span>
-        <img class="ob-folio" src="img/logos/folio.png" alt="Folio logo">
-        <p class="mf-end">Folio has all of them.</p>
-      </div>
-    </section>
-
-    <section class="films" id="films">
-      <div class="films-head">
-        <h2>Less clicking.</h2>
-        <p class="say">Four moves you’ll make every day.</p>
-      </div>
-      <div class="film" data-film="spaces">
-        <h3>Spaces keep work, study and home apart.</h3>
-        <p>One click, and the whole window changes with you.</p>
-        <video class="film-inline" src="img/feat-spaces.mp4" poster="img/feat-spaces.webp" muted loop playsinline preload="none" aria-label="Recording: switching between three spaces in Folio"></video>
-      </div>
-      <div class="film" data-film="essentials">
-        <h3>Essentials open a fresh tab, every time.</h3>
-        <p>Launchers, not pinned tabs. The tile always stays.</p>
-        <video class="film-inline" src="img/feat-essentials.mp4" poster="img/feat-essentials.webp" muted loop playsinline preload="none" aria-label="Recording: clicking an Essential twice opens two tabs"></video>
-      </div>
-      <div class="film" data-film="glance">
-        <h3>Peek at a link without leaving the page.</h3>
-        <p>Alt-click any link. It floats; your page stays.</p>
-        <video class="film-inline" src="img/feat-glance.mp4" poster="img/feat-glance.webp" muted loop playsinline preload="none" aria-label="Recording: a link opens in a floating Glance card"></video>
-      </div>
-      <div class="film" data-film="split">
-        <h3>Two pages, one window.</h3>
-        <p>Up to four pages, side by side.</p>
-        <video class="film-inline" src="img/feat-split.mp4" poster="img/feat-split.webp" muted loop playsinline preload="none" aria-label="Recording: two tabs open side by side in split view"></video>
-      </div>
-    </section>
-
-    <section class="showcase" id="wallpapers" data-stage="shot">
-      <h2>Your wallpaper, your browser.</h2>
-      <p class="say">Pick one. Folio recolors itself.</p>
-      <ul class="picks" id="picks">
-        <li><button data-key="lake" aria-pressed="true"><img src="img/thumb-lake.webp" alt="Blue lake wallpaper">Blue lake</button></li>
-        <li><button data-key="sunset" aria-pressed="false"><img src="img/thumb-sunset.webp" alt="Pink sunset wallpaper">Pink sunset</button></li>
-        <li><button data-key="stars" aria-pressed="false"><img src="img/thumb-stars.webp" alt="Purple night wallpaper">Purple night</button></li>
-        <li><button data-key="dnieper" aria-pressed="false"><img src="img/thumb-dnieper.webp" alt="Green moonlight wallpaper">Green moonlight</button></li>
-        <li><button data-key="sand" aria-pressed="false"><img src="img/thumb-sand.webp" alt="Desert sand wallpaper">Desert sand</button></li>
-        <li><label class="own"><input type="file" accept="image/*" id="ownFile"><span class="own-swatch" id="ownSwatch"></span>Your own picture</label></li>
-      </ul>
-      <p class="note">Your picture isn't uploaded: its colors are read in your browser with the same code Folio runs.</p>
-    </section>
-
-    <section class="features" id="features" data-stage="ui">
-      <h2>Make it yours</h2>
-      <p class="say">Every picture here is Folio itself.</p>
-      <div class="ctl">
-        <p class="ctl-name">Layout</p>
-        <div class="seg" role="radiogroup" aria-label="Layout" id="ctlLayout">
-          <button role="radio" aria-checked="true" data-v="vertical">Vertical</button>
-          <button role="radio" aria-checked="false" data-v="horizontal">Horizontal</button>
-          <button role="radio" aria-checked="false" data-v="compact">Compact</button>
-          <button role="radio" aria-checked="false" data-v="island">Island</button>
-        </div>
-        <p class="ctl-note" id="ctlLayoutNote">A sidebar with the address bar inside it. No top bar.</p>
-      </div>
-      <div class="ctl">
-        <p class="ctl-name">Sidebar</p>
-        <div class="seg" role="radiogroup" aria-label="Sidebar side" id="ctlSide">
-          <button role="radio" aria-checked="true" data-v="left">Left</button>
-          <button role="radio" aria-checked="false" data-v="right">Right</button>
-        </div>
-      </div>
-      <div class="ctl">
-        <p class="ctl-name">Tabs</p>
-        <div class="seg" role="radiogroup" aria-label="Sidebar width" id="ctlWidth">
-          <button role="radio" aria-checked="true" data-v="wide">Full</button>
-          <button role="radio" aria-checked="false" data-v="icons">Icons only</button>
-        </div>
-      </div>
-      <p class="ctl-foot">Everything else? Drag it where you want it.</p>
-    </section>
-  </main>
-</div>
-
-<!-- Proof at a glance: real counts only (bangs = folio bangs index, shortcuts = Settings list, split = Folio's limit) -->
-<section class="numbers" id="numbers" aria-label="Folio in numbers">
-  <div class="num"><p class="num-big" data-to="10911">10,911</p><p class="num-say">bangs. Type !w, land on Wikipedia.</p></div>
-  <div class="num"><p class="num-big" data-to="98">98</p><p class="num-say">shortcuts. All yours to change.</p></div>
-  <div class="num"><p class="num-big" data-to="4">4</p><p class="num-say">pages side by side.</p></div>
-  <div class="num"><p class="num-big" data-to="0">0</p><p class="num-say">telemetry. Ever.</p></div>
-</section>
-
-<!-- Arc breaks the split: full width -->
-<section class="arc" id="arc">
-  <div class="arc-in">
-    <div class="arc-count">
-      <p class="arc-num" id="arcNum" aria-live="polite">25</p>
-      <p class="arc-unit" id="arcUnit">days left on Arc.</p>
-    </div>
-    <div class="arc-say">
-      <h2 id="arcHead">Arc closes December 22.</h2>
-      <p>Your spaces, folders and pinned tabs move to Folio in one click.</p>
-      <details class="arc-how">
-        <summary class="btn">How to move from Arc</summary>
-        <ol>
-          <li>Open Folio's settings: the gear at the bottom of the sidebar.</li>
-          <li>Go to <b>Account and sync</b>, then <b>Import from Arc</b>.</li>
-          <li>Folio finds Arc's sidebar file by itself. Press <b>Import from Arc</b>: your spaces, folders, pinned tabs and Favorites come over.</li>
-        </ol>
-      </details>
-      <a class="link" href="arc.html">Everything about moving from Arc &rarr;</a>
-    </div>
-    <img src="img/real/vertical-left-wide.webp" alt="Folio with a vertical sidebar: Essentials, a space and its tabs" class="arc-shot" loading="lazy">
+<div class="walls" id="walls" aria-hidden="true"></div><div class="dim"></div>
+<button class="sb" id="open" aria-label="Show the sidebar"><i class="ic" style="--i:url(img/win/sidebar-collapsed.svg)"></i></button>
+<aside id="side" aria-label="Folio sidebar">
+  <div class="top"><button class="sb" id="hide" aria-label="Hide the sidebar"><i class="ic" style="--i:url(img/win/sidebar-collapsed.svg)"></i></button><button class="sb" id="rel" aria-label="Reload"><i class="ic" style="--i:url(img/win/reload.svg)"></i></button></div>
+  <div class="addr"><i class="ic" style="--i:url(img/win/lock-closed.svg)"></i><span>folio<b class="where"></b></span></div>
+  <div class="ess">
+    <a style="--e:#8b949e" target="_blank" rel="noopener" aria-label="GitHub" href="https://github.com/folio-browser/desktop"><i class="ic" style="--i:url(img/icons/github.svg)"></i></a>
+    <a style="--e:#5865f2" target="_blank" rel="noopener" aria-label="Discord" href="https://discord.gg/NCdM68y3Xa"><i class="ic" style="--i:url(img/icons/discord.svg)"></i></a>
+    <a style="--e:#ff4500" target="_blank" rel="noopener" aria-label="Reddit" href="https://www.reddit.com/r/FolioBrowser/"><i class="ic" style="--i:url(img/icons/reddit.svg)"></i></a>
+    <a style="--e:#3ddc84" aria-label="Folio for Android" href="https://github.com/folio-browser/android/releases/download/v0.2b/Folio-android.apk"><i class="ic" style="--i:url(img/icons/android.svg)"></i></a>
   </div>
-</section>
-
-
-<!-- Compare: Brave-style split slider, full width -->
-<section class="compare" id="compare">
-  <div class="cmp-head">
-    <h2>See the difference</h2>
-    <p class="say">Same page. Fresh installs. Drag to compare.</p>
-    <div class="cmp-tabs" role="tablist" aria-label="Compare Folio with">
-      <button role="tab" aria-selected="true" data-vs="chrome">Folio vs Chrome</button>
-      <button role="tab" aria-selected="false" data-vs="firefox">Folio vs Firefox</button>
-      <button role="tab" aria-selected="false" data-vs="vivaldi">Folio vs Vivaldi</button>
-      <button role="tab" aria-selected="false" data-vs="zen">Folio vs Zen</button>
-    </div>
-  </div>
-  <div class="cmp" id="cmp" data-ui style="--x: 50%">
-    <img class="cmp-b" id="cmpB" src="img/cmp-chrome.webp" alt="The page in Chrome" draggable="false">
-    <div class="cmp-a"><img id="cmpA" src="img/cmp-folio.webp" alt="The same page in Folio" draggable="false"></div>
-    <span class="cmp-label cmp-label-a"><img src="img/logos/folio.png" alt="Folio"></span>
-    <span class="cmp-label cmp-label-b"><img id="cmpLogo" src="img/logos/chrome.png" alt="Chrome"></span>
-    <div class="cmp-handle" id="cmpHandle" role="slider" tabindex="0" aria-label="Move the divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-      <span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-    </div>
-  </div>
-  <p class="cmp-note" id="cmpNote">Each browser freshly installed with its default settings, same window size, same page, November 26, 2026. Folio blocks ads out of the box and dresses the page in your wallpaper’s colors.</p>
-</section>
-
-<div class="after">
-  <!-- Benchmarks: measured numbers only (firefox-build/bench/PERF-CHANGELOG.md). Wins AND losses, so testers aren't surprised. 2026-12-06. -->
-  <!-- 2026-12-18: what came after the first site (0.4b). Real screenshots from the released build: real04b/ -->
-  <section class="nw" id="claude" aria-label="Claude in Folio, built in">
-    <div class="nw-say">
-      <h2>Claude in Folio</h2>
-      <p class="say nw-hype">Yep, you heard right. A Firefox fork does something better than Claude in Chrome, and Firefox doesn't even have it.</p>
-      <ul class="nw-chips">
-        <li><i style="--i:url(img/icons/lucide-plug-zap.svg)"></i><b>Built in</b><span>No extension. One switch.</span></li>
-        <li><i style="--i:url(img/icons/lucide-mouse-pointer-click.svg)"></i><b>Acts like a person</b><span>Real clicks, no robot flag.</span></li>
-        <li><i style="--i:url(img/icons/lucide-eye.svg)"></i><b>Sees what you see</b><span>Hidden AI tricks left out.</span></li>
-        <li><i style="--i:url(img/icons/lucide-lock.svg)"></i><b>Secrets stay hidden</b><span>Stop it any time.</span></li>
-      </ul>
-    </div>
-    <figure class="nw-shot">
-      <img src="img/new-claude.webp" srcset="img/new-claude-720.webp 720w, img/new-claude.webp 1440w" sizes="(max-width: 860px) 100vw, 60vw" width="1440" height="900" loading="lazy" alt="Folio with Claude at work: a Claude folder in the sidebar holds its tab, an orange pointer rests on a link, a glow runs around the page and a pill says Claude is using Folio, with Stop">
-    </figure>
-  </section>
-
-  <section class="nw nw-flip" id="everywhere" aria-label="Folio on your phone, and Folio Sync">
-    <div class="nw-say">
-      <h2>On your phone too.</h2>
-      <p class="say nw-hype">The sidebar, spaces, folders and blockers. In your pocket.</p>
-      <ul class="nw-chips">
-        <li><i style="--i:url(img/icons/lucide-refresh-cw.svg)"></i><b>Folio Sync</b><span>Scan once. Both ways.</span></li>
-        <li><i style="--i:url(img/icons/lucide-lock.svg)"></i><b>No account</b><span>Encrypted before it leaves.</span></li>
-      </ul>
-      <p class="nw-links"><a class="btn" href="https://github.com/folio-browser/android/releases/download/v0.2b/Folio-android.apk">Folio for Android</a> <a href="changelog-phone.html">What’s in it</a></p>
-    </div>
-    <figure class="nw-shot nw-phone">
-      <img src="img/new-phone.webp" srcset="img/new-phone-720.webp 720w, img/new-phone.webp 1240w" sizes="(max-width: 860px) 92vw, 560px" width="1240" height="1210" loading="lazy" alt="Folio for Android: the sidebar with a space and its tabs, and Wikipedia's Lake Bohinj page dressed in the site's colors">
-    </figure>
-  </section>
-
-  <section class="nw" id="cmd" aria-label="The command bar">
-    <div class="nw-say">
-      <h2>Ctrl K, then anything.</h2>
-      <p class="say nw-hype">One box for every action, tab and search.</p>
-      <ul class="nw-chips">
-        <li><i style="--i:url(img/icons/lucide-folder.svg)"></i><b>Folders</b><span>New tabs follow you in.</span></li>
-        <li><i style="--i:url(img/icons/lucide-archive.svg)"></i><b>Auto-archive</b><span>Old tabs tidy away.</span></li>
-        <li><i style="--i:url(img/icons/lucide-image.svg)"></i><b>Your new tab</b><span>Your picture, or nothing.</span></li>
-      </ul>
-    </div>
-    <figure class="nw-shot">
-      <img src="img/new-cmdbar.webp" srcset="img/new-cmdbar-720.webp 720w, img/new-cmdbar.webp 1440w" sizes="(max-width: 860px) 100vw, 60vw" width="1440" height="900" loading="lazy" alt="Folio's command bar over a page: typing spa lists New space, Turn on see-through, Split view, Layout: Island, open tabs and a search">
-    </figure>
-  </section>
-
-  <section class="bench" id="bench" aria-label="Where Folio is light, and where it is not">
-    <div class="bn-say">
-      <h2>Light where it counts. Honest about the rest.</h2>
-      <p class="say nw-hype">Measured against eight browsers. Wins and losses.</p>
-      <p class="note">Memory with eight busy sites open, median of 5 rounds, December 4, 2026, Linux with a real GPU. Shorter is better. Your computer will differ. <a href="benchmarks.html">Method, raw data and scripts</a>.</p>
-    </div>
-    <div class="bn-chart" role="table" aria-label="Memory in MB with eight sites open, nine browsers">
-        <div class="bn-row bn-one" role="row">
-          <p class="bn-name" role="cell">Chrome</p>
-          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:65.9"><i>863</i></p></div>
-        </div>
-        <div class="bn-row bn-one" role="row">
-          <p class="bn-name" role="cell">Helium</p>
-          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:67.2"><i>879</i></p></div>
-        </div>
-        <div class="bn-row bn-one" role="row">
-          <p class="bn-name" role="cell">Brave</p>
-          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:68.5"><i>897</i></p></div>
-        </div>
-        <div class="bn-row bn-one" role="row">
-          <p class="bn-name" role="cell">Opera GX</p>
-          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:78.6"><i>1,029</i></p></div>
-        </div>
-        <div class="bn-row bn-one" role="row">
-          <p class="bn-name" role="cell">Vivaldi</p>
-          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:78.7"><i>1,030</i></p></div>
-        </div>
-        <div class="bn-row bn-one" role="row">
-          <p class="bn-name" role="cell">Folio</p>
-          <div class="bn-bars" role="cell"><p class="bn-bar bn-folio" style="--w:86.8"><i>1,136</i></p></div>
-        </div>
-        <div class="bn-row bn-one" role="row">
-          <p class="bn-name" role="cell">Firefox</p>
-          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:91.7"><i>1,200</i></p></div>
-        </div>
-        <div class="bn-row bn-one" role="row">
-          <p class="bn-name" role="cell">LibreWolf</p>
-          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:92.8"><i>1,215</i></p></div>
-        </div>
-        <div class="bn-row bn-one" role="row">
-          <p class="bn-name" role="cell">Zen</p>
-          <div class="bn-bars" role="cell"><p class="bn-bar bn-other" style="--w:100.0"><i>1,309</i></p></div>
-        </div>
-    </div>
-  </section>
-
-  <section class="wins" id="wins" aria-label="Where Folio wins">
-    <h2>Where Folio wins</h2>
-    <ul class="stat-grid">
-      <li><strong>90%</strong><b>fewer ad requests</b><span>24 vs 244 on the same pages. Built in.</span></li>
-      <li><strong>7%</strong><b>CPU on video</b><span>of one core. Helium used 31%.</span></li>
-      <li><strong>1,136 MB</strong><b>lightest Firefox-based</b><span>Firefox 1,200. Zen 1,309.</span></li>
-      <li><strong>80%</strong><b>everyday CPU</b><span>Helium used 114%. Less fan, more battery.</span></li>
-      <li><strong>617 MB</strong><b>after 35 minutes</b><span>Helium 727. Idle tabs fall asleep.</span></li>
-    </ul>
-  </section>
-
-  <section class="wins heavy" id="heavy" aria-label="Why Folio can look heavy at first">
-    <h2>“Why is Folio using so much?”</h2>
-    <div class="heavy-list">
-      <details><summary>Many links opened at once</summary><p>When another app hands Folio ten links in one go, it loads them all right away: 1,526 MB in the first two minutes, against Helium’s 728. Tabs you restore or open by clicking load the normal way, and untouched tabs fall asleep later.</p></details>
-      <details><summary>Count every process</summary><p>Folio’s main process also paints the screen. Chromium does that in a separate GPU process, so compare the total, not one row in Task Manager.</p></details>
-      <details><summary>Many busy sites</summary><p>With lots of heavy pages open, Chrome, Helium and Brave use less memory than Folio. That’s the price of Firefox’s engine, which every Firefox-based browser pays.</p></details>
-      <details><summary>Some animations</summary><p>Endless page animations, like Wikipedia’s pulsing dot, cost Firefox’s engine about twice the CPU Chromium spends.</p></details>
-    </div>
-  </section>
-
-  <section class="privacy" id="privacy">
-    <div class="pv-say">
-      <h2>What leaves your computer</h2>
-      <p class="say">Not a promise. A log of every connection.</p>
-      <p class="note">Measured November 26, 2026, on a new profile with nothing open, by recording every address Folio looked up.</p>
-    </div>
-    <div class="pv-log" role="table" aria-label="Every connection a fresh Folio makes">
-      <div class="pv-group pv-never" role="rowgroup">
-        <p class="pv-head" role="row"><span role="columnheader">Never contacted</span><span role="columnheader">Firefox would, for</span></p>
-        <p role="row"><s role="cell">incoming.telemetry.mozilla.org</s><span role="cell">Telemetry</span></p>
-        <p role="row"><s role="cell">normandy.cdn.mozilla.net</s><span role="cell">Studies and experiments</span></p>
-        <p role="row"><s role="cell">contile.services.mozilla.com</s><span role="cell">Sponsored tiles</span></p>
-        <p role="row"><s role="cell">detectportal.firefox.com</s><span role="cell">Connectivity checks</span></p>
-        <p role="row"><s role="cell">push.services.mozilla.com</s><span role="cell">Push service</span></p>
-        <p role="row"><s role="cell">safebrowsing.googleapis.com</s><span role="cell">Google Safe Browsing</span></p>
-        <p role="row"><s role="cell">ciscobinary.openh264.org</s><span role="cell">Codec download</span></p>
-      </div>
-      <div class="pv-group pv-safe" role="rowgroup">
-        <p class="pv-head" role="row"><span role="columnheader">Contacted to keep you safe</span><span role="columnheader">For</span></p>
-        <p role="row"><span role="cell">firefox.settings.services.mozilla.com <em>+ 2 of its servers</em></span><span role="cell">Revoked certificates, add-on blocklist</span></p>
-        <p role="row"><span role="cell">addons.mozilla.org</span><span role="cell">Updates for add-ons you installed</span></p>
-        <p role="row"><span role="cell">ublockorigin.github.io <em>+ 5 list mirrors</em></span><span role="cell">Ad and malware filter lists</span></p>
-      </div>
-      <div class="pv-group pv-use" role="rowgroup">
-        <p class="pv-head" role="row"><span role="columnheader">Only when you use it</span><span role="columnheader">When</span></p>
-        <p role="row"><span role="cell">The sites you open</span><span role="cell">When you open them</span></p>
-        <p role="row"><span role="cell">Your search engine</span><span role="cell">Suggestions, as you type</span></p>
-        <p role="row"><span role="cell">accounts.firefox.com</span><span role="cell">Sync, only if you sign in</span></p>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="keys" id="keys">
-    <div class="kb-say">
-      <h2>Folio by hand.</h2>
-      <p class="say">Every shortcut can be changed in Settings.</p>
-      <ul class="kb-list" id="kbList">
-        <li><button data-keys="Ctrl Alt S" data-act="Show or hide the sidebar">Show or hide the sidebar</button></li>
-        <li><button data-keys="Shift +scroll" data-act="Next or previous space">Switch spaces</button></li>
-        <li><button data-keys="Alt +click" data-act="Open a link in Glance">Peek at a link</button></li>
-        <li><button data-keys="Ctrl Alt V" data-act="Split the view">Split the view</button></li>
-        <li><button data-keys="Ctrl Shift C" data-act="Copy this page’s address">Copy the address</button></li>
-        <li><button data-keys="Ctrl Shift K" data-act="Close every unpinned tab">Close every unpinned tab</button></li>
-      </ul>
-    </div>
-    <div class="kb" id="kb" data-ui aria-hidden="true">
-      <div class="kb-keys" id="kbKeys"></div>
-      <p class="kb-act" id="kbAct"></p>
-    </div>
-  </section>
-
-  <section class="faq" id="faq">
-    <h2>Questions, answered</h2>
-    <div class="qa" id="qa">
-      <div class="q"><button class="q-btn" aria-expanded="false">Is Folio free?</button><div class="q-a"><div><p>Yes. No account, no subscription, no ads, no paid tier.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Does Folio collect my data?</button><div class="q-a"><div><p>Folio sends no telemetry, usage studies or crash reports. The only connections it makes are Firefox Sync if you sign in, updates for add-ons you installed, and security lists. The full list is in “What leaves your computer” above.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">What is Folio built on?</button><div class="q-a"><div><p>Firefox. Every Folio release is rebuilt on top of a Firefox release, with Folio’s sidebar, spaces, theming and privacy settings added.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Do my Firefox add-ons work?</button><div class="q-a"><div><p>Yes. Folio installs add-ons straight from addons.mozilla.org, the same as Firefox.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Does Folio block ads?</button><div class="q-a"><div><p>Yes, out of the box. Folio has its own ad blocker built in, using the same filter lists as uBlock Origin, so ads and most trackers are blocked from the first minute, with no extension running in the background. You can switch it off in Settings.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Does it get rid of cookie popups?</button><div class="q-a"><div><p>Yes. The “accept cookies / reject all” banners are hidden on most sites before they appear. The cookies themselves are kept, so you stay signed in. A few sites still show theirs. You can switch this off in Settings, Privacy.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Can it block adult sites?</button><div class="q-a"><div><p>Yes, and it is on from the start, using a public list of over 16,000 adult sites. Turning it off takes effect 24 hours later, so a moment of temptation can’t undo it. Settings, Privacy, Adult sites.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Can I bring my bookmarks and passwords?</button><div class="q-a"><div><p>Yes. The first-run tour imports bookmarks, history and passwords from the browsers already on your computer. Arc spaces, folders and pinned tabs come over from Settings, in Account and sync.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Which search engine does it use?</button><div class="q-a"><div><p>Brave Search by default, and you can pick any other in Settings. Bangs work in the address bar too: type !w and a word to search Wikipedia directly.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Does it sync between my devices?</button><div class="q-a"><div><p>Yes, with Folio Sync: scan a code from Folio on your phone, or paste it on another computer. Spaces, essentials, bookmarks, history and open tabs follow you, encrypted before they leave. No account. Firefox Sync works too if you prefer it.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Can I change the keyboard shortcuts?</button><div class="q-a"><div><p>Every one of them, in Settings, Keyboard Shortcuts. Removing one can be undone, and each shortcut has its own reset.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Is Folio finished?</button><div class="q-a"><div><p>Not yet: this is beta 4. Everything on this page works, and Folio updates itself as new versions come out. If something breaks, <a href="https://github.com/folio-browser/desktop/issues">tell us here</a>.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Which systems does it run on?</button><div class="q-a"><div><p>Windows 10 and 11, and Linux on 64-bit PCs. Android 8 and newer too, as an early beta. There is no Mac or iPhone version yet.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Why does Windows warn me when I install it?</button><div class="q-a"><div><p>The installer is not signed with a paid certificate yet, so Windows shows a blue SmartScreen box the first time. Choose More info, then Run anyway.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Does Folio update itself?</button><div class="q-a"><div><p>Yes. Folio checks about once a day for a new version, signed with Folio’s own key, downloads it in the background and installs it when you restart. You can turn the check off in Settings.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Is Folio a good Arc replacement?</button><div class="q-a"><div><p>Arc closes on December 22, 2026. Folio has the things Arc users miss most: tabs in a sidebar, spaces, a floating peek at links, and a one-step import of your Arc setup.</p></div></div></div>
-      <div class="q"><button class="q-btn" aria-expanded="false">Who makes Folio?</button><div class="q-a"><div><p>One independent developer, not a company. There are no investors and nothing to sell you.</p></div></div></div>
-    </div>
-  </section>
-
-  <section class="download" id="download">
-    <div class="dl-text">
-      <h2 id="dlHead">Stop looking.</h2>
-      <p class="say" id="dlSay">Free. Private. Yours in a minute.</p>
-      <div class="dl-row">
-        <a class="btn btn-big" id="dlMain" href="https://github.com/folio-browser/desktop/releases">Download for Windows</a>
-      </div>
-      <div class="dl-os">
-        <p data-os="win"><b>Windows 10 and 11.</b> The installer is 99 MB. The first time, Windows may show a blue box: choose More info, then Run anyway.</p>
-        <p data-os="linux"><b>Linux, 64-bit.</b> A 103 MB archive. Unpack it anywhere and run folio.</p>
-        <p class="dl-other" id="dlOther"></p>
-      </div>
-      <div class="dl-phone" id="dlPhone" hidden>
-        <p class="dl-phone-say" id="dlPhoneSay"><b>Folio for Android is here, as an early beta.</b> Android 8 and newer, 154 MB. Your phone will ask to allow installs from your browser the first time.</p>
-        <a class="btn btn-big" id="dlApk" href="https://github.com/folio-browser/android/releases/download/v0.2b/Folio-android.apk">Download for Android</a>
-        <button class="btn btn-big" id="dlShare" type="button" hidden>Send to my computer</button>
-        <p class="dl-other">On a computer? Folio for <a href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-Setup.exe">Windows</a> · <a href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-linux-x86_64.tar.xz">Linux</a></p>
-      </div>
-    </div>
-    <img src="img/folio-sunset.webp" alt="Folio with a pink sunset as its wallpaper" class="dl-shot" loading="lazy">
-  </section>
-
-  <section class="support" id="support">
-    <div class="support-card">
-      <div class="support-text">
-        <h2>Support Folio</h2>
-        <p>Folio is free, with no ads and nothing sold about you. If it made your browsing better, you can chip in.</p>
-        <div class="pay-tabs" role="tablist" aria-label="How to support"><button type="button" role="tab" aria-selected="true" aria-controls="payKofi" id="tabKofi">Ko-fi</button><button type="button" role="tab" aria-selected="false" aria-controls="paySham" id="tabSham">ShamCash</button></div>
-        <div class="pay" id="payKofi" role="tabpanel" aria-labelledby="tabKofi">
-          <p class="pay-note">Card or PayPal, from anywhere.</p>
-          <a class="btn" id="kofiBtn" href="https://ko-fi.com/sammynashed" target="_blank" rel="noopener" hidden>Support on Ko-fi</a>
-          <p class="pay-soon" id="kofiSoon">The Ko-fi page is almost ready. In Syria? <button type="button" class="linkish" id="toSham">ShamCash</button> works today.</p>
-        </div>
-        <div class="pay" id="paySham" role="tabpanel" aria-labelledby="tabSham" hidden>
-          <p class="pay-note">For people in Syria.</p>
-          <div class="support-addr"><code id="shamAddr">aba56daf61774cd800ce194dbdd265a5</code><button class="btn" id="copySham" type="button">Copy address</button></div>
-        </div>
-      </div>
-      <img class="support-qr" id="shamQr" hidden src="assets/shamcash-qr.svg" alt="ShamCash QR code for Folio" width="180" height="180">
-    </div>
-  </section>
-
-  <footer class="foot">
-    <div class="foot-brand">
-      <p class="foot-mark" aria-hidden="true"><img src="assets/folio-mark.svg" alt="Folio logo"><span>olio</span></p>
-      <p class="foot-say">The best of every browser. Private by default, colored by your wallpaper.</p>
-      <p class="foot-social">
-        <a href="https://github.com/folio-browser/desktop" aria-label="Source code on GitHub" title="GitHub"><i style="--i:url(img/icons/github.svg)"></i></a>
-        <a href="https://discord.gg/NCdM68y3Xa" aria-label="Join the Discord" title="Discord"><i style="--i:url(img/icons/discord.svg)"></i></a>
-        <a href="https://www.reddit.com/r/FolioBrowser/" aria-label="Reddit community" title="Reddit"><i style="--i:url(img/icons/reddit.svg)"></i></a>
-      </p>
-    </div>
-    <div class="foot-cols">
-      <p><span class="kind">Folio</span><a href="#films">Features</a><a href="#wallpapers">Wallpapers</a><a href="#compare">Compare</a><a href="arc.html">Coming from Arc</a></p>
-      <p><span class="kind">Trust</span><a href="#privacy">What leaves your computer</a><a href="#faq">Questions</a><a href="https://github.com/folio-browser/desktop/issues">Report a bug</a></p>
-      <p><span class="kind">Get it</span><a href="#download">Download</a><a href="changelog.html">Changelog</a><a href="#support">Support Folio</a></p>
-    </div>
-    <div class="foot-base">
-      <span>&copy; 2026 Folio. Made by one person, <a href="https://sammynashed.github.io">Sammy</a>. Built on Firefox, not affiliated with Mozilla.</span>
-      <details class="foot-credits"><summary>Picture credits</summary><p><a href="https://commons.wikimedia.org/wiki/File:Misty_morning_by_Bohinj_lake.jpg">Misty morning by Bohinj lake</a> by ufoncz, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons; <a href="https://www.flickr.com/photos/43559902@N07/6871467303">My god is here and here I wait</a> by DeeAshley, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Flickr; <a href="https://www.rawpixel.com/image/5927035/photo-image-background-public-domain-stars">Purple starry sky night view</a> and <a href="https://www.rawpixel.com/image/3297718/free-photo-image-dune-desert-cc0">Ripples form patterns, orange sands</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, via rawpixel; <a href="https://commons.wikimedia.org/wiki/File:Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg">Moonlit Night on the Dnieper</a> by Arkhip Kuindzhi, public domain, via Wikimedia Commons.</p></details>
-    </div>
-  </footer>
-</div>
-
-<script src="app.js?v=e9fc928aac"></script>
-</body>
-</html>
+  <p class="sp"><i class="ic" style="--i:url(img/win/home.svg)"></i>Folio</p>
+  <nav id="tabs" aria-label="Sections"><span id="sel"></span></nav>
+  <div class="bot"><a class="sb" href="#yours" aria-label="Make it yours"><i class="ic" style="--i:url(img/win/gear.svg)"></i></a><div class="dots" id="dots"></div><label class="sb" style="position:relative" aria-label="Your own picture"><input type="file" accept="image/*" class="own"><i class="ic" style="--i:url(img/icons/lucide-plus.svg)"></i></label></div>
+</aside>
+<div id="veil"></div>
+<div id="bar"><div class="addr"><i class="ic" style="--i:url(img/win/lock-closed.svg)"></i><span>folio<b class="where"></b></span></div><a href="#download" aria-label="Download"><i class="ic" style="--i:url(img/icons/lucide-download.svg)"></i></a><button id="menu" aria-label="Open the sidebar"><span class="n"></span></button></div>
+<div id="glow"></div><div id="pill"><span>Claude is using Folio</span><button id="stop">Stop</button></div><div id="ptr"></div>
+<main>
+<section id="home" data-w="lake" data-t="New Tab" data-i="mark"><div class="mark"></div><h1>The last browser you'll try.</h1><p class="lead">The best of every browser. Private by default. Colored by your wallpaper.</p><a class="btn dl" href="https://github.com/folio-browser/desktop/releases"><i class="ic" style="--i:url(img/icons/lucide-download.svg)"></i><span>Download</span></a><p class="note" style="color:#fff">Free. Beta 4, built on Firefox 162.</p></section>
+<section id="ideas" data-w="stars" data-t="Every great idea" data-i="img/win/lightning.svg"><div class="stick"><h2 class="say in">Every browser has one great idea.</h2><p class="say">Glance, from Zen.</p><p class="say">Control, from Vivaldi.</p><p class="say">No ads, from Brave.</p><p class="say">RAM limiter, from Opera GX.</p><p class="say">Privacy, from Firefox.</p><p class="say">Folio has all of them.</p><div id="orbit"><figure><img src="img/logos/zen-128.png" alt="Zen"><figcaption>Glance</figcaption></figure><figure><img src="img/logos/vivaldi-128.png" alt="Vivaldi"><figcaption>Control</figcaption></figure><figure><img src="img/logos/brave.png" alt="Brave"><figcaption>No ads</figcaption></figure><figure><img src="img/logos/operagx.png" alt="Opera GX"><figcaption>RAM limiter</figcaption></figure><figure><img src="img/logos/firefox-128.png" alt="Firefox"><figcaption>Privacy</figcaption></figure><img class="core" src="img/logos/folio.png" alt="Folio"></div></div></section>
+<section id="features" data-w="lake" data-t="Less clicking" data-i="img/win/layers.svg">
+<div class="film"><div><h3>Spaces keep work, study and home apart.</h3><p>One click, and the whole window changes with you.</p></div><video class="shot" width="1280" height="800" src="img/feat-spaces.mp4" poster="img/feat-spaces.webp" muted loop playsinline preload="none"></video></div>
+<div class="film r"><div><h3>Peek at a link without leaving the page.</h3><p>Alt-click any link. It floats; your page stays.</p></div><video class="shot" width="1280" height="800" src="img/feat-glance.mp4" poster="img/feat-glance.webp" muted loop playsinline preload="none"></video></div>
+<div class="film"><div><h3>Two pages, one window.</h3><p>Up to four pages, side by side.</p></div><video class="shot" width="1280" height="800" src="img/feat-split.mp4" poster="img/feat-split.webp" muted loop playsinline preload="none"></video></div></section>
+<section id="yours" data-w="sunset" data-t="Your wallpaper" data-i="img/win/image.svg"><h2>Your wallpaper, your browser.</h2><p class="lead">Pick one. Folio recolors itself.</p><ul class="picks" id="picks"></ul></section>
+<section id="claude" data-w="sand" data-t="Claude in Folio" data-i="img/win/chat.svg"><h2>Claude in Folio</h2><p class="lead">Yep, you heard right. A Firefox fork does something better than Claude in Chrome, and Firefox doesn't even have it.</p><ul class="chips"><li><i class="ic" style="--i:url(img/icons/lucide-plug-zap.svg)"></i><b>Built in</b><span>No extension. One switch.</span></li><li><i class="ic" style="--i:url(img/icons/lucide-mouse-pointer-click.svg)"></i><b>Acts like a person</b><span>Real clicks, no robot flag.</span></li><li><i class="ic" style="--i:url(img/icons/lucide-eye.svg)"></i><b>Sees what you see</b><span>Hidden AI tricks left out.</span></li><li><i class="ic" style="--i:url(img/icons/lucide-lock.svg)"></i><b>Secrets stay hidden</b><span>Stop it any time.</span></li></ul><img class="shot" id="cshot" width="1440" height="900" loading="lazy" src="img/new-claude.webp" alt="Claude using Folio: an orange pointer on a Wikipedia page, with a Stop button"></section>
+<section id="phone" data-w="dnieper" data-t="On your phone" data-i="img/win/call.svg"><div><h2>On your phone too.</h2><p class="lead">The sidebar, spaces, folders and blockers. In your pocket.</p><ul class="chips"><li><i class="ic" style="--i:url(img/icons/lucide-refresh-cw.svg)"></i><b>Folio Sync</b><span>Scan once. Both ways.</span></li><li><i class="ic" style="--i:url(img/icons/lucide-lock.svg)"></i><b>No account</b><span>Encrypted before it leaves.</span></li></ul><a class="btn" href="https://github.com/folio-browser/android/releases/download/v0.2b/Folio-android.apk">Folio for Android</a></div><img width="1240" height="1210" style="height:auto" loading="lazy" src="img/new-phone.webp" alt="Folio for Android: the sidebar, and a Wikipedia page in the site's colors"></section>
+<section id="light" data-w="lake" data-t="Benchmarks" data-i="img/win/flask.svg"><h2>Light where it counts. Honest about the rest.</h2><div class="stats"><p><strong>90%</strong><b>fewer ad requests</b><span>24 vs 244 on the same pages.</span></p><p><strong>7%</strong><b>CPU on video</b><span>of one core. Helium used 31%.</span></p><p><strong>1,136</strong><b>MB, lightest Firefox-based</b><span>Firefox 1,200. Zen 1,309. Chrome 863.</span></p></div><p class="note"><a href="benchmarks.html">Every number, win or loss, and how it was measured</a></p></section>
+<section id="privacy" data-w="stars" data-t="Privacy" data-i="img/win/lock-closed.svg"><h2>What leaves your computer</h2><p class="lead">Not a promise. A log of every connection.</p><div class="log"><div><h3>Never contacted</h3><ul><li><s>incoming.telemetry.mozilla.org</s><span>Telemetry</span></li><li><s>normandy.cdn.mozilla.net</s><span>Studies and experiments</span></li><li><s>contile.services.mozilla.com</s><span>Sponsored tiles</span></li><li><s>detectportal.firefox.com</s><span>Connectivity checks</span></li><li><s>push.services.mozilla.com</s><span>Push service</span></li><li><s>safebrowsing.googleapis.com</s><span>Google Safe Browsing</span></li><li><s>ciscobinary.openh264.org</s><span>Codec download</span></li></ul></div><div><h3>Contacted to keep you safe</h3><ul><li><b style="font-weight:400">firefox.settings.services.mozilla.com <em>+ 2 of its servers</em></b><span>Revoked certificates, add-on blocklist</span></li><li><b style="font-weight:400">addons.mozilla.org</b><span>Updates for add-ons you installed</span></li><li><b style="font-weight:400">ublockorigin.github.io <em>+ 5 list mirrors</em></b><span>Ad and malware filter lists</span></li></ul></div><div><h3>Only when you use it</h3><ul><li><b style="font-weight:400">The sites you open</b><span>When you open them</span></li><li><b style="font-weight:400">Your search engine</b><span>Suggestions, as you type</span></li><li><b style="font-weight:400">accounts.firefox.com</b><span>Sync, only if you sign in</span></li></ul></div></div><p class="note">Firefox contacts the first group; a fresh Folio never did. Measured November 26, 2026, on a new profile with nothing open.</p></section>
+<section id="faq" data-w="dnieper" data-t="Questions" data-i="img/win/megaphone.svg"><h2>Questions, answered</h2>
+<details><summary>Is Folio free?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Yes. No account, no subscription, no ads, no paid tier.</p></details><details><summary>Does Folio collect my data?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Folio sends no telemetry, usage studies or crash reports. The only connections it makes are Firefox Sync if you sign in, updates for add-ons you installed, and security lists. The full list is in “What leaves your computer” above.</p></details><details><summary>What is Folio built on?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Firefox. Every Folio release is rebuilt on top of a Firefox release, with Folio’s sidebar, spaces, theming and privacy settings added.</p></details><details><summary>Do my Firefox add-ons work?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Yes. Folio installs add-ons straight from addons.mozilla.org, the same as Firefox.</p></details><details><summary>Does Folio block ads?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Yes, out of the box. Folio has its own ad blocker built in, using the same filter lists as uBlock Origin, so ads and most trackers are blocked from the first minute, with no extension running in the background. You can switch it off in Settings.</p></details><details><summary>Does it get rid of cookie popups?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Yes. The “accept cookies / reject all” banners are hidden on most sites before they appear. The cookies themselves are kept, so you stay signed in. A few sites still show theirs. You can switch this off in Settings, Privacy.</p></details><details><summary>Can it block adult sites?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Yes, and it is on from the start, using a public list of over 16,000 adult sites. Turning it off takes effect 24 hours later, so a moment of temptation can’t undo it. Settings, Privacy, Adult sites.</p></details><details><summary>Can I bring my bookmarks and passwords?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Yes. The first-run tour imports bookmarks, history and passwords from the browsers already on your computer. Arc spaces, folders and pinned tabs come over from Settings, in Account and sync.</p></details><details><summary>Which search engine does it use?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Brave Search by default, and you can pick any other in Settings. Bangs work in the address bar too: type !w and a word to search Wikipedia directly.</p></details><details><summary>Does it sync between my devices?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Yes, with Folio Sync: scan a code from Folio on your phone, or paste it on another computer. Spaces, essentials, bookmarks, history and open tabs follow you, encrypted before they leave. No account. Firefox Sync works too if you prefer it.</p></details><details><summary>Can I change the keyboard shortcuts?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Every one of them, in Settings, Keyboard Shortcuts. Removing one can be undone, and each shortcut has its own reset.</p></details><details><summary>Is Folio finished?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Not yet: this is beta 4. Everything on this page works, and Folio updates itself as new versions come out. If something breaks, <a href="https://github.com/folio-browser/desktop/issues">tell us here</a>.</p></details><details><summary>Which systems does it run on?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Windows 10 and 11, and Linux on 64-bit PCs. Android 8 and newer too, as an early beta. There is no Mac or iPhone version yet.</p></details><details><summary>Why does Windows warn me when I install it?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>The installer is not signed with a paid certificate yet, so Windows shows a blue SmartScreen box the first time. Choose More info, then Run anyway.</p></details><details><summary>Does Folio update itself?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Yes. Folio checks about once a day for a new version, signed with Folio’s own key, downloads it in the background and installs it when you restart. You can turn the check off in Settings.</p></details><details><summary>Is Folio a good Arc replacement?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>Arc closes on December 22, 2026. Folio has the things Arc users miss most: tabs in a sidebar, spaces, a floating peek at links, and a one-step import of your Arc setup.</p></details><details><summary>Who makes Folio?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p>One independent developer, not a company. There are no investors and nothing to sell you.</p></details><details><summary>Why is Folio using so much memory?<i class="ic" style="--i:url(img/icons/lucide-chevron-down.svg)"></i></summary><p><b>Many links opened at once.</b> When another app hands Folio ten links in one go, it loads them all right away: 1,526 MB in the first two minutes, against Helium’s 728. Tabs you restore or open by clicking load the normal way, and untouched tabs fall asleep later.</p><p><b>Count every process.</b> Folio’s main process also paints the screen. Chromium does that in a separate GPU process, so compare the total, not one row in Task Manager.</p><p><b>Many busy sites.</b> With lots of heavy pages open, Chrome, Helium and Brave use less memory than Folio. That’s the price of Firefox’s engine, which every Firefox-based browser pays.</p><p><b>Some animations.</b> Endless page animations, like Wikipedia’s pulsing dot, cost Firefox’s engine about twice the CPU Chromium spends.</p></details></section>
+<section id="download" data-w="sunset" data-t="Download" data-i="img/icons/lucide-download.svg"><h2>Stop looking.</h2><p class="lead">Free. Private. Yours in a minute.</p><a class="btn dl" href="https://github.com/folio-browser/desktop/releases"><i class="ic" style="--i:url(img/icons/lucide-download.svg)"></i><span>Download</span></a><button class="btn" id="dlShare" type="button" hidden>Send to my computer</button><p class="note" id="osnote" style="color:#fff;max-width:46em"></p><p class="note" id="other" style="color:#fff"></p></section>
+<section id="support" data-w="sunset" data-t="Support Folio" data-i="img/icons/lucide-heart.svg"><div><h2>Support Folio</h2><p class="lead">Folio is free, with no ads and nothing sold about you. If it made your browsing better, you can chip in.</p><div class="pay-tabs" role="tablist" aria-label="How to support"><button type="button" role="tab" aria-selected="true" aria-controls="payKofi" id="tabKofi">Ko-fi</button><button type="button" role="tab" aria-selected="false" aria-controls="paySham" id="tabSham">ShamCash</button></div><div class="pay" id="payKofi" role="tabpanel" aria-labelledby="tabKofi"><p>Card or PayPal, from anywhere.</p><a class="btn" href="https://ko-fi.com/sammynashed" target="_blank" rel="noopener">Support on Ko-fi</a></div><div class="pay" id="paySham" role="tabpanel" aria-labelledby="tabSham" hidden><p>For people in Syria.</p><code id="shamAddr">aba56daf61774cd800ce194dbdd265a5</code><button class="btn" id="copySham" type="button">Copy address</button></div></div><img class="qr" id="shamQr" hidden src="assets/shamcash-qr.svg" alt="ShamCash QR code for Folio" width="180" height="180"></section>
+<footer><nav aria-label="More"><a href="arc.html">Coming from Arc</a><a href="benchmarks.html">Benchmarks</a><a href="changelog.html">Changelog</a><a href="changelog-phone.html">Phone changelog</a><a href="https://github.com/folio-browser/desktop/issues">Report a bug</a></nav><p>&copy; 2026 Folio. Made by one person, <a href="https://sammynashed.github.io">Sammy</a>. Built on Firefox, not affiliated with Mozilla.</p><details ><summary>Picture credits</summary><p><a href="https://commons.wikimedia.org/wiki/File:Misty_morning_by_Bohinj_lake.jpg">Misty morning by Bohinj lake</a> by ufoncz, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons; <a href="https://www.flickr.com/photos/43559902@N07/6871467303">My god is here and here I wait</a> by DeeAshley, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Flickr; <a href="https://www.rawpixel.com/image/5927035/photo-image-background-public-domain-stars">Purple starry sky night view</a> and <a href="https://www.rawpixel.com/image/3297718/free-photo-image-dune-desert-cc0">Ripples form patterns, orange sands</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, via rawpixel; <a href="https://commons.wikimedia.org/wiki/File:Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg">Moonlit Night on the Dnieper</a> by Arkhip Kuindzhi, public domain, via Wikimedia Commons.</p></details></footer>
+</main>
+<script src="app.js?v=2cb39c2210"></script>
+</body></html>

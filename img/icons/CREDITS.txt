@@ -5,3 +5,4 @@ Icons used on folio-browser.github.io (downloaded 2026-12-16, unmodified):
 - windows.svg: Devicon v2.16.0 (windows8-original), MIT License, https://devicon.dev (Windows is a trademark of Microsoft)
 - lucide-{plug-zap,mouse-pointer-click,eye,lock}.svg: Lucide 0.468.0, ISC (2026-12-20)
 - lucide-{folder,archive,image,zap,battery-charging,moon,video,flame,shield-off}.svg also downloaded 2026-12-20 (Lucide 0.468.0, ISC)
+- lucide-mouse-pointer-2.svg (Lucide 0.468.0, ISC, 2026-12-20)
