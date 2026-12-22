@@ -172,7 +172,7 @@ for (const t of $$("main h1, main h2, main h3, main .lead, .film p")) {
   if (t.closest("#ideas")) continue; let d = 0;
   t.innerHTML = t.innerHTML.split(/(<[^>]+>| +)/).map(p => !p || p.startsWith("<") || !p.trim() ? p : `<span class="w" style="--d:${d++}">${p}</span>`).join("");
 }
-for (const t of $$("main .chips, main .stats, main .log, main .picks, main details, main .btn, main .shot:not(video), main .note, #orbit")) if (!t.closest("#ideas, .film")) t.classList.add("rv");
+for (const t of $$("main .chips, main .stats, main .log, main .picks, main details, main .btn, main .shot:not(video), main .note, #orbit")) if (!t.closest("#ideas, .film, footer")) t.classList.add("rv");
 const io = new IntersectionObserver(es => es.forEach(e => { for (const x of [e.target, ...$$(".rv, .film", e.target)]) x.classList.toggle("in", e.isIntersecting); }), { rootMargin: "0px 0px -12% 0px" });
 for (const t of $$("main section > *, .film, .film > div, main details, main .rv")) io.observe(t);
 // films fetch a screen early and only reveal once a frame is ready
