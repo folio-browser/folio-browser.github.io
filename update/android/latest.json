@@ -1,0 +1,17 @@
+{
+ "tag_name": "v0.3b",
+ "assets": [
+  {
+   "name": "Folio-android-update.apk",
+   "browser_download_url": "https://github.com/folio-browser/android/releases/download/v0.3b/Folio-android-update.apk",
+   "size": 154648316,
+   "digest": "sha256:05472dadb6da8ce4128bf5d03555aa01e6e2962eddd32822e1d4e840306e3c74"
+  },
+  {
+   "name": "Folio-android.apk",
+   "browser_download_url": "https://github.com/folio-browser/android/releases/download/v0.3b/Folio-android.apk",
+   "size": 154648316,
+   "digest": "sha256:05472dadb6da8ce4128bf5d03555aa01e6e2962eddd32822e1d4e840306e3c74"
+  }
+ ]
+}

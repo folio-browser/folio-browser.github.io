@@ -150,7 +150,7 @@ const WIN_READY = true;
 const win = WIN_READY ? { href: REL + "/download/v0.5.2b/Folio-Setup.exe", label: "Download for Windows" }
   : { href: "#download", label: "Windows version coming soon" };
 const lin = { href: REL + "/download/v0.5.2b/Folio-linux-x86_64.tar.xz", label: "Download for Linux" };
-const apk = { href: "https://github.com/folio-browser/android/releases/download/v0.2b/Folio-android.apk", label: "Download for Android" };
+const apk = { href: "https://github.com/folio-browser/android/releases/download/v0.3b/Folio-android.apk", label: "Download for Android" };
 const ua = navigator.userAgent, all = { Windows: win, Linux: lin, Android: apk }, os = /android/i.test(ua) ? "Android" : /linux/i.test(ua) ? "Linux" : "Windows";
 const ios = /iphone|ipad/i.test(ua) || (/mac/i.test(ua) && navigator.maxTouchPoints > 1), none = ios || /mac/i.test(ua);
 for (const a of $$(".dl")) { const last = a.closest("#download"); a.href = none && !last ? "#download" : all[os].href; $("span", a).textContent = none ? "Get Folio" : all[os].label; if (none && last) a.hidden = true; }
