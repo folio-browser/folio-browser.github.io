@@ -98,7 +98,7 @@ function say(n, quick) {   // the title changes with the same circle that brings
 }
 function orbit(now) {
   const b = stick.getBoundingClientRect(), r = ideas.getBoundingClientRect(), dt = then ? Math.min(.05, (now - then) / 1000) : 0, seen = r.top < innerHeight * .35 && r.bottom > innerHeight * .65; clock = seen ? clock + dt * .44 : r.top > innerHeight || r.bottom < 0 ? 0 : clock; const p = clock; then = now; spin += dt * .09;
-  const cy = b.height * (small.matches ? .56 : .63), rx = Math.min(b.width * .36, 470), ry = Math.min(b.height * .25, rx * (small.matches ? 1.35 : .95));
+  const cy = b.height * (small.matches ? .56 : .63), rx = Math.min(b.width * .36, 470), ry = Math.min(b.height * .25, small.matches ? 1e4 : b.height * .37 - 104, rx * (small.matches ? 1.35 : .95));   // the lowest logo keeps its name on screen
   let got = 0;
   figs.forEach((f, i) => {
     const due = p > FIRST + i * STEP, free = due ? i === 0 || a[i - 1] >= 1 : i === 4 || a[i + 1] <= 0, was = a[i];
@@ -179,4 +179,21 @@ for (const t of $$("main section > *, .film, .film > div, main details, main .rv
 const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const v = e.target, f = v.closest(".film"); near.unobserve(v);
   const ok = () => f.classList.add("ready"); const p = new Image(); p.onload = ok; p.src = v.poster; v.preload = "auto"; v.addEventListener("loadeddata", ok, { once: true }); v.load(); }), { rootMargin: "120% 0px" });
 $$(".film video").forEach(v => near.observe(v));
+// one section per wheel click. Firefox's scroll snap does this by itself; Chromium pulls a single mouse click back to where it was,
+// so there a mouse wheel moves one section at a time. Trackpads (small first steps) keep the browser's own scrolling.
+const units = $$("main > section:not(#features), .film, footer").sort((x, y) => x.compareDocumentPosition(y) & 4 ? -1 : 1), snaps = matchMedia("(min-width: 1280px) and (min-height: 580px), (min-width: 1000px) and (min-height: 660px), (min-width: 900px) and (min-height: 880px)");
+if (!CSS.supports("-moz-appearance", "none")) {
+  let last = 0, mouse = false, moved = 0, goal = -1; addEventListener("scrollend", () => goal = -1);
+  addEventListener("wheel", e => {
+    if (!snaps.matches || e.ctrlKey || e.shiftKey || !e.deltaY || e.target.closest("#side")) return;
+    const box = e.target.closest(".a"); if (box && (e.deltaY > 0 ? box.scrollTop + box.clientHeight < box.scrollHeight - 1 : box.scrollTop > 0)) return;
+    const now = performance.now(); if (now - last > 200) mouse = e.deltaMode === 1 || (Math.abs(e.deltaY) >= 50 && !e.deltaX); last = now;
+    if (!mouse) return;
+    const off = units.map(u => { const b = u.getBoundingClientRect(); return Math.abs(u.matches("footer") ? b.bottom - innerHeight : (b.top + b.bottom - innerHeight) / 2); });
+    const at = goal < 0 || now - moved > 1500 ? off.indexOf(Math.min(...off)) : goal, to = at + Math.sign(e.deltaY);
+    if (units[at].offsetHeight > innerHeight + 2) return;   // taller than the window: let it scroll
+    e.preventDefault(); if (now - moved < 380 || !units[to]) return;
+    moved = now; goal = to; units[to].scrollIntoView({ block: units[to].matches("footer") ? "end" : "center", behavior: calm ? "instant" : "smooth" });
+  }, { passive: false });
+}
 track();
