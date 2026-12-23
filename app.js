@@ -74,7 +74,7 @@ async function dress(k, p, at) {
   while (d.previousSibling) d.previousSibling.remove();
 }
 const mid = e => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; };
-const pick = (k, e) => { stop(); pinned = pinned === k && k !== "own" ? "" : k; paint(pinned || (active === ideas ? TURN[level] : active.dataset.w), mid(e)); };
+const pick = (k, e) => { stop(); pinned = pinned === k && k !== "own" ? "" : k; paint(pinned || (active.dataset.w), mid(e)); };
 for (const k in W) {
   const b = document.createElement("button"); b.dataset.k = k; b.setAttribute("aria-label", W[k]); b.innerHTML = "<i></i>"; if (DOTS.includes(k)) { load(k).then(p => b.style.setProperty("--d", hex(p.accent))); $("#dots").append(b); }
   const li = document.createElement("li"), c = document.createElement("button"); c.dataset.k = k; c.style.backgroundImage = `url(${src(k, "-s")})`; c.setAttribute("aria-label", W[k]); li.style.setProperty("--n", $("#picks").children.length); li.append(c); $("#picks").append(li);
@@ -94,18 +94,17 @@ function track() {
   const s = secs[i]; if (s !== active) { active = s; tabs.forEach((t, j) => { t.classList.toggle("on", j === i); j === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"); });
     $("#sel").style.transform = `translateY(${tabs[i].offsetTop}px)`; const box = $("#tabs"), t = tabs[i]; if (t.offsetTop < box.scrollTop || t.offsetTop + 44 > box.scrollTop + box.clientHeight) box.scrollTop = t.offsetTop - 60;
     for (const w of $$(".where")) w.textContent = s.id === "home" ? "" : "/" + s.id;
-    C.toggle("deep", s.id !== "home" && s.id !== "download"); if (s.id !== "claude") stop(); if (!pinned) paint(s === ideas ? TURN[level] : s.dataset.w); }
+    C.toggle("deep", s.id !== "home" && s.id !== "download"); if (s.id !== "claude") stop(); if (!pinned) paint(s.dataset.w); }
   if (active.id === "claude" && !jump && active.getBoundingClientRect().top < innerHeight * .4) run();
 }
 // Every browser gets its own moment: scrolling decides whose turn it is, the pull itself always plays at its own pace, one after another.
 const ideas = $("#ideas"), stick = $(".stick"), figs = $$("#orbit figure"), core = $(".core"), says = $$(".say"), cl = t => Math.min(1, Math.max(0, t)), ease = t => t * t * (3 - 2 * t);
-const TURN = ["night", "camp", "snow", "ember", "field", "planet", "night"], FIRST = .45, STEP = .7, PULL = .95, a = figs.map(() => 0);
+const FIRST = .45, STEP = .7, PULL = .95, a = figs.map(() => 0);
 let clock = 0, level = 0, spin = 0, size = 1, loop = 0, then = 0, flip = null, full = 0;
 const corePos = () => { const b = stick.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height * (small.matches ? .56 : .63)]; };
-function say(n, quick) {   // the title changes with the same circle that brings the wallpaper
-  if (n === level) return; const from = says[level], to = says[n]; level = n; stick.classList.toggle("done", n === 6); if (n === 6 && !quick) core.animate([{ scale: 1 }, { scale: 1.45 }, { scale: .92 }, { scale: 1 }], { duration: 900, easing: "cubic-bezier(.2,.8,.3,1)" }); flip?.forEach(f => f.cancel()); flip = null;
+function say(n, quick) {   // a circle from the F changes the title; the wallpaper stays the same for the whole section (Sammy, 2026-12-23)
+  if (n === level) return; const from = says[level], to = says[n]; level = n; stick.classList.toggle("done", n === 6); if (n === 6 && !quick) core.animate([{ scale: 1 }, { scale: 1.25 }, { scale: .97 }, { scale: 1 }], { duration: 900, easing: "cubic-bezier(.2,.8,.3,1)" }); flip?.forEach(f => f.cancel()); flip = null;
   says.forEach(e => { e.className = e === to ? "say in" : e === from && !quick ? "say out" : "say"; });
-  if (active === ideas && !pinned) paint(TURN[n], corePos());
   if (quick) return; const [x, y] = corePos(), b = stick.getBoundingClientRect(), R0 = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   for (const e of [from, to]) { e.style.setProperty("--x", x - b.x + "px"); e.style.setProperty("--y", y - b.y + "px"); }
   flip = [from, to].map(e => e.animate([{ "--r": "0px" }, { "--r": R0 + "px" }], { duration: 1100, easing: "cubic-bezier(.5,0,.15,1)" }));
@@ -121,16 +120,16 @@ function orbit(now) {
     const t = a[i], lean = ease(cl((p - (FIRST + i * STEP - .4)) / .4)) * .1 * (1 - t), back = Math.sin(Math.PI * cl(t / .34)) * .13, dive = ease(cl((t - .2) / .8)) ** 1.5, d = (1 + back - lean) * (1 - dive);
     const an = i * 1.2566 - 1.57 + spin + dive * 2.6; got += t >= 1;
     f.style.transform = `translate(${Math.cos(an) * rx * d}px,${cy + Math.sin(an) * ry * d}px) scale(${(1 + back * .6) * (1 - dive * .72)})`; f.style.opacity = 1 - cl((t - .93) / .07); f.children[0].style.rotate = dive * 260 + "deg"; f.children[1].style.opacity = 1 - cl(t * 5);
-    if (was < 1 && t >= 1) core.animate([{ scale: 1 }, { scale: 1.22 }, { scale: .95 }, { scale: 1 }], { duration: 620, easing: "cubic-bezier(.2,.8,.3,1)" });
+    if (was < 1 && t >= 1) core.animate([{ scale: 1 }, { scale: 1.12 }, { scale: .985 }, { scale: 1 }], { duration: 620, easing: "cubic-bezier(.2,.8,.3,1)" });
   });
-  size += (1 + got * .07 - size) * (1 - Math.exp(-dt * 7)); core.style.transform = `translateY(${cy}px) scale(${size})`;
+  size += (1 + got * .05 - size) * (1 - Math.exp(-dt * 7)); core.style.transform = `translateY(${cy}px) scale(${size})`;
   full = got === 5 ? full + dt : 0; say(got === 5 && p > FIRST + 5 * STEP + .1 && (full > 1.7 || level === 6) ? 6 : got);   // Firefox gets its moment too
   loop = requestAnimationFrame(orbit);
 }
 if (calm) ideas.classList.add("calm");
 else new IntersectionObserver(e => { cancelAnimationFrame(loop); then = 0;
   if (e.at(-1).isIntersecting) loop = requestAnimationFrame(orbit);
-  else { const past = ideas.getBoundingClientRect().top < 0; a.fill(past ? 1 : 0); size = past ? 1.35 : 1; say(past ? 6 : 0, true); } }).observe(ideas);
+  else { const past = ideas.getBoundingClientRect().top < 0; a.fill(past ? 1 : 0); size = past ? 1.25 : 1; say(past ? 6 : 0, true); } }).observe(ideas);
 let q = 0; const tick = () => { q ||= requestAnimationFrame(() => { q = 0; track(); }); };
 addEventListener("scroll", tick, { passive: true }); addEventListener("resize", tick); new ResizeObserver(tick).observe($("main"));
 // Claude takes over the window's own buttons: it picks wallpapers while you watch. Scrolling stays yours.
