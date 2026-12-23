@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moving from Arc to Folio: spaces, folders and pinned tabs in one click</title>
-<meta name="description" content="Arc closes on December 22, 2026. Folio is a free browser built on Firefox, for Windows and Linux, with a sidebar, spaces, peek and split view. It imports your Arc spaces, folders, pinned tabs and Favorites in one click.">
+<meta name="description" content="Arc closed on December 22, 2026. Folio is a free browser built on Firefox, for Windows and Linux, with a sidebar, spaces, peek and split view. It imports your Arc spaces, folders, pinned tabs and Favorites in one click.">
 <link rel="canonical" href="https://folio-browser.github.io/arc.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Leaving Arc? Bring your whole sidebar to Folio.">
@@ -53,6 +53,7 @@
   .nav.scrolled { border-bottom-color: var(--line); }
   .wordmark { display: inline-flex; align-items: baseline; font-size: 1.7rem; font-weight: 650; letter-spacing: -0.03em; text-decoration: none; }
   .wordmark img { width: .82em; height: .82em; margin-right: -0.1em; align-self: center; transform: translateY(-.02em); }
+  @media (prefers-color-scheme: light) { .wordmark img { filter: invert(1) brightness(.15); } }
   .nav-right { display: flex; align-items: center; gap: 22px; font-size: var(--step-small); }
   .nav-right a:not(.btn) { text-decoration: none; color: var(--soft); }
   .nav-right a:not(.btn):hover { color: var(--ink); }
@@ -228,18 +229,18 @@
     <a href="#how">How to move</a>
     <a href="#habits">Arc habits</a>
     <a href="benchmarks.html">Benchmarks</a>
-    <a class="btn small" data-dl href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-Setup.exe">Download</a>
+    <a class="btn small" data-dl href="https://github.com/folio-browser/desktop/releases/download/v0.5.4b/Folio-Setup.exe">Download</a>
   </div>
 </header>
 
 <main>
   <div class="wrap hero">
     <div>
-      <p class="count rise" id="count"><b id="days">11</b> <span id="daysUnit">days until Arc closes on December 22</span></p>
+      <p class="count rise" id="count">Arc closed on December 22, 2026</p>
       <h1 class="rise">Leaving Arc? Bring your <em>whole sidebar.</em></h1>
       <p class="lead rise">Spaces, folders, pinned tabs and Favorites move to Folio in one click. Free, built on Firefox, for Windows and Linux.</p>
       <div class="cta rise">
-        <a class="btn" data-dl data-label href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-Setup.exe">Download for Windows</a>
+        <a class="btn" data-dl data-label href="https://github.com/folio-browser/desktop/releases/download/v0.5.4b/Folio-Setup.exe">Download for Windows</a>
         <a class="btn ghost" href="#how">How to move</a>
         <p class="cta-note" id="dlNote">Windows 10 and 11, 64-bit. 99 MB.</p>
       </div>
@@ -281,7 +282,7 @@
       <li class="rise"><h3>Open Settings</h3><p>The gear at the bottom of the sidebar, then <b>Account and sync</b>.</p></li>
       <li class="rise"><h3>Import from Arc</h3><p>Folio finds Arc's sidebar by itself. Press the button and it's all there.</p></li>
     </ol>
-    <p class="steps-note rise"><b>Do it before December 22.</b> Folio reads Arc's sidebar file, which lives on your computer while Arc is installed.</p>
+    <p class="steps-note rise"><b>Do it before you uninstall Arc.</b> Folio reads Arc's sidebar file, which lives on your computer while Arc is installed.</p>
   </section>
 
   <section class="wrap" id="habits" aria-labelledby="habitsHead">
@@ -360,10 +361,10 @@
   </section>
 
   <section class="wrap last" aria-labelledby="lastHead">
-    <p class="num" id="lastNum">11</p>
-    <h2 id="lastHead">days left on Arc. Your sidebar moves in one click.</h2>
+    
+    <h2 id="lastHead">Arc has closed. Folio is here.</h2>
     <div class="cta">
-      <a class="btn" data-dl data-label href="https://github.com/folio-browser/desktop/releases/download/v161.0/Folio-Setup.exe">Download for Windows</a>
+      <a class="btn" data-dl data-label href="https://github.com/folio-browser/desktop/releases/download/v0.5.4b/Folio-Setup.exe">Download for Windows</a>
     </div>
     <p class="cta-note" id="dlOther"></p>
   </section>
@@ -382,7 +383,7 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Download: the visitor's system first (same files and logic as the home page).
-  const REL = "https://github.com/folio-browser/desktop/releases/download/v161.0/";
+  const REL = "https://github.com/folio-browser/desktop/releases/download/v0.5.4b/";
   const ua = navigator.userAgent, plat = navigator.userAgentData?.platform || navigator.platform || "";
   const isLinux = /linux/i.test(plat) && !/android/i.test(ua), isMac = /mac/i.test(plat) && !/iphone|ipad/i.test(ua);
   const win = { href: REL + "Folio-Setup.exe", label: "Download for Windows", note: "Windows 10 and 11, 64-bit. 99 MB." };
@@ -392,24 +393,6 @@
   $("#dlNote").textContent = isMac ? "Folio runs on Windows and Linux. There is no Mac version yet." : main.note;
   const o = document.createElement("a"); o.href = other.href; o.textContent = isLinux ? "Folio for Windows" : "Folio for Linux";
   $("#dlOther").replaceChildren("On another computer? ", o);
-
-  // Days left, on the visitor's own clock (their midnight, their time zone).
-  const end = new Date(2026, 11, 22);
-  const show = () => {
-    const d = Math.ceil((end - new Date()) / 86400000);
-    if (d <= 0) {
-      $("#count").replaceChildren("Arc closed on December 22, 2026");
-      $("#lastNum").hidden = true;
-      $("#lastHead").textContent = "Arc has closed. Folio is here.";
-      return;
-    }
-    $("#days").textContent = d;
-    $("#daysUnit").textContent = d === 1 ? "day until Arc closes on December 22" : "days until Arc closes on December 22";
-    $("#lastNum").textContent = d;
-    $("#lastHead").textContent = (d === 1 ? "day" : "days") + " left on Arc. Your sidebar moves in one click.";
-  };
-  show();
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) show(); });
 
   // The chips' path is drawn for a 500 x 525 box: scale it to the box the visitor actually has.
   const move = $(".move");

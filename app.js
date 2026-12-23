@@ -217,7 +217,7 @@ try { quiet = localStorage.folioFilmQuiet === "1"; } catch {}
 const icon = (b, n) => $(".ic", b).style.setProperty("--i", `url(img/icons/lucide-${n}.svg)`);
 function face() {
   const off = fv.muted, stopped = fv.paused && (held || fv.ended);
-  reel.classList.toggle("hush", off && blocked && !stopped); reel.classList.toggle("still", stopped); reel.classList.toggle("end", fv.ended);
+  reel.classList.toggle("hush", off && blocked && !stopped); reel.classList.toggle("still", stopped); reel.classList.toggle("end", fv.ended); reel.classList.toggle("fresh", stopped && !fv.currentTime);
   icon(fSound, off ? "volume-x" : "volume-2"); fSound.setAttribute("aria-label", off ? "Turn on sound" : "Turn off sound");
   icon(fPlay, fv.ended ? "rotate-ccw" : fv.paused ? "play" : "pause"); fPlay.setAttribute("aria-label", fv.ended ? "Play again" : fv.paused ? "Play" : "Pause");
   icon(fBig, fv.ended ? "rotate-ccw" : "play"); fBig.setAttribute("aria-label", fv.ended ? "Play the film again" : "Play the film");
@@ -329,9 +329,10 @@ wall($("#wall"), home, reel, [.12, .5]);
     cells.forEach(([x, y], i) => { const keep = rank[i] < K, p = keep ? 0 : cl((ms - gone[rank[i] - K]) / 480), s = p < .3 ? 1 + .14 * Math.sin(p / .3 * Math.PI) : 1 - .7 * (1 - (1 - (p - .3) / .7) ** 3);
       bx.globalAlpha = 1 - .72 * p; bx.fillStyle = keep ? "#fff" : ac; bx.beginPath(); bx.arc(x, y, rad * s, 0, 7); bx.fill(); }); bx.globalAlpha = 1; };
   const paint = () => { if (cells.length) { dots(now); number(Math.min(now, T)); } };
+  const lift = e => parseFloat(getComputedStyle(e.closest(".rv") || $(".w", e) || e).translate.split(" ")[1]) || 0;   // words wait a little lower before they enter: measure where they will land
   const lay = () => { d = Math.min(2, devicePixelRatio || 1); digits();
-    const W = sec.clientWidth, H = sec.clientHeight, s = sec.getBoundingClientRect(), g = 22, rects = [...$$("h2, .count span, .also p, .note a", words)].map(e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return [b.left - s.left - g, b.right - s.left + g, b.top - s.top - g, b.bottom - s.top + g]; });
-    const b = num.getBoundingClientRect(), mx = b.left + b.width / 2 - s.left, half = cw * 1.5 / d; rects.push([mx - half - g, mx + half + g, b.top - s.top - g, b.bottom - s.top + g]); let c = 90, all = [];
+    const W = sec.clientWidth, H = sec.clientHeight, s = sec.getBoundingClientRect(), g = 22, rects = [...$$("h2, .count span, .also p, .note a", words)].map(e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(), o = lift(e); return [b.left - s.left - g, b.right - s.left + g, b.top - o - s.top - g, b.bottom - o - s.top + g]; });
+    const b = num.getBoundingClientRect(), up = lift(num), mx = b.left + b.width / 2 - s.left, half = cw * 1.5 / d; rects.push([mx - half - g, mx + half + g, b.top - up - s.top - g, b.bottom - up - s.top + g]); let c = 90, all = [];
     for (; c > 8; c -= .5) { all = []; const nx = Math.floor(W / c), ny = Math.floor(H / c), ox = (W - nx * c) / 2, oy = (H - ny * c) / 2;
       for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = ox + (i + .5) * c, y = oy + (j + .5) * c; if (rects.some(([a, b, t, d]) => x > a - c * .3 && x < b + c * .3 && y > t - c * .3 && y < d + c * .3)) continue; all.push([x, y]); }
       if (all.length >= N) break; }
