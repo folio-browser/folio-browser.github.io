@@ -6,3 +6,4 @@ Icons used on folio-browser.github.io (downloaded 2026-12-16, unmodified):
 - lucide-{plug-zap,mouse-pointer-click,eye,lock}.svg: Lucide 0.468.0, ISC (2026-12-20)
 - lucide-{folder,archive,image,zap,battery-charging,moon,video,flame,shield-off}.svg also downloaded 2026-12-20 (Lucide 0.468.0, ISC)
 - lucide-mouse-pointer-2.svg (Lucide 0.468.0, ISC, 2026-12-20)
+- lucide-{volume-2,volume-x,play,pause,maximize,rotate-ccw}.svg (Lucide 1.96.0, ISC, 2026-12-23)

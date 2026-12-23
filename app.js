@@ -45,7 +45,7 @@ function palette(img) {
   return { accent, side, avg };
 }
 
-const W = { lake: "Blue lake", sunset: "Pink sunset", stars: "Purple night", dnieper: "Green moonlight", sand: "Desert sand" }, pal = {}, src = k => k === "own" ? own : `img/paint-${k}.webp`;
+const W = { lake: "Blue lake", sunset: "Pink sunset", stars: "Purple night", dnieper: "Green moonlight", sand: "Desert sand" }, pal = { film: { accent: [255, 176, 137], side: [16, 19, 24] } }, src = k => k === "own" ? own : `img/paint-${k}.webp`;
 let own = "", shown = "", pinned = "", active = null, claude = 0;
 const load = async k => { if (pal[k]) return pal[k]; const im = new Image(); im.src = src(k); await im.decode(); return pal[k] = palette(im); };
 // The new wallpaper spreads out from the tab (or dot, or card) that asked for it
@@ -142,7 +142,7 @@ async function run() {
   await glide([innerWidth * .62, innerHeight * .55], id); await wait(1600); if (claude === id) stop();
 }
 $("#stop").onclick = stop;
-const vids = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !calm) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .35 }); $$("video").forEach(v => { if (calm) v.controls = true; vids.observe(v); });
+const vids = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !calm) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .35 }); $$("video:not(#reel video)").forEach(v => { if (calm) v.controls = true; vids.observe(v); });
 $("#hide").onclick = () => small.matches ? C.remove("drawer") : (C.add("shut"), $("#open").focus({ preventScroll: true })); $("#open").onclick = () => { C.remove("shut"); $("#hide").focus({ preventScroll: true }); }; $("#rel").onclick = () => location.reload(); $("#menu").onclick = () => C.add("drawer"); $("#veil").onclick = () => C.remove("drawer"); addEventListener("keydown", e => e.key === "Escape" && C.remove("drawer"));
 // download: your system first. The release scripts edit the next four lines (publish-update.sh, publish-windows.sh): keep their shape.
 const REL = "https://github.com/folio-browser/desktop/releases";
@@ -196,4 +196,93 @@ if (!CSS.supports("-moz-appearance", "none")) {
     moved = now; goal = to; units[to].scrollIntoView({ block: units[to].matches("footer") ? "end" : "center", behavior: calm ? "instant" : "smooth" });
   }, { passive: false });
 }
+// hero film. It starts with sound wherever the browser lets a page do that. Most refuse until the visitor has clicked or pressed a key once:
+// then it starts silent, and that first click or key brings the sound in (from the top if the film has only just begun).
+const home = $("#home"), reel = $("#reel"), fv = $("video", reel), fSound = $("#fSound"), fPlay = $("#fPlay"), fSeek = $("#fSeek"), fBig = $("#fBig");
+let quiet = false, blocked = false, held = calm || !!navigator.connection?.saveData, onScreen = false, idle;
+try { quiet = localStorage.folioFilmQuiet === "1"; } catch {}
+const icon = (b, n) => $(".ic", b).style.setProperty("--i", `url(img/icons/lucide-${n}.svg)`);
+function face() {
+  const off = fv.muted, stopped = fv.paused && (held || fv.ended);
+  reel.classList.toggle("hush", off && blocked && !stopped); reel.classList.toggle("still", stopped); reel.classList.toggle("end", fv.ended);
+  icon(fSound, off ? "volume-x" : "volume-2"); fSound.setAttribute("aria-label", off ? "Turn on sound" : "Turn off sound");
+  icon(fPlay, fv.ended ? "rotate-ccw" : fv.paused ? "play" : "pause"); fPlay.setAttribute("aria-label", fv.ended ? "Play again" : fv.paused ? "Play" : "Pause");
+  icon(fBig, fv.ended ? "rotate-ccw" : "play"); fBig.setAttribute("aria-label", fv.ended ? "Play the film again" : "Play the film");
+}
+async function roll() {
+  if (held || !onScreen || document.hidden || fv.ended) return;
+  fv.muted = quiet || (blocked && !navigator.userActivation?.hasBeenActive);
+  try { await fv.play(); if (!fv.muted) blocked = false; }
+  catch (e) { if (e.name === "NotAllowedError" && !fv.muted) { blocked = true; fv.muted = true; try { await fv.play(); } catch (e2) { if (e2.name === "NotAllowedError") held = true; } } }
+  face();
+}
+function loud() {   // only from a real click or key
+  quiet = false; try { localStorage.folioFilmQuiet = "0"; } catch {}
+  if (blocked && fv.currentTime < 10) fv.currentTime = 0;
+  blocked = false; fv.muted = false; roll();
+}
+function first(e) {
+  if (!blocked || quiet || e.target.closest?.(".reel button, a:not([href^='#']), .dl") || (e.type === "keydown" && /^(Escape|Tab|Shift|Control|Alt|Meta|Arrow|Page|F\d)/.test(e.key))) return;
+  if (onScreen) loud(); else blocked = false;   // scrolled away: the sound is there when they come back
+}
+addEventListener("click", first, true); addEventListener("keydown", first, true);
+fSound.onclick = () => { if (fv.muted) loud(); else { quiet = true; blocked = false; fv.muted = true; try { localStorage.folioFilmQuiet = "1"; } catch {} face(); } };
+const flick = () => { if (fv.paused) { held = false; if (fv.ended) fv.currentTime = 0; roll(); } else { held = true; fv.pause(); } };
+fPlay.onclick = fBig.onclick = flick;
+let wasBlocked = false; addEventListener("pointerdown", () => wasBlocked = blocked && !quiet, true);
+fv.onclick = () => { if (wasBlocked) wasBlocked = false; else flick(); };   // the click that brought the sound in does not also pause
+$("#fFull").onclick = () => document.fullscreenElement ? document.exitFullscreen() : reel.requestFullscreen ? reel.requestFullscreen() : fv.webkitEnterFullscreen?.();
+fSeek.oninput = () => { if (fv.duration) { fv.currentTime = fSeek.value * fv.duration; if (!held) roll(); } };
+fv.ontimeupdate = () => { const p = fv.duration ? fv.currentTime / fv.duration : 0; fSeek.value = p; fSeek.style.setProperty("--p", p * 100 + "%"); fSeek.setAttribute("aria-valuetext", Math.round(fv.currentTime) + " seconds"); };
+for (const t of ["play", "pause", "ended", "volumechange"]) fv.addEventListener(t, face);
+reel.onpointermove = () => { reel.classList.remove("idle"); clearTimeout(idle); idle = setTimeout(() => reel.classList.add("idle"), 2200); };
+new IntersectionObserver(e => { onScreen = e.at(-1).isIntersecting; onScreen ? roll() : fv.pause(); }, { threshold: .5 }).observe(reel);
+document.addEventListener("visibilitychange", () => document.hidden ? fv.pause() : roll());
+// the wall: nine wallpapers on a curved wall that turns slowly behind the film. It spins in once and settles into the drift.
+// Drawn by the graphics card in one pass; still with reduced motion, a plain picture where WebGL2 is missing, stopped while out of sight.
+(async () => {
+  const cv = $("#wall"), tiny = small.matches, TW = tiny ? 400 : 800, TH = tiny ? 500 : 1000, flat = () => { cv.classList.remove("on"); home.classList.add("flat"); };
+  const gl = cv.getContext("webgl2", { antialias: false, powerPreference: "low-power" }); if (!gl) return flat();
+  const im = new Image(); im.src = `img/hero-wall${tiny ? "-s" : ""}.webp`; try { await im.decode(); } catch { return flat(); }
+  const vs = `#version 300 es
+  void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}`, fs = `#version 300 es
+  precision highp float;precision highp sampler2DArray;uniform sampler2DArray pic;uniform vec4 box;uniform vec4 wall;out vec4 o;
+  void main(){
+    vec2 p=vec2(gl_FragCoord.x,box.y-gl_FragCoord.y);float t=(p.x-box.x*.5)/(box.x*.5),a=abs(t);
+    float h=box.w+(wall.x-box.w)*pow(a,wall.w),u=(atan(t*2.3)/2.3223+.5)*wall.y+wall.z,v=(p.y-box.z)/h+.5;
+    float f=fract(u),e=fwidth(u),d=1./h;vec2 q=vec2((f-.025)/.95,v);
+    float m=smoothstep(.025-e*.5,.025+e*.5,f)*smoothstep(.025-e*.5,.025+e*.5,1.-f)*smoothstep(-d,d,v)*smoothstep(-d,d,1.-v);
+    vec3 c=textureGrad(pic,vec3(clamp(q,0.,1.),mod(floor(u),9.)),vec2(dFdx(u),dFdx(v)),vec2(0.,dFdy(v))).rgb;
+    float k=m*(1.-(.12+.5*(1.-a)*(1.-a)));o=vec4(c*k,k);}`;
+  let pr, U, raf = 0, seen = true, from = 0, spent = 0;
+  function make() {
+    pr = gl.createProgram();
+    for (const [k, t] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const x = gl.createShader(k); gl.shaderSource(x, t); gl.compileShader(x); gl.attachShader(pr, x); }
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
+    gl.useProgram(pr); U = n => gl.getUniformLocation(pr, n); U = { box: U("box"), wall: U("wall") };
+    const T = gl.TEXTURE_2D_ARRAY, cut = document.createElement("canvas"), x = cut.getContext("2d"); cut.width = TW; cut.height = TH;
+    gl.bindTexture(T, gl.createTexture()); gl.texStorage3D(T, tiny ? 9 : 10, gl.RGBA8, TW, TH, 9);
+    for (let i = 0; i < 9; i++) { x.drawImage(im, i % 3 * TW, (i / 3 | 0) * TH, TW, TH, 0, 0, TW, TH); gl.texSubImage3D(T, 0, 0, 0, i, TW, TH, 1, gl.RGBA, gl.UNSIGNED_BYTE, cut); }
+    gl.generateMipmap(T); gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(T, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(T, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const an = gl.getExtension("EXT_texture_filter_anisotropic"); if (an) gl.texParameterf(T, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    return true;
+  }
+  function draw() {
+    if (gl.isContextLost()) return;
+    const W = home.clientWidth, H = home.clientHeight, s = Math.min(devicePixelRatio || 1, 2, 2880 / W), w = Math.round(W * s), h = Math.round(H * s), fh = reel.offsetHeight, ph = small.matches;
+    if (document.fullscreenElement) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    const edge = ph ? fh * 2.15 : Math.max(H * 1.16, fh * 2.5), cy = reel.offsetTop + fh / 2, n = ph ? 7 : Math.min(18, Math.max(8, 9.1 * W / H));
+    const turn = calm ? 0 : spent * .035 - 3.2 * (1 - Math.min(1, spent / 3.4)) ** 4;
+    gl.uniform4f(U.box, w, h, cy * s, fh * s * (ph ? 1.3 : .75)); gl.uniform4f(U.wall, edge * s, n, 9 + (turn - n / 2) % 9 + 9, ph ? 1.6 : 2.2); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  const tick = now => { raf = requestAnimationFrame(tick); spent += Math.min(.05, (now - (from || now)) / 1000); from = now; draw(); };
+  const go = () => { cancelAnimationFrame(raf); from = 0; if (seen && !document.hidden) calm ? draw() : raf = requestAnimationFrame(tick); };
+  if (!make()) return flat();
+  cv.addEventListener("webglcontextlost", e => { e.preventDefault(); cancelAnimationFrame(raf); flat(); });
+  cv.addEventListener("webglcontextrestored", () => { if (make()) { cv.width = 0; home.classList.remove("flat"); cv.classList.add("on"); go(); } });
+  new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; go(); }).observe(home); document.addEventListener("visibilitychange", go);
+  new ResizeObserver(() => { if (calm) draw(); }).observe(home);
+  draw(); cv.classList.add("on");
+})();
+face(); requestAnimationFrame(() => requestAnimationFrame(() => home.classList.add("go")));
 track();
