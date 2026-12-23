@@ -94,7 +94,7 @@ function track() {
   const s = secs[i]; if (s !== active) { active = s; tabs.forEach((t, j) => { t.classList.toggle("on", j === i); j === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"); });
     $("#sel").style.transform = `translateY(${tabs[i].offsetTop}px)`; const box = $("#tabs"), t = tabs[i]; if (t.offsetTop < box.scrollTop || t.offsetTop + 44 > box.scrollTop + box.clientHeight) box.scrollTop = t.offsetTop - 60;
     for (const w of $$(".where")) w.textContent = s.id === "home" ? "" : "/" + s.id;
-    C.toggle("at-privacy", s.id === "privacy"); C.toggle("deep", s.id !== "home" && s.id !== "download"); if (s.id !== "claude") stop(); if (!pinned) paint(s.dataset.w); }
+    C.toggle("at-privacy", s.id === "privacy"); C.toggle("deep", s.id !== "home"); if (s.id !== "claude") stop(); if (!pinned) paint(s.dataset.w); }
   if (active.id === "claude" && !jump && active.getBoundingClientRect().top < innerHeight * .4) run();
 }
 // Every browser gets its own moment: scrolling decides whose turn it is, the pull itself always plays at its own pace, one after another.
@@ -259,9 +259,9 @@ const wall = async (cv, host, core, shade) => {
   const im = new Image(); im.src = `img/hero-wall${tiny ? "-s" : ""}.webp`; try { await im.decode(); } catch { return flat(); }
   const vs = `#version 300 es
   void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}`, fs = `#version 300 es
-  precision highp float;precision highp sampler2DArray;uniform sampler2DArray pic;uniform vec4 box;uniform vec4 wall;uniform vec2 shade;out vec4 o;
+  precision highp float;precision highp sampler2DArray;uniform sampler2DArray pic;uniform vec4 box;uniform vec4 wall;uniform vec2 shade;uniform float mid;out vec4 o;
   void main(){
-    vec2 p=vec2(gl_FragCoord.x,box.y-gl_FragCoord.y);float t=(p.x-box.x*.5)/(box.x*.5),a=abs(t);
+    vec2 p=vec2(gl_FragCoord.x,box.y-gl_FragCoord.y);float t=(p.x-mid)/max(mid,box.x-mid),a=abs(t);
     float h=box.w+(wall.x-box.w)*pow(a,wall.w),u=(atan(t*2.3)/2.3223+.5)*wall.y+wall.z,v=(p.y-box.z)/h+.5;
     float f=fract(u),e=fwidth(u),d=1./h;vec2 q=vec2((f-.025)/.95,v);
     float m=smoothstep(.025-e*.5,.025+e*.5,f)*smoothstep(.025-e*.5,.025+e*.5,1.-f)*smoothstep(-d,d,v)*smoothstep(-d,d,1.-v);
@@ -272,7 +272,7 @@ const wall = async (cv, host, core, shade) => {
     pr = gl.createProgram();
     for (const [k, t] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const x = gl.createShader(k); gl.shaderSource(x, t); gl.compileShader(x); gl.attachShader(pr, x); }
     gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
-    gl.useProgram(pr); U = n => gl.getUniformLocation(pr, n); U = { box: U("box"), wall: U("wall"), shade: U("shade") };
+    gl.useProgram(pr); U = n => gl.getUniformLocation(pr, n); U = { box: U("box"), wall: U("wall"), shade: U("shade"), mid: U("mid") };
     const T = gl.TEXTURE_2D_ARRAY, cut = document.createElement("canvas"), x = cut.getContext("2d"); cut.width = TW; cut.height = TH;
     gl.bindTexture(T, gl.createTexture()); gl.texStorage3D(T, tiny ? 9 : 10, gl.RGBA8, TW, TH, 9);
     for (let i = 0; i < 9; i++) { x.drawImage(im, i % 3 * TW, (i / 3 | 0) * TH, TW, TH, 0, 0, TW, TH); gl.texSubImage3D(T, 0, 0, 0, i, TW, TH, 1, gl.RGBA, gl.UNSIGNED_BYTE, cut); }
@@ -286,7 +286,7 @@ const wall = async (cv, host, core, shade) => {
     if (document.fullscreenElement) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
     const edge = ph ? fh * 2.15 : Math.max(H * 1.16, fh * 2.5), cy = core.offsetTop + fh / 2, n = ph ? 7 : Math.min(18, Math.max(8, 9.1 * W / H));
     const turn = calm ? 0 : spent * .035 - 3.2 * (1 - Math.min(1, spent / 3.4)) ** 4;
-    gl.uniform2f(U.shade, ...shade); gl.uniform4f(U.box, w, h, cy * s, fh * s * (ph ? 1.3 : .75)); gl.uniform4f(U.wall, edge * s, n, 9 + (turn - n / 2) % 9 + 9, ph ? 1.6 : 2.2); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.uniform2f(U.shade, ...shade); gl.uniform1f(U.mid, (core.offsetLeft + core.offsetWidth / 2) * s); gl.uniform4f(U.box, w, h, cy * s, fh * s * (ph ? 1.3 : .75)); gl.uniform4f(U.wall, edge * s, n, 9 + (turn - n / 2) % 9 + 9, ph ? 1.6 : 2.2); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   const tick = now => { raf = requestAnimationFrame(tick); spent += Math.min(.05, (now - (from || now)) / 1000); from = now; draw(); };
   const go = () => { cancelAnimationFrame(raf); from = 0; if (seen && !document.hidden) calm ? draw() : raf = requestAnimationFrame(tick); };
