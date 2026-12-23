@@ -45,7 +45,7 @@ function palette(img) {
   return { accent, side, avg };
 }
 
-const W = { night: "Grey night", snow: "First snow", field: "Red tree", evening: "Orange evening", bonsai: "Red bonsai", planet: "Purple planet", mist: "Misty lake", ember: "Ember", camp: "Campfire" }, DOTS = ["night", "snow", "bonsai", "planet", "field"], pal = { film: { accent: [255, 176, 137], side: [16, 19, 24] } }, src = (k, s = "") => k === "own" ? own : k === "film" ? "img/paint-film.webp" : `img/w-${k}${s}.webp`;
+const W = { night: "Grey night", snow: "First snow", field: "Red tree", evening: "Orange evening", bonsai: "Red bonsai", planet: "Purple planet", ember: "Ember", camp: "Campfire" }, DOTS = ["night", "snow", "bonsai", "planet", "field"], pal = { film: { accent: [255, 176, 137], side: [16, 19, 24] } }, src = (k, s = "") => k === "own" ? own : k === "film" ? "img/paint-film.webp" : `img/w-${k}${s}.webp`;
 let own = "", shown = "", pinned = "", active = null, claude = 0;
 const load = async k => { if (pal[k]) return pal[k]; const im = new Image(); im.src = src(k, "-s"); await im.decode(); return pal[k] = palette(im); };
 // The new wallpaper spreads out from the tab (or dot, or card) that asked for it
@@ -80,7 +80,7 @@ for (const k in W) {
   const li = document.createElement("li"), c = document.createElement("button"); c.dataset.k = k; c.style.backgroundImage = `url(${src(k, "-s")})`; c.setAttribute("aria-label", W[k]); li.style.setProperty("--n", $("#picks").children.length); li.append(c); $("#picks").append(li);
   b.onclick = () => pick(k, b); c.onclick = () => pick(k, c);
 }
-$("#picks").insertAdjacentHTML("beforeend", '<li style="--n:9"><label data-own><input type="file" accept="image/*" class="own"><i class="ic" style="--i:url(img/icons/lucide-image.svg)"></i><span>Your own</span></label></li>');
+$("#picks").insertAdjacentHTML("beforeend", '<li style="--n:8"><label data-own><input type="file" accept="image/*" class="own"><i class="ic" style="--i:url(img/icons/lucide-image.svg)"></i><span>Your own</span></label></li>');
 for (const f of $$(".own")) f.onchange = () => { if (!f.files[0]) return; own = URL.createObjectURL(f.files[0]); delete pal.own; if (shown === "own") shown = ""; $("[data-own]").style.backgroundImage = `url("${own}")`; pick("own", f.parentElement); };
 // tabs: a click goes straight to that tab's wallpaper, not through every one on the way
 let jump = null, jt; const land = () => { if (jump) { jump = null; track(); } };
