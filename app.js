@@ -94,7 +94,7 @@ function track() {
   const s = secs[i]; if (s !== active) { active = s; tabs.forEach((t, j) => { t.classList.toggle("on", j === i); j === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"); });
     $("#sel").style.transform = `translateY(${tabs[i].offsetTop}px)`; const box = $("#tabs"), t = tabs[i]; if (t.offsetTop < box.scrollTop || t.offsetTop + 44 > box.scrollTop + box.clientHeight) box.scrollTop = t.offsetTop - 60;
     for (const w of $$(".where")) w.textContent = s.id === "home" ? "" : "/" + s.id;
-    C.toggle("deep", s.id !== "home" && s.id !== "download"); if (s.id !== "claude") stop(); if (!pinned) paint(s.dataset.w); }
+    C.toggle("at-privacy", s.id === "privacy"); C.toggle("deep", s.id !== "home" && s.id !== "download"); if (s.id !== "claude") stop(); if (!pinned) paint(s.dataset.w); }
   if (active.id === "claude" && !jump && active.getBoundingClientRect().top < innerHeight * .4) run();
 }
 // Every browser gets its own moment: scrolling decides whose turn it is, the pull itself always plays at its own pace, one after another.
@@ -185,7 +185,7 @@ for (const t of $$("main h1, main h2, main h3, main .lead, .film p")) {
   if (t.closest("#ideas")) continue; let d = 0;
   t.innerHTML = t.innerHTML.split(/(<[^>]+>| +)/).map(p => !p || p.startsWith("<") || !p.trim() ? p : `<span class="w" style="--d:${d++}">${p}</span>`).join("");
 }
-for (const t of $$("main .chips, main .count, main .also, main .mywin, main .arc, main .log, main .picks, main details, main .btn, main .shot:not(video), main .note, #orbit")) if (!t.closest("#ideas, .film, footer")) t.classList.add("rv");
+for (const t of $$("main .chips, main .count, main .also, main .mywin, main .arc, main .picks, main details, main .btn, main .shot:not(video), main .note, #orbit")) if (!t.closest("#ideas, .film, footer")) t.classList.add("rv");
 const io = new IntersectionObserver(es => es.forEach(e => { for (const x of [e.target, ...$$(".rv, .film", e.target)]) x.classList.toggle("in", e.isIntersecting); }), { rootMargin: "0px 0px -12% 0px" });
 for (const t of $$("main section > *, .film, .film > div, main details, main .rv")) io.observe(t);
 // films fetch a screen early and only reveal once a frame is ready
@@ -300,22 +300,49 @@ const wall = async (cv, host, core, shade) => {
 wall($("#wall"), home, reel, [.12, .5]);
 // and again at the very end, where the film's place is taken by the last word
 { const o = new IntersectionObserver(e => { if (e.at(-1).isIntersecting) { o.disconnect(); wall($("#wall2"), $("#download"), $("#endbox"), [.2, .72]); } }, { rootMargin: "100% 0px" }); o.observe($("#download")); }
-// 244 requests, 24 left. The dots fill whatever the words leave free, always exactly 244 of them.
-{ const sec = $("#light"), box = $("#reqs"), words = $(".mid", sec), num = $("#count"), N = 244, K = 24; let raf = 0;
+// 244 requests, 24 left. The dots fill whatever the words leave free, always exactly 244 of them, and one goes out per step of the number.
+// The number rolls like a counter: every digit is drawn many times along the way it moved, so it smears while fast and lands sharp.
+{ const sec = $("#light"), box = $("#reqs"), words = $(".mid", sec), num = $("#count"), N = 244, K = 24, T = 4600, WAIT = 700, bx = box.getContext("2d");
+  const roll = document.createElement("canvas"), rx = roll.getContext("2d"); roll.setAttribute("aria-hidden", "true"); num.append(roll); num.classList.add("roll");
   const order = [...Array(N).keys()], rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(77);
   for (let i = N - 1; i > 0; i--) { const k = rnd() * (i + 1) | 0; [order[i], order[k]] = [order[k], order[i]]; }
-  const rank = []; order.forEach((v, i) => rank[v] = i); box.innerHTML = order.map((_, i) => `<i${rank[i] < K ? ' class="keep"' : ""} style="--t:${rank[i] < K ? 0 : (rank[i] - K) * 9}ms"></i>`).join("");
-  const lay = () => {
-    const W = sec.clientWidth, H = sec.clientHeight, s = sec.getBoundingClientRect(), g = 22, rects = [...$$("h2, strong, .count span, .also p, .note a", words)].map(e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return [b.left - s.left - g, b.right - s.left + g, b.top - s.top - g, b.bottom - s.top + g]; }); let cells = [], c = 90;
-    for (; c > 8; c -= .5) { cells = []; const nx = Math.floor(W / c), ny = Math.floor(H / c), ox = (W - nx * c) / 2, oy = (H - ny * c) / 2;
-      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = ox + (i + .5) * c, y = oy + (j + .5) * c; if (rects.some(([a, b, t, d]) => x > a - c * .3 && x < b + c * .3 && y > t - c * .3 && y < d + c * .3)) continue; cells.push([x, y]); }
-      if (cells.length >= N) break; }
-    const drop = cells.length - N, near = cells.map((p, i) => [Math.hypot((p[0] - W / 2) / W, (p[1] - H / 2) / H), i]).sort((a, b) => a[0] - b[0]).slice(0, drop).map(v => v[1]); cells = cells.filter((_, i) => !near.includes(i));
-    const r = c * .3; [...box.children].forEach((e, i) => { const [x, y] = cells[i]; e.style.cssText = `--t:${e.style.getPropertyValue("--t")};left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px`; }); };
+  const rank = []; order.forEach((v, i) => rank[v] = i);
+  const val = ms => N - (N - K) * (1 - (1 - cl(ms / T) ** 1.5) ** 3);   // slow start, slow landing
+  const gone = Array(N - K); for (let i = 0, ms = 0; i < N - K; i++) { while (ms < T && val(ms) > N - 1 - i + .02) ms += 4; gone[i] = ms; }
+  const cross = gone[N - 100];                                          // when the third digit leaves
+  const speed = ms => (val(ms - 8) - val(ms + 8)) / 16;                 // steps per ms
+  const wheel = (ms, unit) => { const v = val(ms); if (unit === 1) return v; const w = Math.min(unit, Math.max(1, speed(ms) * 160)), r = v % unit; return Math.floor(v / unit) + Math.max(0, (r - (unit - w)) / w); };
+  let raf = 0, cells = [], rad = 0, now = calm ? 1e6 : 0, d = 1, glyph = [], cw = 0, cap = 0, pitch = 0;
+  const digits = () => { const cs = getComputedStyle(num), fs = parseFloat(cs.fontSize), font = `${cs.fontWeight} ${fs * d}px ${cs.fontFamily}`; rx.font = font;
+    const m = [..."0123456789"].map(c => rx.measureText(c)); cap = Math.max(...m.map(x => x.actualBoundingBoxAscent)); const wide = Math.max(...m.map(x => x.width)); cw = wide - fs * d * .05; pitch = cap * 1.3;
+    glyph = m.map((x, i) => { const g = document.createElement("canvas"); g.width = Math.ceil(wide); g.height = Math.ceil(cap * 1.06); const c = g.getContext("2d"); c.font = font; c.fillStyle = cs.getPropertyValue("--text") || "#f2f0f6"; c.fillText(i, (wide - x.width) / 2, cap * 1.02); return g; });
+    roll.width = Math.ceil(cw * 3 + wide * .2); roll.height = Math.ceil(cap * 1.4); roll.style.width = roll.width / d + "px"; roll.style.height = roll.height / d + "px"; };
+  const number = ms => { const W = roll.width, H = roll.height, out = cl((ms - cross + 260) / 520), left = 1 - out * out * (3 - 2 * out), x0 = (W - cw * (2 + left)) / 2 - cw * (1 - left), top = (H - cap * 1.06) / 2;
+    rx.globalCompositeOperation = "source-over"; rx.clearRect(0, 0, W, H);
+    [100, 10, 1].forEach((unit, col) => { const at = wheel(ms, unit), was = wheel(Math.max(0, ms - 26), unit), run = Math.min((was - at) * .55, .2), n = run * pitch < 1.5 ? 1 : Math.min(90, Math.ceil(run * pitch / 2) + 2), x = x0 + col * cw - (glyph[0].width - cw) / 2;
+      rx.save(); rx.beginPath(); rx.rect(x, 0, glyph[0].width, H); rx.clip();
+      const draw = (q, al) => { const b = Math.floor(q), f = q - b; for (const k of [b, b + 1]) { if (unit === 100 && k < 1) continue; const y = top + (f - (k - b)) * pitch * -1; if (y > H || y < -cap * 1.1) continue; rx.globalAlpha = al; rx.drawImage(glyph[((k % 10) + 10) % 10], x, y); } };
+      if (n === 1) draw(at, unit === 100 ? left : 1); else { rx.globalCompositeOperation = "lighter"; for (let i = 0; i < n; i++) draw(at + run * i / (n - 1), (unit === 100 ? left : 1) * 1.1 / n); }
+      rx.restore(); });
+    rx.globalAlpha = 1; rx.globalCompositeOperation = "destination-in"; const e = (H - cap) / 2 / H * .85, g = rx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "transparent"); g.addColorStop(e, "#000"); g.addColorStop(1 - e, "#000"); g.addColorStop(1, "transparent"); rx.fillStyle = g; rx.fillRect(0, 0, W, H); };
+  const dots = ms => { bx.setTransform(d, 0, 0, d, 0, 0); bx.clearRect(0, 0, box.width, box.height); const ac = getComputedStyle(sec).getPropertyValue("--ac") || "#a9c";
+    cells.forEach(([x, y], i) => { const keep = rank[i] < K, p = keep ? 0 : cl((ms - gone[rank[i] - K]) / 480), s = p < .3 ? 1 + .14 * Math.sin(p / .3 * Math.PI) : 1 - .7 * (1 - (1 - (p - .3) / .7) ** 3);
+      bx.globalAlpha = 1 - .72 * p; bx.fillStyle = keep ? "#fff" : ac; bx.beginPath(); bx.arc(x, y, rad * s, 0, 7); bx.fill(); }); bx.globalAlpha = 1; };
+  const paint = () => { if (cells.length) { dots(now); number(Math.min(now, T)); } };
+  const lay = () => { d = Math.min(2, devicePixelRatio || 1); digits();
+    const W = sec.clientWidth, H = sec.clientHeight, s = sec.getBoundingClientRect(), g = 22, rects = [...$$("h2, .count span, .also p, .note a", words)].map(e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return [b.left - s.left - g, b.right - s.left + g, b.top - s.top - g, b.bottom - s.top + g]; });
+    const b = num.getBoundingClientRect(), mx = b.left + b.width / 2 - s.left, half = cw * 1.5 / d; rects.push([mx - half - g, mx + half + g, b.top - s.top - g, b.bottom - s.top + g]); let c = 90, all = [];
+    for (; c > 8; c -= .5) { all = []; const nx = Math.floor(W / c), ny = Math.floor(H / c), ox = (W - nx * c) / 2, oy = (H - ny * c) / 2;
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = ox + (i + .5) * c, y = oy + (j + .5) * c; if (rects.some(([a, b, t, d]) => x > a - c * .3 && x < b + c * .3 && y > t - c * .3 && y < d + c * .3)) continue; all.push([x, y]); }
+      if (all.length >= N) break; }
+    const near = new Set(all.map((p, i) => [Math.hypot((p[0] - W / 2) / W, (p[1] - H / 2) / H), i]).sort((a, b) => a[0] - b[0]).slice(0, all.length - N).map(v => v[1]));
+    cells = all.filter((_, i) => !near.has(i)); rad = c * .3; box.width = W * d; box.height = H * d; paint(); };
   new ResizeObserver(lay).observe(sec); document.fonts?.ready.then(lay);
-  if (calm) sec.classList.add("ran");
-  else new IntersectionObserver(e => { const on = e.at(-1).isIntersecting; cancelAnimationFrame(raf); if (!on) { sec.classList.remove("ran"); num.textContent = N; return; }
-    const t0 = performance.now() + 900; (function f(t) { const p = cl((t - t0) / 2250); if (t > t0) sec.classList.add("ran"); num.textContent = Math.round(N - (N - K) * p); if (p < 1) raf = requestAnimationFrame(f); })(performance.now()); }, { threshold: .45 }).observe(sec);
+  if (!calm) new IntersectionObserver(e => { const on = e.at(-1).isIntersecting; cancelAnimationFrame(raf); now = 0; if (!on) return paint();
+    const t0 = performance.now() + WAIT; (function f(t) { now = Math.max(0, t - t0); paint(); if (now < T + 1500) raf = requestAnimationFrame(f); })(performance.now()); }, { threshold: .45 }).observe(sec);
 }
 face(); requestAnimationFrame(() => requestAnimationFrame(() => home.classList.add("go")));
 track();
+
+// privacy: the full list of addresses opens over the page; a click outside closes it
+{ const d = $("#log"); $("#logOpen").onclick = () => d.showModal(); $("button", d).onclick = () => d.close(); d.onclick = e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } }; }
