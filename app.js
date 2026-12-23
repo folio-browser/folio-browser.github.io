@@ -45,27 +45,42 @@ function palette(img) {
   return { accent, side, avg };
 }
 
-const W = { lake: "Blue lake", sunset: "Pink sunset", stars: "Purple night", dnieper: "Green moonlight", sand: "Desert sand" }, pal = { film: { accent: [255, 176, 137], side: [16, 19, 24] } }, src = k => k === "own" ? own : `img/paint-${k}.webp`;
+const W = { night: "Grey night", snow: "First snow", field: "Red tree", evening: "Orange evening", bonsai: "Red bonsai", planet: "Purple planet", mist: "Misty lake", ember: "Ember", camp: "Campfire" }, DOTS = ["night", "snow", "bonsai", "planet", "field"], pal = { film: { accent: [255, 176, 137], side: [16, 19, 24] } }, src = (k, s = "") => k === "own" ? own : k === "film" ? "img/paint-film.webp" : `img/w-${k}${s}.webp`;
 let own = "", shown = "", pinned = "", active = null, claude = 0;
-const load = async k => { if (pal[k]) return pal[k]; const im = new Image(); im.src = src(k); await im.decode(); return pal[k] = palette(im); };
+const load = async k => { if (pal[k]) return pal[k]; const im = new Image(); im.src = src(k, "-s"); await im.decode(); return pal[k] = palette(im); };
 // The new wallpaper spreads out from the tab (or dot, or card) that asked for it
 async function paint(k, at) {
-  if (k === shown) return; shown = k; const p = await load(k); if (shown !== k) return;
-  const d = document.createElement("div"); d.style.backgroundImage = `url("${src(k)}")`; $("#walls").append(d);
+  if (k === shown) return; shown = k; const p = await load(k), full = new Image(); full.src = src(k); await full.decode().catch(() => {}); if (shown !== k) return;
+  if (k !== "film") dress(k, p, at);
+  const d = document.createElement("div"), pic = document.createElement("i"); pic.style.backgroundImage = `url("${src(k)}")`; d.append(pic); $("#walls").append(d);
   R.style.setProperty("--ac", hex(p.accent)); R.style.setProperty("--side", hex(p.side));
   for (const b of $$("[data-k]")) { b.classList.toggle("on", b.dataset.k === k); b.setAttribute("aria-pressed", b.dataset.k === k); }
+  if (!at && !calm && $("#walls").children.length > 1) {   // scrolled here: a panel of the wall comes forward until you are inside it
+    const o = { duration: 1150, easing: "cubic-bezier(.6,0,.12,1)" }, l = small.matches ? 0 : 130; pic.animate([{ scale: 1.22 }, { scale: 1 }], o);
+    await d.animate([{ clipPath: `inset(14% calc(40% - ${l}px) 14% calc(40% + ${l}px) round 20px)`, opacity: 0 }, { opacity: 1, offset: .16 }, { clipPath: "inset(0% 0% 0% 0% round 0px)", opacity: 1 }], o).finished;
+    while (d.previousSibling) d.previousSibling.remove(); return;
+  }
   const [x, y] = at || [innerWidth / 2, innerHeight / 2], r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   if (!calm && $("#walls").children.length > 1) await d.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${r}px at ${x}px ${y}px)` }], { duration: 1100, easing: "cubic-bezier(.5,0,.15,1)" }).finished;
+  while (d.previousSibling) d.previousSibling.remove();
+}
+// the big window: every layer is Folio's own (28px blur and tint for the sidebar, its accent rule, its icons), so any picture works
+async function dress(k, p, at) {
+  const box = $("#mywin"), d = document.createElement("div"); d.className = "pane"; d.innerHTML = '<i class="gl"></i><i class="ac"></i><i class="ov"></i><i class="fm"></i>';
+  d.style.backgroundImage = `url("${src(k)}")`; if (k === "snow") d.style.background = `url("${src(k)}") 0 42%/132%`;   // its tree stands clear of the clock
+  d.style.setProperty("--ac", hex(p.accent)); d.style.setProperty("--side", hex(p.side)); d.style.transition = "none"; box.append(d);
+  const b = box.getBoundingClientRect(), x = at ? Math.max(0, Math.min(b.width, at[0] - b.x)) : b.width / 2, y = at ? Math.max(0, Math.min(b.height, at[1] - b.y)) : b.height / 2;
+  if (!calm && box.children.length > 1) await d.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${Math.hypot(b.width, b.height)}px at ${x}px ${y}px)` }], { duration: 1200, easing: "cubic-bezier(.5,0,.15,1)" }).finished;
   while (d.previousSibling) d.previousSibling.remove();
 }
 const mid = e => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; };
 const pick = (k, e) => { stop(); pinned = pinned === k && k !== "own" ? "" : k; paint(pinned || (active === ideas ? TURN[level] : active.dataset.w), mid(e)); };
 for (const k in W) {
-  const b = document.createElement("button"); b.dataset.k = k; b.setAttribute("aria-label", W[k]); b.innerHTML = "<i></i>"; load(k).then(p => b.style.setProperty("--d", hex(p.accent))); $("#dots").append(b);
-  const li = document.createElement("li"), c = document.createElement("button"); c.dataset.k = k; c.style.backgroundImage = `url(${src(k)})`; c.innerHTML = `<span>${W[k]}</span>`; li.append(c); $("#picks").append(li);
+  const b = document.createElement("button"); b.dataset.k = k; b.setAttribute("aria-label", W[k]); b.innerHTML = "<i></i>"; if (DOTS.includes(k)) { load(k).then(p => b.style.setProperty("--d", hex(p.accent))); $("#dots").append(b); }
+  const li = document.createElement("li"), c = document.createElement("button"); c.dataset.k = k; c.style.backgroundImage = `url(${src(k, "-s")})`; c.setAttribute("aria-label", W[k]); li.style.setProperty("--n", $("#picks").children.length); li.append(c); $("#picks").append(li);
   b.onclick = () => pick(k, b); c.onclick = () => pick(k, c);
 }
-$("#picks").insertAdjacentHTML("beforeend", '<li><label data-own><input type="file" accept="image/*" class="own"><i class="ic" style="--i:url(img/icons/lucide-image.svg)"></i><span>Your own picture</span></label></li>');
+$("#picks").insertAdjacentHTML("beforeend", '<li style="--n:9"><label data-own><input type="file" accept="image/*" class="own"><i class="ic" style="--i:url(img/icons/lucide-image.svg)"></i><span>Your own</span></label></li>');
 for (const f of $$(".own")) f.onchange = () => { if (!f.files[0]) return; own = URL.createObjectURL(f.files[0]); delete pal.own; if (shown === "own") shown = ""; $("[data-own]").style.backgroundImage = `url("${own}")`; pick("own", f.parentElement); };
 // tabs: a click goes straight to that tab's wallpaper, not through every one on the way
 let jump = null, jt; const land = () => { if (jump) { jump = null; track(); } };
@@ -79,12 +94,12 @@ function track() {
   const s = secs[i]; if (s !== active) { active = s; tabs.forEach((t, j) => { t.classList.toggle("on", j === i); j === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"); });
     $("#sel").style.transform = `translateY(${tabs[i].offsetTop}px)`; const box = $("#tabs"), t = tabs[i]; if (t.offsetTop < box.scrollTop || t.offsetTop + 44 > box.scrollTop + box.clientHeight) box.scrollTop = t.offsetTop - 60;
     for (const w of $$(".where")) w.textContent = s.id === "home" ? "" : "/" + s.id;
-    C.toggle("deep", s.id !== "home" && s.id !== "download"); if (s.id !== "claude") stop(); if (!pinned) paint(s === ideas ? TURN[level] : s.dataset.w, small.matches ? [innerWidth / 2, innerHeight] : mid(t)); }
+    C.toggle("deep", s.id !== "home" && s.id !== "download"); if (s.id !== "claude") stop(); if (!pinned) paint(s === ideas ? TURN[level] : s.dataset.w); }
   if (active.id === "claude" && !jump && active.getBoundingClientRect().top < innerHeight * .4) run();
 }
 // Every browser gets its own moment: scrolling decides whose turn it is, the pull itself always plays at its own pace, one after another.
 const ideas = $("#ideas"), stick = $(".stick"), figs = $$("#orbit figure"), core = $(".core"), says = $$(".say"), cl = t => Math.min(1, Math.max(0, t)), ease = t => t * t * (3 - 2 * t);
-const TURN = ["stars", "sunset", "lake", "sand", "dnieper", "stars", "lake"], FIRST = .45, STEP = .7, PULL = .95, a = figs.map(() => 0);
+const TURN = ["night", "camp", "snow", "ember", "field", "planet", "night"], FIRST = .45, STEP = .7, PULL = .95, a = figs.map(() => 0);
 let clock = 0, level = 0, spin = 0, size = 1, loop = 0, then = 0, flip = null, full = 0;
 const corePos = () => { const b = stick.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height * (small.matches ? .56 : .63)]; };
 function say(n, quick) {   // the title changes with the same circle that brings the wallpaper
@@ -135,7 +150,7 @@ function glide(to, id) {
 async function run() {
   if (claude || done || calm) return; done = true; const id = claude = Date.now(); C.add("run"); ptr.style.visibility = "visible"; pos = [innerWidth + 20, innerHeight * .4]; ptr.getAnimations().forEach(a => a instanceof CSSTransition || a.cancel()); ptr.style.transform = `translate(${pos[0]}px,${pos[1]}px)`;
   const spots = small.matches ? [[.3, .55], [.7, .4], [.5, .65]].map(([x, y]) => () => [innerWidth * x, innerHeight * y]) : null;
-  for (const [i, k] of ["stars", "dnieper", "sand"].entries()) {
+  for (const [i, k] of ["night", "bonsai", "planet"].entries()) {
     const b = $(`#dots [data-k=${k}]`); if (!await glide(spots || C.contains("shut") ? (spots || [() => [innerWidth / 2, innerHeight / 2]])[i % (spots?.length || 1)]() : mid(b), id)) return;
     ptr.firstChild.animate([{ scale: 1 }, { scale: .8 }, { scale: 1 }], { duration: 260, easing: "ease-out" }); if (!pinned) paint(k, pos); await wait(1500); if (claude !== id) return;
   }
@@ -160,8 +175,7 @@ if (ios || os === "Android") { const b = $("#dlShare"), url = "https://folio-bro
   try { if (navigator.share) { await navigator.share({ title: "Folio", text: "Folio, a free browser for Windows, Linux and Android", url }); return; } } catch (e) { if (e?.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; } catch { b.textContent = url; } }; }
 // support
-const pay = sham => { $("#tabKofi").setAttribute("aria-selected", !sham); $("#tabSham").setAttribute("aria-selected", sham); $("#payKofi").hidden = sham; $("#paySham").hidden = $("#shamQr").hidden = !sham; };
-$("#tabKofi").onclick = () => pay(false); $("#tabSham").onclick = () => pay(true);
+$("#tabSham").onclick = e => { const p = $("#paySham"); p.hidden = !p.hidden; e.currentTarget.setAttribute("aria-expanded", !p.hidden); };
 $("#copySham").onclick = async e => { const b = e.currentTarget, c = $("#shamAddr"); try { await navigator.clipboard.writeText(c.textContent.trim()); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy address", 1600); } catch { getSelection().selectAllChildren(c); } };
 // other pages sit under the tabs; links to the old page's sections still land in the right place
 $("#tabs").insertAdjacentHTML("beforeend", '<hr><a href="arc.html"><i class="ic" style="--i:url(img/win/rocket.svg)"></i>Coming from Arc</a><a href="changelog.html"><i class="ic" style="--i:url(img/win/flag.svg)"></i>Changelog</a>');
@@ -172,7 +186,7 @@ for (const t of $$("main h1, main h2, main h3, main .lead, .film p")) {
   if (t.closest("#ideas")) continue; let d = 0;
   t.innerHTML = t.innerHTML.split(/(<[^>]+>| +)/).map(p => !p || p.startsWith("<") || !p.trim() ? p : `<span class="w" style="--d:${d++}">${p}</span>`).join("");
 }
-for (const t of $$("main .chips, main .stats, main .log, main .picks, main details, main .btn, main .shot:not(video), main .note, #orbit")) if (!t.closest("#ideas, .film, footer")) t.classList.add("rv");
+for (const t of $$("main .chips, main .count, main .also, main .mywin, main .arc, main .log, main .picks, main details, main .btn, main .shot:not(video), main .note, #orbit")) if (!t.closest("#ideas, .film, footer")) t.classList.add("rv");
 const io = new IntersectionObserver(es => es.forEach(e => { for (const x of [e.target, ...$$(".rv, .film", e.target)]) x.classList.toggle("in", e.isIntersecting); }), { rootMargin: "0px 0px -12% 0px" });
 for (const t of $$("main section > *, .film, .film > div, main details, main .rv")) io.observe(t);
 // films fetch a screen early and only reveal once a frame is ready
@@ -240,26 +254,26 @@ new IntersectionObserver(e => { onScreen = e.at(-1).isIntersecting; onScreen ? r
 document.addEventListener("visibilitychange", () => document.hidden ? fv.pause() : roll());
 // the wall: nine wallpapers on a curved wall that turns slowly behind the film. It spins in once and settles into the drift.
 // Drawn by the graphics card in one pass; still with reduced motion, a plain picture where WebGL2 is missing, stopped while out of sight.
-(async () => {
-  const cv = $("#wall"), tiny = small.matches, TW = tiny ? 400 : 800, TH = tiny ? 500 : 1000, flat = () => { cv.classList.remove("on"); home.classList.add("flat"); };
+const wall = async (cv, host, core, shade) => {
+  const tiny = small.matches, TW = tiny ? 400 : 800, TH = tiny ? 500 : 1000, flat = () => { cv.classList.remove("on"); host.classList.add("flat"); };
   const gl = cv.getContext("webgl2", { antialias: false, powerPreference: "low-power" }); if (!gl) return flat();
   const im = new Image(); im.src = `img/hero-wall${tiny ? "-s" : ""}.webp`; try { await im.decode(); } catch { return flat(); }
   const vs = `#version 300 es
   void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}`, fs = `#version 300 es
-  precision highp float;precision highp sampler2DArray;uniform sampler2DArray pic;uniform vec4 box;uniform vec4 wall;out vec4 o;
+  precision highp float;precision highp sampler2DArray;uniform sampler2DArray pic;uniform vec4 box;uniform vec4 wall;uniform vec2 shade;out vec4 o;
   void main(){
     vec2 p=vec2(gl_FragCoord.x,box.y-gl_FragCoord.y);float t=(p.x-box.x*.5)/(box.x*.5),a=abs(t);
     float h=box.w+(wall.x-box.w)*pow(a,wall.w),u=(atan(t*2.3)/2.3223+.5)*wall.y+wall.z,v=(p.y-box.z)/h+.5;
     float f=fract(u),e=fwidth(u),d=1./h;vec2 q=vec2((f-.025)/.95,v);
     float m=smoothstep(.025-e*.5,.025+e*.5,f)*smoothstep(.025-e*.5,.025+e*.5,1.-f)*smoothstep(-d,d,v)*smoothstep(-d,d,1.-v);
     vec3 c=textureGrad(pic,vec3(clamp(q,0.,1.),mod(floor(u),9.)),vec2(dFdx(u),dFdx(v)),vec2(0.,dFdy(v))).rgb;
-    float k=m*(1.-(.12+.5*(1.-a)*(1.-a)));o=vec4(c*k,k);}`;
+    float k=m*(1.-(shade.x+shade.y*(1.-a)*(1.-a)));o=vec4(c*k,k);}`;
   let pr, U, raf = 0, seen = true, from = 0, spent = 0;
   function make() {
     pr = gl.createProgram();
     for (const [k, t] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const x = gl.createShader(k); gl.shaderSource(x, t); gl.compileShader(x); gl.attachShader(pr, x); }
     gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
-    gl.useProgram(pr); U = n => gl.getUniformLocation(pr, n); U = { box: U("box"), wall: U("wall") };
+    gl.useProgram(pr); U = n => gl.getUniformLocation(pr, n); U = { box: U("box"), wall: U("wall"), shade: U("shade") };
     const T = gl.TEXTURE_2D_ARRAY, cut = document.createElement("canvas"), x = cut.getContext("2d"); cut.width = TW; cut.height = TH;
     gl.bindTexture(T, gl.createTexture()); gl.texStorage3D(T, tiny ? 9 : 10, gl.RGBA8, TW, TH, 9);
     for (let i = 0; i < 9; i++) { x.drawImage(im, i % 3 * TW, (i / 3 | 0) * TH, TW, TH, 0, 0, TW, TH); gl.texSubImage3D(T, 0, 0, 0, i, TW, TH, 1, gl.RGBA, gl.UNSIGNED_BYTE, cut); }
@@ -269,20 +283,40 @@ document.addEventListener("visibilitychange", () => document.hidden ? fv.pause()
   }
   function draw() {
     if (gl.isContextLost()) return;
-    const W = home.clientWidth, H = home.clientHeight, s = Math.min(devicePixelRatio || 1, 2, 2880 / W), w = Math.round(W * s), h = Math.round(H * s), fh = reel.offsetHeight, ph = small.matches;
+    const W = host.clientWidth, H = host.clientHeight, s = Math.min(devicePixelRatio || 1, 2, 2880 / W), w = Math.round(W * s), h = Math.round(H * s), fh = core.offsetHeight, ph = small.matches;
     if (document.fullscreenElement) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
-    const edge = ph ? fh * 2.15 : Math.max(H * 1.16, fh * 2.5), cy = reel.offsetTop + fh / 2, n = ph ? 7 : Math.min(18, Math.max(8, 9.1 * W / H));
+    const edge = ph ? fh * 2.15 : Math.max(H * 1.16, fh * 2.5), cy = core.offsetTop + fh / 2, n = ph ? 7 : Math.min(18, Math.max(8, 9.1 * W / H));
     const turn = calm ? 0 : spent * .035 - 3.2 * (1 - Math.min(1, spent / 3.4)) ** 4;
-    gl.uniform4f(U.box, w, h, cy * s, fh * s * (ph ? 1.3 : .75)); gl.uniform4f(U.wall, edge * s, n, 9 + (turn - n / 2) % 9 + 9, ph ? 1.6 : 2.2); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.uniform2f(U.shade, ...shade); gl.uniform4f(U.box, w, h, cy * s, fh * s * (ph ? 1.3 : .75)); gl.uniform4f(U.wall, edge * s, n, 9 + (turn - n / 2) % 9 + 9, ph ? 1.6 : 2.2); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   const tick = now => { raf = requestAnimationFrame(tick); spent += Math.min(.05, (now - (from || now)) / 1000); from = now; draw(); };
   const go = () => { cancelAnimationFrame(raf); from = 0; if (seen && !document.hidden) calm ? draw() : raf = requestAnimationFrame(tick); };
   if (!make()) return flat();
   cv.addEventListener("webglcontextlost", e => { e.preventDefault(); cancelAnimationFrame(raf); flat(); });
-  cv.addEventListener("webglcontextrestored", () => { if (make()) { cv.width = 0; home.classList.remove("flat"); cv.classList.add("on"); go(); } });
-  new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; go(); }).observe(home); document.addEventListener("visibilitychange", go);
-  new ResizeObserver(() => { if (calm) draw(); }).observe(home);
+  cv.addEventListener("webglcontextrestored", () => { if (make()) { cv.width = 0; host.classList.remove("flat"); cv.classList.add("on"); go(); } });
+  new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; go(); }).observe(host); document.addEventListener("visibilitychange", go);
+  new ResizeObserver(() => { if (calm) draw(); }).observe(host);
   draw(); cv.classList.add("on");
-})();
+};
+wall($("#wall"), home, reel, [.12, .5]);
+// and again at the very end, where the film's place is taken by the last word
+{ const o = new IntersectionObserver(e => { if (e.at(-1).isIntersecting) { o.disconnect(); wall($("#wall2"), $("#download"), $("#endbox"), [.2, .72]); } }, { rootMargin: "100% 0px" }); o.observe($("#download")); }
+// 244 requests, 24 left. The dots fill whatever the words leave free, always exactly 244 of them.
+{ const sec = $("#light"), box = $("#reqs"), words = $(".mid", sec), num = $("#count"), N = 244, K = 24; let raf = 0;
+  const order = [...Array(N).keys()], rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(77);
+  for (let i = N - 1; i > 0; i--) { const k = rnd() * (i + 1) | 0; [order[i], order[k]] = [order[k], order[i]]; }
+  const rank = []; order.forEach((v, i) => rank[v] = i); box.innerHTML = order.map((_, i) => `<i${rank[i] < K ? ' class="keep"' : ""} style="--t:${rank[i] < K ? 0 : (rank[i] - K) * 9}ms"></i>`).join("");
+  const lay = () => {
+    const W = sec.clientWidth, H = sec.clientHeight, s = sec.getBoundingClientRect(), g = 22, rects = [...$$("h2, strong, .count span, .also p, .note a", words)].map(e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return [b.left - s.left - g, b.right - s.left + g, b.top - s.top - g, b.bottom - s.top + g]; }); let cells = [], c = 90;
+    for (; c > 8; c -= .5) { cells = []; const nx = Math.floor(W / c), ny = Math.floor(H / c), ox = (W - nx * c) / 2, oy = (H - ny * c) / 2;
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = ox + (i + .5) * c, y = oy + (j + .5) * c; if (rects.some(([a, b, t, d]) => x > a - c * .3 && x < b + c * .3 && y > t - c * .3 && y < d + c * .3)) continue; cells.push([x, y]); }
+      if (cells.length >= N) break; }
+    const drop = cells.length - N, near = cells.map((p, i) => [Math.hypot((p[0] - W / 2) / W, (p[1] - H / 2) / H), i]).sort((a, b) => a[0] - b[0]).slice(0, drop).map(v => v[1]); cells = cells.filter((_, i) => !near.includes(i));
+    const r = c * .3; [...box.children].forEach((e, i) => { const [x, y] = cells[i]; e.style.cssText = `--t:${e.style.getPropertyValue("--t")};left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px`; }); };
+  new ResizeObserver(lay).observe(sec); document.fonts?.ready.then(lay);
+  if (calm) sec.classList.add("ran");
+  else new IntersectionObserver(e => { const on = e.at(-1).isIntersecting; cancelAnimationFrame(raf); if (!on) { sec.classList.remove("ran"); num.textContent = N; return; }
+    const t0 = performance.now() + 900; (function f(t) { const p = cl((t - t0) / 2250); if (t > t0) sec.classList.add("ran"); num.textContent = Math.round(N - (N - K) * p); if (p < 1) raf = requestAnimationFrame(f); })(performance.now()); }, { threshold: .45 }).observe(sec);
+}
 face(); requestAnimationFrame(() => requestAnimationFrame(() => home.classList.add("go")));
 track();
