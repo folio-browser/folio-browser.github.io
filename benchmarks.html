@@ -3,16 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Folio benchmarks: method, raw data, scripts</title>
-<meta name="description" content="How Folio was measured against Firefox, LibreWolf, Zen, Waterfox and Floorp: memory (PSS, RSS, USS), CPU, cold and warm start, every round, the hardware, the configurations, the raw data and the scripts.">
+<title>Folio browser benchmarks: memory against Firefox, Zen, LibreWolf and Chrome</title>
+<meta name="description" content="Folio browser measured against Firefox, Zen, LibreWolf, Waterfox, Floorp, Chrome, Brave, Vivaldi, Opera GX and Helium on Linux: memory, CPU and start-up time, with every round, the raw data and the scripts.">
 <link rel="canonical" href="https://folio-browser.github.io/benchmarks.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Folio benchmarks">
+<meta property="og:title" content="Folio browser benchmarks">
 <meta property="og:description" content="Measured, with every round and the scripts.">
 <meta property="og:url" content="https://folio-browser.github.io/benchmarks.html">
+<meta property="og:image" content="https://folio-browser.github.io/brand/folio-browser-card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Folio browser with its sidebar and a mountain wallpaper">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16171f">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <meta name="darkreader-lock">
 <link rel="icon" href="assets/folio-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,6 +171,14 @@
   </table></div>
   <p class="note">The CPU numbers of this run are left out: another program used the processor in rounds 3 to 5 and every browser's CPU time jumped by about 20 s. The memory numbers stayed steady.</p>
 
+  <h2>Against Chrome and other Chromium browsers</h2>
+  <p>An earlier test, on December 4, 2026: nine browsers, the same 8 replayed sites, <b>5 rounds each</b>. Every Chromium browser used less memory than Folio. Of the four browsers built on Firefox, Folio used the least.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Browser</th><th>Engine family</th><th>PSS median (MB)</th><th>mean</th><th>std dev</th><th>every round</th></tr>
+<tr><td>Chrome</td><td>Chromium</td><td><b>863</b></td><td>870</td><td>18.1</td><td class=r>902, 863, 866, 858, 861</td></tr><tr><td>Helium</td><td>Chromium</td><td><b>879</b></td><td>880</td><td>16.7</td><td class=r>904, 885, 874, 879, 858</td></tr><tr><td>Brave</td><td>Chromium</td><td><b>897</b></td><td>901</td><td>30.5</td><td class=r>897, 950, 889, 867, 901</td></tr><tr><td>Opera GX</td><td>Chromium</td><td><b>1029</b></td><td>1026</td><td>20.0</td><td class=r>1005, 1051, 1006, 1029, 1037</td></tr><tr><td>Vivaldi</td><td>Chromium</td><td><b>1030</b></td><td>1041</td><td>27.9</td><td class=r>1030, 1029, 1016, 1088, 1043</td></tr><tr class=me><td>Folio, build of December 4</td><td>Firefox</td><td><b>1136</b></td><td>1134</td><td>7.4</td><td class=r>1136, 1122, 1142, 1135, 1136</td></tr><tr><td>Firefox 161</td><td>Firefox</td><td><b>1200</b></td><td>1212</td><td>26.1</td><td class=r>1232, 1200, 1189, 1248, 1193</td></tr><tr><td>LibreWolf</td><td>Firefox</td><td><b>1215</b></td><td>1198</td><td>29.1</td><td class=r>1215, 1162, 1219, 1172, 1224</td></tr><tr><td>Zen</td><td>Firefox</td><td><b>1309</b></td><td>1283</td><td>38.6</td><td class=r>1259, 1311, 1309, 1226, 1309</td></tr>
+  </table></div>
+  <p class="note">Don't compare these numbers with the December 16 table: the browser versions and the setup were different. Folio ran with its ad blocker, dark pages and glass on. In the raw file, Folio is called "new".</p>
+
   <h2>Start-up time</h2>
   <p>Time from launch until a small local page has fully loaded, median of 5. <b>Cold</b>: the browser's files are dropped from the system's file cache first, like after a reboot. <b>Warm</b>: launched again right after.</p>
   <div class="tablewrap"><table><tr><th>Browser</th><th>Cold</th><th>Warm</th></tr><tr><td>LibreWolf</td><td>1277 ms</td><td>869 ms</td></tr><tr class=me><td>Folio 0.3b (before the startup work)</td><td>1297 ms</td><td>978 ms</td></tr><tr><td>Firefox 161</td><td>1326 ms</td><td>888 ms</td></tr><tr><td>Floorp</td><td>1573 ms</td><td>1163 ms</td></tr><tr><td>Zen</td><td>1660 ms</td><td>1320 ms</td></tr><tr><td>Waterfox</td><td>1707 ms</td><td>1365 ms</td></tr></table></div>
@@ -191,6 +203,7 @@
   <div class="files">
     <a href="bench/2026-12-16/memory-6-browsers.log">Memory, 6 browsers</a>
     <a href="bench/2026-12-16/memory-like-for-like.log">Memory, like for like</a>
+    <a href="bench/2026-12-04/memory-9-browsers.log">Memory, 9 browsers (December 4)</a>
     <a href="bench/2026-12-16/startup-6-browsers.json">Start-up, 6 browsers</a>
     <a href="bench/2026-12-16/startup-before-after.log">Start-up, before and after</a>
     <a href="bench/2026-12-16/fb2.py">fb2.py (memory)</a>
@@ -201,7 +214,7 @@
   </div>
 
   <footer><div class="bigmark" aria-label="Folio"><i class="fmark"></i>olio</div>
-    <div class="foot"><span>Free, open source, built on Firefox.</span><span>Older round (December 1, against Helium): <a href="bench/linux-2026-12-01.txt">raw data</a>.</span></div></footer>
+    <div class="foot"><span>Free, open source, built on Firefox. <a href="about.html">About Folio</a></span><span>Older round (December 1, against Helium): <a href="bench/linux-2026-12-01.txt">raw data</a>.</span></div></footer>
 </div>
 </body>
 </html>

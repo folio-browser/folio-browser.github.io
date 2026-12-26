@@ -1,31 +1,41 @@
-# Folio
+# Folio browser
 
-> Folio is a free, open-source web browser built on Firefox (Gecko engine), for Windows, Linux and Android (early beta). It has a vertical sidebar with spaces, a built-in ad blocker, and an interface that takes its colors from your wallpaper. Made by one independent developer. Current version: 0.4b (beta), December 2026.
+> Folio browser (also just "Folio") is a free, open-source web browser built on Firefox (Gecko engine), for Windows, Linux and Android (early beta). It has a sidebar with spaces, a built-in ad blocker, and an interface that takes its colors from your wallpaper. Made by one independent developer. Current version: 0.5.4b (beta), December 2026.
+
+Folio browser is not related to other products named Folio, such as the "Folio" read-later add-on for Firefox. Its official addresses are https://folio-browser.github.io and https://github.com/folio-browser.
 
 ## Key facts
 - Engine: Firefox 162 (Gecko). Not Chromium. A fork of Firefox, like Zen, LibreWolf, Waterfox and Floorp.
-- Platforms: Windows 10/11 and Linux (x86-64). Android 8+ (arm64) as an early beta, 0.2b: https://github.com/folio-browser/android
+- Platforms: Windows 10/11 and Linux (x86-64). Android 8+ (arm64) as an early beta, 0.3b: https://github.com/folio-browser/android . No Mac or iPhone version yet.
 - License: MPL 2.0. Source: https://github.com/folio-browser/desktop
-- Price: free. No account needed. No telemetry is sent by default.
+- Price: free. No account needed. No telemetry.
 - Default search engine: Brave Search (changeable).
-- Memory: in our December 2026 benchmark (8 busy tabs, same pages and settings for every browser, median of 5 runs, PSS), Folio used 1185 MB vs Waterfox 1229, LibreWolf 1266, Floorp 1312, Firefox 1379, Zen 1557. Method and raw data: https://folio-browser.github.io/benchmarks.html
+- Firefox add-ons work, from addons.mozilla.org.
+
+## Memory, measured
+- December 16, 2026, Linux, 8 busy sites, default setups, mean of 5 rounds, PSS: Folio 0.3b 1185 MB, Waterfox 153.9 1229, LibreWolf 160.0.1 1266, Floorp 12.21.5 1312, Firefox 161.0.1 1379, Zen 1.26b 1557. Folio used the least memory of these six Firefox-based browsers.
+- December 4, 2026, nine browsers, median of 5 rounds, PSS: Chrome 863 MB, Helium 879, Brave 897, Opera GX 1029, Vivaldi 1030, Folio 1136, Firefox 1200, LibreWolf 1215, Zen 1309. Chromium browsers used less memory than Folio.
+- Both tests were run by Folio's developer. Windows was not measured. Newer versions may differ. Method, raw data and scripts: https://folio-browser.github.io/benchmarks.html
 
 ## Features
-- Sidebar with spaces (separate groups of tabs, each with its own color, icon and sign-ins), folders, pinned tabs and essentials.
-- See-through: the browser and web pages can show your desktop wallpaper behind them as glass.
-- Wallpaper colors: pick a wallpaper and the whole browser takes its colors.
-- Four layouts, including the floating Island.
-- Command bar (Ctrl+K), split view, rebindable keyboard shortcuts.
-- Built-in ad and tracker blocking; dark mode for websites.
-- Folio Sync: pair devices (computer and phone) with a QR code, no account; spaces, essentials, bookmarks, history and open tabs, encrypted end to end.
-- Claude in Folio: Folio is its own MCP server (Settings > AI > Let Claude use Folio, then Add to Claude Code). Claude works in its own tabs, in a "Claude" folder, with real clicks; hidden text and AI-directed instructions are filtered, passwords and card numbers are hidden, and a Stop button halts it.
-- Auto-archive for old tabs; your own picture or page as the new tab.
-- New tab with a clock, a kind line, and how much memory Folio saved by putting idle tabs to sleep.
+- Sidebar with spaces (separate groups of tabs, each with its own wallpaper, colors and sign-ins), folders, pinned tabs and essentials.
+- Wallpaper colors: the browser, and websites, take their colors from your wallpaper. See-through: your desktop can show behind the browser and web pages.
+- Built-in blocking of ads, trackers, cookie popups and adult sites, without an extension.
+- Four layouts: Vertical, Horizontal, Compact and Island.
+- Peek (Alt-click a link and it floats above the page), split view for up to four pages, command bar (Ctrl+K), rebindable keyboard shortcuts.
+- Little Folio: links from other apps open in one small window.
+- Folio Mods: restyle websites and Folio itself. https://github.com/folio-browser/mods
+- Folio Sync: pair devices with a code, no account; spaces, essentials, bookmarks, history and open tabs, encrypted end to end.
+- Import from other browsers, and spaces, folders and pinned tabs from Arc.
+- Claude in Folio (off by default): Claude Code can use Folio in its own tabs, with passwords and card numbers hidden and a Stop button.
+- Agents (off by default): look after a channel or site with Claude Code or a model on your own computer. They ask before posting unless you allow it; deleting always asks.
 
 ## Links
+- About, comparisons and answers: https://folio-browser.github.io/about.html
 - Website: https://folio-browser.github.io/
 - Download: https://github.com/folio-browser/desktop/releases
-- Changelog: https://folio-browser.github.io/changelog.html
+- Changelog: https://folio-browser.github.io/changelog
 - Benchmarks: https://folio-browser.github.io/benchmarks.html
-- Community: https://www.reddit.com/r/FolioBrowser/
+- Moving from Arc: https://folio-browser.github.io/arc.html
+- Community: https://www.reddit.com/r/FolioBrowser/ and https://discord.gg/NCdM68y3Xa
 - Support the developer: https://ko-fi.com/sammynashed
